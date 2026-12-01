@@ -123,15 +123,16 @@ function collect_demanded_relations(epoch::Epoch)
 end
 
 function _collect_read_ids!(ids::Set{LQPRelationId}, read::Read)
-    isnothing(read.read_type) && return nothing
-    if read.read_type.name == :demand
-        _collect_read_ids!(ids, read.read_type[]::Demand)
-    elseif read.read_type.name == :output
-        _collect_read_ids!(ids, read.read_type[]::Output)
-    elseif read.read_type.name == :abort
-        _collect_read_ids!(ids, read.read_type[]::Abort)
-    elseif read.read_type.name == :var"#export"
-        _collect_read_ids!(ids, read.read_type[]::Export)
+    read_type = read.read_type
+    read_type === nothing && return nothing
+    if read_type.name == :demand
+        _collect_read_ids!(ids, read_type[]::Demand)
+    elseif read_type.name == :output
+        _collect_read_ids!(ids, read_type[]::Output)
+    elseif read_type.name == :abort
+        _collect_read_ids!(ids, read_type[]::Abort)
+    elseif read_type.name == :var"#export"
+        _collect_read_ids!(ids, read_type[]::Export)
     else
         @assert false
     end
