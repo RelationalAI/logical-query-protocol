@@ -3,24 +3,25 @@
 
 using ProtoBuf: OneOf
 
-# Helper function to hash OneOf fields
-function _hash_oneof(x::Union{Nothing,OneOf}, h::UInt)
-    if isnothing(x)
-        return hash(nothing, h)
-    else
-        return hash((x.name, x[]), h)
-    end
+# Helpers to hash / compare a OneOf field `F` of messages `a` and `b`.
+#
+# They take the parent message(s) and the field name rather than the field value: the field
+# type is `Union{Nothing,OneOf{<:Union{...}}}`, and passing such a value to a function (or
+# narrowing it with `isnothing`) makes codegen emit a runtime `isa(x, OneOf{<:Union{...}})`,
+# which runs the full subtyping algorithm. Reading the field into a local and narrowing it
+# with `=== nothing` avoids that. See also `unwrap`.
+@inline function _hash_oneof(a, ::Val{F}, h::UInt) where {F}
+    x = getfield(a, F)
+    x === nothing && return hash(nothing, h)
+    return hash((x.name, x[]), h)
 end
 
-# Helper function to compare OneOf fields
-function _isequal_oneof(a::Union{Nothing,OneOf}, b::Union{Nothing,OneOf})
-    if isnothing(a) && isnothing(b)
-        return true
-    elseif isnothing(a) || isnothing(b)
-        return false
-    else
-        return a.name == b.name && isequal(a[], b[])
-    end
+@inline function _isequal_oneof(a, b, ::Val{F}) where {F}
+    x = getfield(a, F)
+    y = getfield(b, F)
+    x === nothing && return y === nothing
+    y === nothing && return false
+    return x.name == y.name && isequal(x[], y[])
 end
 
 # Empty struct types - all instances are equal
@@ -95,24 +96,24 @@ Base.isequal(a::DecimalValue, b::DecimalValue) = isequal(a.precision, b.precisio
 
 # Type (var"#Type")
 function Base.:(==)(a::var"#Type", b::var"#Type")
-    _isequal_oneof(a.var"#type", b.var"#type")
+    _isequal_oneof(a, b, Val(:var"#type"))
 end
 function Base.hash(a::var"#Type", h::UInt)
-    _hash_oneof(a.var"#type", h)
+    _hash_oneof(a, Val(:var"#type"), h)
 end
 function Base.isequal(a::var"#Type", b::var"#Type")
-    _isequal_oneof(a.var"#type", b.var"#type")
+    _isequal_oneof(a, b, Val(:var"#type"))
 end
 
 # Value
 function Base.:(==)(a::Value, b::Value)
-    _isequal_oneof(a.value, b.value)
+    _isequal_oneof(a, b, Val(:value))
 end
 function Base.hash(a::Value, h::UInt)
-    _hash_oneof(a.value, h)
+    _hash_oneof(a, Val(:value), h)
 end
 function Base.isequal(a::Value, b::Value)
-    _isequal_oneof(a.value, b.value)
+    _isequal_oneof(a, b, Val(:value))
 end
 
 # OrMonoid
@@ -147,24 +148,24 @@ Base.isequal(a::Attribute, b::Attribute) = isequal(a.name, b.name) && isequal(a.
 
 # Term
 function Base.:(==)(a::Term, b::Term)
-    _isequal_oneof(a.term_type, b.term_type)
+    _isequal_oneof(a, b, Val(:term_type))
 end
 function Base.hash(a::Term, h::UInt)
-    _hash_oneof(a.term_type, h)
+    _hash_oneof(a, Val(:term_type), h)
 end
 function Base.isequal(a::Term, b::Term)
-    _isequal_oneof(a.term_type, b.term_type)
+    _isequal_oneof(a, b, Val(:term_type))
 end
 
 # Monoid
 function Base.:(==)(a::Monoid, b::Monoid)
-    _isequal_oneof(a.value, b.value)
+    _isequal_oneof(a, b, Val(:value))
 end
 function Base.hash(a::Monoid, h::UInt)
-    _hash_oneof(a.value, h)
+    _hash_oneof(a, Val(:value), h)
 end
 function Base.isequal(a::Monoid, b::Monoid)
-    _isequal_oneof(a.value, b.value)
+    _isequal_oneof(a, b, Val(:value))
 end
 
 # Cast
@@ -184,13 +185,13 @@ Base.isequal(a::Atom, b::Atom) = isequal(a.name, b.name) && isequal(a.terms, b.t
 
 # RelTerm
 function Base.:(==)(a::RelTerm, b::RelTerm)
-    _isequal_oneof(a.rel_term_type, b.rel_term_type)
+    _isequal_oneof(a, b, Val(:rel_term_type))
 end
 function Base.hash(a::RelTerm, h::UInt)
-    _hash_oneof(a.rel_term_type, h)
+    _hash_oneof(a, Val(:rel_term_type), h)
 end
 function Base.isequal(a::RelTerm, b::RelTerm)
-    _isequal_oneof(a.rel_term_type, b.rel_term_type)
+    _isequal_oneof(a, b, Val(:rel_term_type))
 end
 
 # Primitive
@@ -265,13 +266,13 @@ Base.isequal(a::Upsert, b::Upsert) = isequal(a.name, b.name) && isequal(a.body, 
 
 # Declaration
 function Base.:(==)(a::Declaration, b::Declaration)
-    _isequal_oneof(a.declaration_type, b.declaration_type)
+    _isequal_oneof(a, b, Val(:declaration_type))
 end
 function Base.hash(a::Declaration, h::UInt)
-    _hash_oneof(a.declaration_type, h)
+    _hash_oneof(a, Val(:declaration_type), h)
 end
 function Base.isequal(a::Declaration, b::Declaration)
-    _isequal_oneof(a.declaration_type, b.declaration_type)
+    _isequal_oneof(a, b, Val(:declaration_type))
 end
 
 # Def
@@ -291,13 +292,13 @@ Base.isequal(a::Script, b::Script) = isequal(a.constructs, b.constructs)
 
 # Construct
 function Base.:(==)(a::Construct, b::Construct)
-    _isequal_oneof(a.construct_type, b.construct_type)
+    _isequal_oneof(a, b, Val(:construct_type))
 end
 function Base.hash(a::Construct, h::UInt)
-    _hash_oneof(a.construct_type, h)
+    _hash_oneof(a, Val(:construct_type), h)
 end
 function Base.isequal(a::Construct, b::Construct)
-    _isequal_oneof(a.construct_type, b.construct_type)
+    _isequal_oneof(a, b, Val(:construct_type))
 end
 
 # Loop
@@ -307,24 +308,24 @@ Base.isequal(a::Loop, b::Loop) = isequal(a.init, b.init) && isequal(a.body, b.bo
 
 # Formula
 function Base.:(==)(a::Formula, b::Formula)
-    _isequal_oneof(a.formula_type, b.formula_type)
+    _isequal_oneof(a, b, Val(:formula_type))
 end
 function Base.hash(a::Formula, h::UInt)
-    _hash_oneof(a.formula_type, h)
+    _hash_oneof(a, Val(:formula_type), h)
 end
 function Base.isequal(a::Formula, b::Formula)
-    _isequal_oneof(a.formula_type, b.formula_type)
+    _isequal_oneof(a, b, Val(:formula_type))
 end
 
 # Instruction
 function Base.:(==)(a::Instruction, b::Instruction)
-    _isequal_oneof(a.instr_type, b.instr_type)
+    _isequal_oneof(a, b, Val(:instr_type))
 end
 function Base.hash(a::Instruction, h::UInt)
-    _hash_oneof(a.instr_type, h)
+    _hash_oneof(a, Val(:instr_type), h)
 end
 function Base.isequal(a::Instruction, b::Instruction)
-    _isequal_oneof(a.instr_type, b.instr_type)
+    _isequal_oneof(a, b, Val(:instr_type))
 end
 
 # FragmentId
@@ -353,9 +354,9 @@ Base.hash(a::ExportCSVColumns, h::UInt) = hash(a.columns, h)
 Base.isequal(a::ExportCSVColumns, b::ExportCSVColumns) = isequal(a.columns, b.columns)
 
 # ExportCSVSource
-Base.:(==)(a::ExportCSVSource, b::ExportCSVSource) = _isequal_oneof(a.csv_source, b.csv_source)
-Base.hash(a::ExportCSVSource, h::UInt) = _hash_oneof(a.csv_source, h)
-Base.isequal(a::ExportCSVSource, b::ExportCSVSource) = _isequal_oneof(a.csv_source, b.csv_source)
+Base.:(==)(a::ExportCSVSource, b::ExportCSVSource) = _isequal_oneof(a, b, Val(:csv_source))
+Base.hash(a::ExportCSVSource, h::UInt) = _hash_oneof(a, Val(:csv_source), h)
+Base.isequal(a::ExportCSVSource, b::ExportCSVSource) = _isequal_oneof(a, b, Val(:csv_source))
 
 # ExportCSVConfig
 Base.:(==)(a::ExportCSVConfig, b::ExportCSVConfig) = a.path == b.path && a.transaction_output_name == b.transaction_output_name && a.csv_source == b.csv_source && a.csv_config == b.csv_config && a.data_columns == b.data_columns && a.partition_size == b.partition_size && a.compression == b.compression && a.syntax_header_row == b.syntax_header_row && a.syntax_missing_string == b.syntax_missing_string && a.syntax_delim == b.syntax_delim && a.syntax_quotechar == b.syntax_quotechar && a.syntax_escapechar == b.syntax_escapechar
@@ -475,24 +476,24 @@ Base.isequal(a::Output, b::Output) = isequal(a.name, b.name) && isequal(a.relati
 
 # Write
 function Base.:(==)(a::Write, b::Write)
-    _isequal_oneof(a.write_type, b.write_type)
+    _isequal_oneof(a, b, Val(:write_type))
 end
 function Base.hash(a::Write, h::UInt)
-    _hash_oneof(a.write_type, h)
+    _hash_oneof(a, Val(:write_type), h)
 end
 function Base.isequal(a::Write, b::Write)
-    _isequal_oneof(a.write_type, b.write_type)
+    _isequal_oneof(a, b, Val(:write_type))
 end
 
 # Export
 function Base.:(==)(a::Export, b::Export)
-    _isequal_oneof(a.export_config, b.export_config)
+    _isequal_oneof(a, b, Val(:export_config))
 end
 function Base.hash(a::Export, h::UInt)
-    _hash_oneof(a.export_config, h)
+    _hash_oneof(a, Val(:export_config), h)
 end
 function Base.isequal(a::Export, b::Export)
-    _isequal_oneof(a.export_config, b.export_config)
+    _isequal_oneof(a, b, Val(:export_config))
 end
 
 # IVMConfig
@@ -512,13 +513,13 @@ Base.isequal(a::Epoch, b::Epoch) = isequal(a.writes, b.writes) && isequal(a.read
 
 # Read
 function Base.:(==)(a::Read, b::Read)
-    _isequal_oneof(a.read_type, b.read_type)
+    _isequal_oneof(a, b, Val(:read_type))
 end
 function Base.hash(a::Read, h::UInt)
-    _hash_oneof(a.read_type, h)
+    _hash_oneof(a, Val(:read_type), h)
 end
 function Base.isequal(a::Read, b::Read)
-    _isequal_oneof(a.read_type, b.read_type)
+    _isequal_oneof(a, b, Val(:read_type))
 end
 
 # Transaction
@@ -533,13 +534,13 @@ Base.isequal(a::WhatIf, b::WhatIf) = isequal(a.branch, b.branch) && isequal(a.ep
 
 # Constraint
 function Base.:(==)(a::Constraint, b::Constraint)
-    _isequal_oneof(a.constraint_type, b.constraint_type)
+    _isequal_oneof(a, b, Val(:constraint_type))
 end
 function Base.hash(a::Constraint, h::UInt)
-    _hash_oneof(a.constraint_type, h)
+    _hash_oneof(a, Val(:constraint_type), h)
 end
 function Base.isequal(a::Constraint, b::Constraint)
-    _isequal_oneof(a.constraint_type, b.constraint_type)
+    _isequal_oneof(a, b, Val(:constraint_type))
 end
 
 # FunctionalDependency
@@ -564,13 +565,13 @@ Base.isequal(a::CSVConfig, b::CSVConfig) = isequal(a.header_row, b.header_row) &
 
 # BeTreeLocator
 function Base.:(==)(a::BeTreeLocator, b::BeTreeLocator)
-    _isequal_oneof(a.location, b.location) && a.element_count == b.element_count && a.tree_height == b.tree_height
+    _isequal_oneof(a, b, Val(:location)) && a.element_count == b.element_count && a.tree_height == b.tree_height
 end
 function Base.hash(a::BeTreeLocator, h::UInt)
-    hash(a.tree_height, hash(a.element_count, _hash_oneof(a.location, h)))
+    hash(a.tree_height, hash(a.element_count, _hash_oneof(a, Val(:location), h)))
 end
 function Base.isequal(a::BeTreeLocator, b::BeTreeLocator)
-    _isequal_oneof(a.location, b.location) && isequal(a.element_count, b.element_count) && isequal(a.tree_height, b.tree_height)
+    _isequal_oneof(a, b, Val(:location)) && isequal(a.element_count, b.element_count) && isequal(a.tree_height, b.tree_height)
 end
 
 # EDB
@@ -614,9 +615,9 @@ Base.hash(a::CDCTargets, h::UInt) = hash(a.deletes, hash(a.inserts, h))
 Base.isequal(a::CDCTargets, b::CDCTargets) = isequal(a.inserts, b.inserts) && isequal(a.deletes, b.deletes)
 
 # TargetRelations
-Base.:(==)(a::TargetRelations, b::TargetRelations) = a.keys == b.keys && a.synthetic_key == b.synthetic_key && a.load_errors == b.load_errors && _isequal_oneof(a.body, b.body)
-Base.hash(a::TargetRelations, h::UInt) = _hash_oneof(a.body, hash(a.load_errors, hash(a.synthetic_key, hash(a.keys, h))))
-Base.isequal(a::TargetRelations, b::TargetRelations) = isequal(a.keys, b.keys) && isequal(a.synthetic_key, b.synthetic_key) && isequal(a.load_errors, b.load_errors) && _isequal_oneof(a.body, b.body)
+Base.:(==)(a::TargetRelations, b::TargetRelations) = a.keys == b.keys && a.synthetic_key == b.synthetic_key && a.load_errors == b.load_errors && _isequal_oneof(a, b, Val(:body))
+Base.hash(a::TargetRelations, h::UInt) = _hash_oneof(a, Val(:body), hash(a.load_errors, hash(a.synthetic_key, hash(a.keys, h))))
+Base.isequal(a::TargetRelations, b::TargetRelations) = isequal(a.keys, b.keys) && isequal(a.synthetic_key, b.synthetic_key) && isequal(a.load_errors, b.load_errors) && _isequal_oneof(a, b, Val(:body))
 
 # CSVData
 Base.:(==)(a::CSVData, b::CSVData) = a.locator == b.locator && a.config == b.config && a.columns == b.columns && a.asof == b.asof && a.relations == b.relations
@@ -625,11 +626,11 @@ Base.isequal(a::CSVData, b::CSVData) = isequal(a.locator, b.locator) && isequal(
 
 # Data
 function Base.:(==)(a::Data, b::Data)
-    _isequal_oneof(a.data_type, b.data_type)
+    _isequal_oneof(a, b, Val(:data_type))
 end
 function Base.hash(a::Data, h::UInt)
-    _hash_oneof(a.data_type, h)
+    _hash_oneof(a, Val(:data_type), h)
 end
 function Base.isequal(a::Data, b::Data)
-    _isequal_oneof(a.data_type, b.data_type)
+    _isequal_oneof(a, b, Val(:data_type))
 end
