@@ -157,8 +157,7 @@ function _collect_read_ids!(ids::Set{LQPRelationId}, _export::Export)
         csv_config = config[]::ExportCSVConfig
         if isempty(csv_config.data_columns)
             # v2: data source is specified via csv_source
-            csv_source = csv_config.csv_source
-            src = csv_source === nothing ? nothing : csv_source.csv_source
+            src = isnothing(csv_config.csv_source) ? nothing : csv_config.csv_source.csv_source
             if src !== nothing
                 if src.name == :gnf_columns
                     for column in (src[]::ExportCSVColumns).columns
