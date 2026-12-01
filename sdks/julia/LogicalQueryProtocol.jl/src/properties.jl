@@ -123,16 +123,15 @@ function collect_demanded_relations(epoch::Epoch)
 end
 
 function _collect_read_ids!(ids::Set{LQPRelationId}, read::Read)
-    read_type = read.read_type
-    read_type === nothing && return nothing
-    if read_type.name == :demand
-        _collect_read_ids!(ids, read_type[]::Demand)
-    elseif read_type.name == :output
-        _collect_read_ids!(ids, read_type[]::Output)
-    elseif read_type.name == :abort
-        _collect_read_ids!(ids, read_type[]::Abort)
-    elseif read_type.name == :var"#export"
-        _collect_read_ids!(ids, read_type[]::Export)
+    isnothing(read.read_type) && return nothing
+    if read.read_type.name == :demand
+        _collect_read_ids!(ids, read.read_type[]::Demand)
+    elseif read.read_type.name == :output
+        _collect_read_ids!(ids, read.read_type[]::Output)
+    elseif read.read_type.name == :abort
+        _collect_read_ids!(ids, read.read_type[]::Abort)
+    elseif read.read_type.name == :var"#export"
+        _collect_read_ids!(ids, read.read_type[]::Export)
     else
         @assert false
     end
@@ -151,14 +150,14 @@ function _collect_read_ids!(ids::Set{LQPRelationId}, abort::Abort)
     return nothing
 end
 function _collect_read_ids!(ids::Set{LQPRelationId}, _export::Export)
+    isnothing(_export.export_config) && return nothing
     config = _export.export_config
-    config === nothing && return nothing
     if config.name == :csv_config
         csv_config = config[]::ExportCSVConfig
         if isempty(csv_config.data_columns)
             # v2: data source is specified via csv_source
             src = isnothing(csv_config.csv_source) ? nothing : csv_config.csv_source.csv_source
-            if src !== nothing
+            if !isnothing(src)
                 if src.name == :gnf_columns
                     for column in (src[]::ExportCSVColumns).columns
                         !isnothing(column.column_data) && push!(ids, persistent_id(column.column_data))
