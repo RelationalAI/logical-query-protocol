@@ -1,0 +1,32 @@
+(transaction
+  (epoch
+    (writes
+      (define
+        (fragment :f1
+          ;; A file the storage provider reports as not found is skipped; with no file
+          ;; left, the relations load empty.
+          (csv_data
+            (csv_locator
+              (paths "s3://bucket/optional_a.csv" "s3://bucket/optional_b.csv")
+              (skip_missing_files true))
+            (csv_config {})
+            (columns
+              (column "id" :optional_id [INT])
+              (column "value" :optional_value [STRING]))
+            (asof "2025-04-01T00:00:00Z"))
+
+          ;; Without the option, a file that is not found fails the load.
+          (csv_data
+            (csv_locator
+              (paths "s3://bucket/required.csv"))
+            (csv_config {})
+            (columns
+              (column "id" :required_id [INT])
+              (column "value" :required_value [STRING]))
+            (asof "2025-04-01T00:00:00Z")))))
+
+    (reads
+      (output :optional_id :optional_id)
+      (output :optional_value :optional_value)
+      (output :required_id :required_id)
+      (output :required_value :required_value))))

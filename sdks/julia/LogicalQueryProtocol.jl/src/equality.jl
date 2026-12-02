@@ -553,9 +553,9 @@ Base.hash(a::BeTreeConfig, h::UInt) = hash(a.max_leaf, hash(a.max_deltas, hash(a
 Base.isequal(a::BeTreeConfig, b::BeTreeConfig) = isequal(a.epsilon, b.epsilon) && isequal(a.max_pivots, b.max_pivots) && isequal(a.max_deltas, b.max_deltas) && isequal(a.max_leaf, b.max_leaf)
 
 # CSVLocator
-Base.:(==)(a::CSVLocator, b::CSVLocator) = a.paths == b.paths && a.inline_data == b.inline_data
-Base.hash(a::CSVLocator, h::UInt) = hash(a.inline_data, hash(a.paths, h))
-Base.isequal(a::CSVLocator, b::CSVLocator) = isequal(a.paths, b.paths) && isequal(a.inline_data, b.inline_data)
+Base.:(==)(a::CSVLocator, b::CSVLocator) = a.paths == b.paths && a.inline_data == b.inline_data && a.skip_missing_files == b.skip_missing_files
+Base.hash(a::CSVLocator, h::UInt) = hash(a.skip_missing_files, hash(a.inline_data, hash(a.paths, h)))
+Base.isequal(a::CSVLocator, b::CSVLocator) = isequal(a.paths, b.paths) && isequal(a.inline_data, b.inline_data) && isequal(a.skip_missing_files, b.skip_missing_files)
 
 # CSVConfig
 Base.:(==)(a::CSVConfig, b::CSVConfig) = a.header_row == b.header_row && a.skip == b.skip && a.new_line == b.new_line && a.delimiter == b.delimiter && a.quotechar == b.quotechar && a.escapechar == b.escapechar && a.comment == b.comment && a.missing_strings == b.missing_strings && a.decimal_separator == b.decimal_separator && a.encoding == b.encoding && a.compression == b.compression
