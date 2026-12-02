@@ -340,6 +340,7 @@ message CSVData {
 message CSVLocator {
   repeated string paths = 1; // URL(s) or filesystem path(s) for partitioned loading
   bytes inline_data = 2; // Inline CSV content (mutually exclusive with paths)
+  bool skip_missing_files = 3; // Decides whether to skip or abort if `paths` has missing files. Default: False.
 }
 
 message CSVConfig {

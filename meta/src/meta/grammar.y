@@ -100,6 +100,7 @@
 %nonterm csv_data logic.CSVData
 %nonterm csv_locator_inline_data String
 %nonterm csv_locator_paths Sequence[String]
+%nonterm csv_locator_skip_missing_files Boolean
 %nonterm _storage_integration Sequence[Tuple[String, logic.Value]]
 %nonterm csvlocator logic.CSVLocator
 %nonterm data logic.Data
@@ -1197,12 +1198,16 @@ csv_locator_paths
 csv_locator_inline_data
     : "(" "inline_data" FORMATTED_STRING ")"
 
+csv_locator_skip_missing_files
+    : "(" "skip_missing_files" boolean_value ")"
+
 csvlocator
-    : "(" "csv_locator" csv_locator_paths? csv_locator_inline_data? ")"
-      construct: $$ = logic.CSVLocator(paths=builtin.unwrap_option_or($3, list[str]()), inline_data=builtin.encode_string(builtin.unwrap_option_or($4, "")))
+    : "(" "csv_locator" csv_locator_paths? csv_locator_inline_data? csv_locator_skip_missing_files? ")"
+      construct: $$ = logic.CSVLocator(paths=builtin.unwrap_option_or($3, list[str]()), inline_data=builtin.encode_string(builtin.unwrap_option_or($4, "")), skip_missing_files=builtin.unwrap_option_or($5, False))
       deconstruct:
         $3: Optional[Sequence[String]] = $$.paths if not builtin.is_empty($$.paths) else None
         $4: Optional[String] = builtin.decode_string($$.inline_data) if builtin.decode_string($$.inline_data) != "" else None
+        $5: Optional[Boolean] = True if $$.skip_missing_files else None
 
 csv_config
     : "(" "csv_config" config_dict _storage_integration? ")"
