@@ -479,12 +479,14 @@ class CSVData(_message.Message):
     def __init__(self, locator: _Optional[_Union[CSVLocator, _Mapping]] = ..., config: _Optional[_Union[CSVConfig, _Mapping]] = ..., columns: _Optional[_Iterable[_Union[GNFColumn, _Mapping]]] = ..., asof: _Optional[str] = ..., relations: _Optional[_Union[TargetRelations, _Mapping]] = ...) -> None: ...
 
 class CSVLocator(_message.Message):
-    __slots__ = ("paths", "inline_data")
+    __slots__ = ("paths", "inline_data", "skip_missing_files")
     PATHS_FIELD_NUMBER: _ClassVar[int]
     INLINE_DATA_FIELD_NUMBER: _ClassVar[int]
+    SKIP_MISSING_FILES_FIELD_NUMBER: _ClassVar[int]
     paths: _containers.RepeatedScalarFieldContainer[str]
     inline_data: bytes
-    def __init__(self, paths: _Optional[_Iterable[str]] = ..., inline_data: _Optional[bytes] = ...) -> None: ...
+    skip_missing_files: bool
+    def __init__(self, paths: _Optional[_Iterable[str]] = ..., inline_data: _Optional[bytes] = ..., skip_missing_files: _Optional[bool] = ...) -> None: ...
 
 class CSVConfig(_message.Message):
     __slots__ = ("header_row", "skip", "new_line", "delimiter", "quotechar", "escapechar", "comment", "missing_strings", "decimal_separator", "encoding", "compression", "partition_size_mb", "storage_integration")

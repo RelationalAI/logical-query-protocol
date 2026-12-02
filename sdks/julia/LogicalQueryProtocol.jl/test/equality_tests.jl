@@ -1889,11 +1889,14 @@ end
     c3 = CSVLocator(paths=["/other/path.csv"], inline_data=UInt8[])
     c4 = CSVLocator(paths=[], inline_data=UInt8[1, 2, 3])
     c5 = CSVLocator(paths=["/path/to/file.csv"], inline_data=UInt8[])
+    c6 = CSVLocator(paths=["/path/to/file.csv"], inline_data=UInt8[], skip_missing_files=true)
 
     # Equality and inequality
     @test c1 == c2
     @test c1 != c3
     @test c1 != c4
+    @test c1 != c6
+    @test !isequal(c1, c6)
     @test isequal(c1, c2)
 
     # Hash consistency

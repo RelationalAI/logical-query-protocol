@@ -477,37 +477,43 @@ end
 struct CSVLocator
     paths::Vector{String}
     inline_data::Vector{UInt8}
+    skip_missing_files::Bool
 end
-CSVLocator(;paths = Vector{String}(), inline_data = UInt8[]) = CSVLocator(paths, inline_data)
-PB.default_values(::Type{CSVLocator}) = (;paths = Vector{String}(), inline_data = UInt8[])
-PB.field_numbers(::Type{CSVLocator}) = (;paths = 1, inline_data = 2)
+CSVLocator(;paths = Vector{String}(), inline_data = UInt8[], skip_missing_files = false) = CSVLocator(paths, inline_data, skip_missing_files)
+PB.default_values(::Type{CSVLocator}) = (;paths = Vector{String}(), inline_data = UInt8[], skip_missing_files = false)
+PB.field_numbers(::Type{CSVLocator}) = (;paths = 1, inline_data = 2, skip_missing_files = 3)
 
 function PB.decode(d::PB.AbstractProtoDecoder, ::Type{<:CSVLocator}, _endpos::Int=0, _group::Bool=false)
     paths = PB.BufferedVector{String}()
     inline_data = UInt8[]
+    skip_missing_files = false
     while !PB.message_done(d, _endpos, _group)
         field_number, wire_type = PB.decode_tag(d)
         if field_number == 1
             PB.decode!(d, paths)
         elseif field_number == 2
             inline_data = PB.decode(d, Vector{UInt8})
+        elseif field_number == 3
+            skip_missing_files = PB.decode(d, Bool)
         else
             Base.skip(d, wire_type)
         end
     end
-    return CSVLocator(paths[], inline_data)
+    return CSVLocator(paths[], inline_data, skip_missing_files)
 end
 
 function PB.encode(e::PB.AbstractProtoEncoder, x::CSVLocator)
     initpos = position(e.io)
     !isempty(x.paths) && PB.encode(e, 1, x.paths)
     !isempty(x.inline_data) && PB.encode(e, 2, x.inline_data)
+    x.skip_missing_files != false && PB.encode(e, 3, x.skip_missing_files)
     return position(e.io) - initpos
 end
 function PB._encoded_size(x::CSVLocator)
     encoded_size = 0
     !isempty(x.paths) && (encoded_size += PB._encoded_size(x.paths, 1))
     !isempty(x.inline_data) && (encoded_size += PB._encoded_size(x.inline_data, 2))
+    x.skip_missing_files != false && (encoded_size += PB._encoded_size(x.skip_missing_files, 3))
     return encoded_size
 end
 
