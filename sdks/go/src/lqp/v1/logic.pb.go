@@ -3409,13 +3409,10 @@ func (x *CSVData) GetRelations() *TargetRelations {
 }
 
 type CSVLocator struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	Paths      []string               `protobuf:"bytes,1,rep,name=paths,proto3" json:"paths,omitempty"`                             // URL(s) or filesystem path(s) for partitioned loading
-	InlineData []byte                 `protobuf:"bytes,2,opt,name=inline_data,json=inlineData,proto3" json:"inline_data,omitempty"` // Inline CSV content (mutually exclusive with paths)
-	// If true, a path the storage provider reports as not found is skipped instead of failing
-	// the load; with no path left, the relations load empty. The default is to fail the load.
-	// Has no effect with inline_data.
-	SkipMissingFiles bool `protobuf:"varint,3,opt,name=skip_missing_files,json=skipMissingFiles,proto3" json:"skip_missing_files,omitempty"`
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Paths            []string               `protobuf:"bytes,1,rep,name=paths,proto3" json:"paths,omitempty"`                                                  // URL(s) or filesystem path(s) for partitioned loading
+	InlineData       []byte                 `protobuf:"bytes,2,opt,name=inline_data,json=inlineData,proto3" json:"inline_data,omitempty"`                      // Inline CSV content (mutually exclusive with paths)
+	SkipMissingFiles bool                   `protobuf:"varint,3,opt,name=skip_missing_files,json=skipMissingFiles,proto3" json:"skip_missing_files,omitempty"` // Decides whether to skip or abort if `paths` has missing files. Default: False.
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }

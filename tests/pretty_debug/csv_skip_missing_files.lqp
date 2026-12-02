@@ -38,16 +38,36 @@
             (columns
               (column "id" 0x8d8b6f0481675ee75e539abc53f45b90 [INT])
               (column "value" 0x79f0f73f6e94c6e8aa4b3a45bfcd4690 [STRING]))
+            (asof "2025-04-01T00:00:00Z"))
+          (csv_data
+            (csv_locator (paths "s3://bucket/explicit.csv"))
+            (csv_config
+              {
+               :csv_compression ""
+               :csv_decimal_separator "."
+               :csv_delimiter ","
+               :csv_encoding "utf-8"
+               :csv_escapechar "\""
+               :csv_header_row 1i32
+               :csv_quotechar "\""
+               :csv_skip 0})
+            (columns
+              (column "id" 0x26e6b5194f3a7557681ec94dc1c33379 [INT])
+              (column "value" 0x2ec239aca51384857c66be4b059e0e18 [STRING]))
             (asof "2025-04-01T00:00:00Z")))))
     (reads
       (output :optional_id 0xa49d8e3b68e29623a1e59da0c92eb7f4)
       (output :optional_value 0xe48ec843768150c6ced33bac24f7deaa)
       (output :required_id 0x8d8b6f0481675ee75e539abc53f45b90)
-      (output :required_value 0x79f0f73f6e94c6e8aa4b3a45bfcd4690))))
+      (output :required_value 0x79f0f73f6e94c6e8aa4b3a45bfcd4690)
+      (output :explicit_id 0x26e6b5194f3a7557681ec94dc1c33379)
+      (output :explicit_value 0x2ec239aca51384857c66be4b059e0e18))))
 
 ;; Debug information
 ;; -----------------------
 ;; Original names
+;; 	 ID `0x26e6b5194f3a7557681ec94dc1c33379` -> `explicit_id`
+;; 	 ID `0x2ec239aca51384857c66be4b059e0e18` -> `explicit_value`
 ;; 	 ID `0xa49d8e3b68e29623a1e59da0c92eb7f4` -> `optional_id`
 ;; 	 ID `0xe48ec843768150c6ced33bac24f7deaa` -> `optional_value`
 ;; 	 ID `0x8d8b6f0481675ee75e539abc53f45b90` -> `required_id`

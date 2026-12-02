@@ -23,10 +23,23 @@
             (columns
               (column "id" :required_id [INT])
               (column "value" :required_value [STRING]))
+            (asof "2025-04-01T00:00:00Z"))
+
+          ;; The default written out: the same as leaving the option off.
+          (csv_data
+            (csv_locator
+              (paths "s3://bucket/explicit.csv")
+              (skip_missing_files false))
+            (csv_config {})
+            (columns
+              (column "id" :explicit_id [INT])
+              (column "value" :explicit_value [STRING]))
             (asof "2025-04-01T00:00:00Z")))))
 
     (reads
       (output :optional_id :optional_id)
       (output :optional_value :optional_value)
       (output :required_id :required_id)
-      (output :required_value :required_value))))
+      (output :required_value :required_value)
+      (output :explicit_id :explicit_id)
+      (output :explicit_value :explicit_value))))
