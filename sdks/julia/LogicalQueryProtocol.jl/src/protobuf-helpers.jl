@@ -40,17 +40,23 @@ Returns `nothing` if the OneOf field is not set.
 """
 function unwrap end
 
-unwrap(t::Write) = isnothing(t.write_type) ? nothing : t.write_type[]
-unwrap(d::Declaration) = isnothing(d.declaration_type) ? nothing : d.declaration_type[]
-unwrap(c::Constraint) = isnothing(c.constraint_type) ? nothing : c.constraint_type[]
-unwrap(f::Formula) = isnothing(f.formula_type) ? nothing : f.formula_type[]
-unwrap(t::Term) = isnothing(t.term_type) ? nothing : t.term_type[]
-unwrap(v::Value) = isnothing(v.value) ? nothing : v.value[]
-unwrap(c::Construct) = isnothing(c.construct_type) ? nothing : c.construct_type[]
-unwrap(i::Instruction) = isnothing(i.instr_type) ? nothing : i.instr_type[]
-unwrap(t::RelTerm) = isnothing(t.rel_term_type) ? nothing : t.rel_term_type[]
-unwrap(t::var"#Type") = isnothing(t.var"#type") ? nothing : t.var"#type"[]
-unwrap(t::Read) = isnothing(t.read_type) ? nothing : t.read_type[]
+# Note on reading OneOf fields: the field type is `Union{Nothing,OneOf{<:Union{...}}}`. Read
+# the field into a local exactly once and narrow it with `=== nothing` (or assert `::OneOf`)
+# before using `.name` / `[]`. Re-reading the field, or narrowing with `isnothing` (which
+# doesn't narrow on Julia 1.10), makes codegen emit a runtime `isa(v, OneOf{<:Union{...}})`,
+# which goes through the full subtyping algorithm (`jl_subtype`) on every access.
+
+unwrap(t::Write) = (o = t.write_type; o === nothing ? nothing : o[])
+unwrap(d::Declaration) = (o = d.declaration_type; o === nothing ? nothing : o[])
+unwrap(c::Constraint) = (o = c.constraint_type; o === nothing ? nothing : o[])
+unwrap(f::Formula) = (o = f.formula_type; o === nothing ? nothing : o[])
+unwrap(t::Term) = (o = t.term_type; o === nothing ? nothing : o[])
+unwrap(v::Value) = (o = v.value; o === nothing ? nothing : o[])
+unwrap(c::Construct) = (o = c.construct_type; o === nothing ? nothing : o[])
+unwrap(i::Instruction) = (o = i.instr_type; o === nothing ? nothing : o[])
+unwrap(t::RelTerm) = (o = t.rel_term_type; o === nothing ? nothing : o[])
+unwrap(t::var"#Type") = (o = t.var"#type"; o === nothing ? nothing : o[])
+unwrap(t::Read) = (o = t.read_type; o === nothing ? nothing : o[])
 
 """
 Wrapping functions for LQP protobuf types.
