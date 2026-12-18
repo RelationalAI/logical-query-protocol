@@ -211,6 +211,21 @@ end
     @test lexer.tokens[end].type == "\$"
 end
 
+@testitem "Parser - Lexer regexes are anchored" setup=[ParserSetup] begin
+    # Each lexer regex must match only at the lexer's position, without searching the rest of
+    # the input, or tokenizing becomes quadratic in the size of the input.
+    anchored(regex) = regex.compile_options & Base.PCRE.ANCHORED != 0 &&
+        regex.compile_options & Base.PCRE.NO_START_OPTIMIZE != 0
+    @test anchored(Parser._WHITESPACE_RE)
+    @test anchored(Parser._COMMENT_RE)
+    @test all(anchored(regex) for (_, regex, _) in Parser._TOKEN_SPECS)
+
+    # A token after a long stretch of input with no string still lexes, at its position.
+    lexer = Lexer("(" * repeat("a ", 10_000) * "\"s\")")
+    @test lexer.tokens[end-2].type == "STRING"
+    @test lexer.tokens[end-2].value == "s"
+end
+
 @testitem "Parser - round trip" setup=[ParserSetup] begin
     using ProtoBuf: ProtoBuf
 
