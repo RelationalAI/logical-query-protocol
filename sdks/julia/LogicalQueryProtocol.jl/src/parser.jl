@@ -139,9 +139,20 @@ function scan_decimal(d::String)
     return Proto.DecimalValue(precision, scale, value)
 end
 
-const _WHITESPACE_RE = r"\s+"
-const _COMMENT_RE = r";;.*"
-const _TOKEN_SPECS = [
+# The lexer matches each regex at the current position only. It compiles every regex
+# anchored, so that a match does not search the rest of the input for the next occurrence,
+# and without PCRE's start optimizations, which search the rest of the input for a code unit
+# that a match requires, such as the closing quote of a string. Either search makes
+# tokenizing quadratic in the size of the input. Anchoring at compile time, rather than by
+# passing `Base.PCRE.ANCHORED` to `match`, keeps PCRE's JIT.
+function _lexer_regex(regex::Regex)
+    options = regex.compile_options | Base.PCRE.ANCHORED | Base.PCRE.NO_START_OPTIMIZE
+    return Regex(regex.pattern, options, regex.match_options)
+end
+
+const _WHITESPACE_RE = _lexer_regex(r"\s+")
+const _COMMENT_RE = _lexer_regex(r";;.*")
+const _TOKEN_SPECS = [(token_type, _lexer_regex(regex), action) for (token_type, regex, action) in [
     ("LITERAL", r"::", identity),
     ("LITERAL", r"<=", identity),
     ("LITERAL", r">=", identity),
@@ -171,7 +182,7 @@ const _TOKEN_SPECS = [
     ("STRING", r"\"(?:[^\"\\]|\\.)*\"", scan_string),
     ("SYMBOL", r"[a-zA-Z_][a-zA-Z0-9_.#/-]*", scan_symbol),
     ("UINT128", r"0x[0-9a-fA-F]+", scan_uint128),
-]
+]]
 
 function tokenize!(lexer::Lexer)
     # Use ncodeunits for byte-based position tracking (UTF-8 safe)
