@@ -6,6 +6,10 @@
         LogicalQueryProtocol;
         toplevel_logger=nothing,
         mode=:typo,
+        # Only report problems whose innermost frame is in this package. JET 0.11 deprecated
+        # `target_defined_modules` for this, and JET 0.13 removed it; omitting both reports
+        # problems in every module.
+        target_modules=(LogicalQueryProtocol,),
     )
     reports = JET.get_reports(result)
 
