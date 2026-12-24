@@ -98,6 +98,22 @@ message ExportCSVConfig {
   string path = 1;
   string transaction_output_name = 12;
 
+  // If true, the engine writes to exactly `path`. If false (default), it appends the
+  // transaction ID to the file name, which associates the file with its transaction for
+  // access control. With `exact_path`, the caller must ensure that paths are unique:
+  // an existing file may be overwritten.
+  // Partitioned and compressed exports may still extend the name (`_<N>`, `.gz`).
+  //
+  // Only valid together with `path` and an explicit `csv_config.storage_integration`, and
+  // not for paths on the engine's internal stage. The engine rejects other uses.
+  // Rationale: the internal stage is shared by all users of an engine deployment, and the
+  // engine writes to it with its own credentials. The storage layer therefore cannot tell
+  // the files of different users apart, and the transaction ID in the file name is what
+  // associates a file with its owner. A name chosen by the client would break that
+  // association. On storage that the client controls, the credentials or grants of that
+  // storage decide who can write, so the file name carries no ownership information.
+  bool exact_path = 13;
+
   ExportCSVSource csv_source = 10;
   CSVConfig csv_config = 11;
 

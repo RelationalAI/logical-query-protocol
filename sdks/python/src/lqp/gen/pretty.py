@@ -224,14 +224,14 @@ class PrettyPrinter:
             assert msg.load_errors is not None
             return msg.load_errors
         else:
-            _t1891 = None
+            _t1900 = None
         return None
 
     def deconstruct_csv_data_columns_optional(self, msg: logic_pb2.CSVData) -> Sequence[logic_pb2.GNFColumn] | None:
         if msg.HasField("relations"):
             return None
         else:
-            _t1892 = None
+            _t1901 = None
         return msg.columns
 
     def deconstruct_csv_data_relations_optional(self, msg: logic_pb2.CSVData) -> logic_pb2.TargetRelations | None:
@@ -239,168 +239,168 @@ class PrettyPrinter:
             assert msg.relations is not None
             return msg.relations
         else:
-            _t1893 = None
+            _t1902 = None
         return None
 
     def deconstruct_export_csv_output_location(self, msg: transactions_pb2.ExportCSVConfig) -> tuple[str, str]:
         return (msg.path, msg.transaction_output_name,)
 
     def _make_value_int32(self, v: int) -> logic_pb2.Value:
-        _t1894 = logic_pb2.Value(int32_value=v)
-        return _t1894
+        _t1903 = logic_pb2.Value(int32_value=v)
+        return _t1903
 
     def _make_value_int64(self, v: int) -> logic_pb2.Value:
-        _t1895 = logic_pb2.Value(int_value=v)
-        return _t1895
+        _t1904 = logic_pb2.Value(int_value=v)
+        return _t1904
 
     def _make_value_float64(self, v: float) -> logic_pb2.Value:
-        _t1896 = logic_pb2.Value(float_value=v)
-        return _t1896
+        _t1905 = logic_pb2.Value(float_value=v)
+        return _t1905
 
     def _make_value_string(self, v: str) -> logic_pb2.Value:
-        _t1897 = logic_pb2.Value(string_value=v)
-        return _t1897
+        _t1906 = logic_pb2.Value(string_value=v)
+        return _t1906
 
     def _make_value_boolean(self, v: bool) -> logic_pb2.Value:
-        _t1898 = logic_pb2.Value(boolean_value=v)
-        return _t1898
+        _t1907 = logic_pb2.Value(boolean_value=v)
+        return _t1907
 
     def _make_value_uint128(self, v: logic_pb2.UInt128Value) -> logic_pb2.Value:
-        _t1899 = logic_pb2.Value(uint128_value=v)
-        return _t1899
+        _t1908 = logic_pb2.Value(uint128_value=v)
+        return _t1908
 
     def deconstruct_configure(self, msg: transactions_pb2.Configure) -> list[tuple[str, logic_pb2.Value]]:
         result = []
         if msg.ivm_config.level == transactions_pb2.MaintenanceLevel.MAINTENANCE_LEVEL_AUTO:
-            _t1900 = self._make_value_string("auto")
-            result.append(("ivm.maintenance_level", _t1900,))
+            _t1909 = self._make_value_string("auto")
+            result.append(("ivm.maintenance_level", _t1909,))
         else:
             if msg.ivm_config.level == transactions_pb2.MaintenanceLevel.MAINTENANCE_LEVEL_ALL:
-                _t1901 = self._make_value_string("all")
-                result.append(("ivm.maintenance_level", _t1901,))
+                _t1910 = self._make_value_string("all")
+                result.append(("ivm.maintenance_level", _t1910,))
             else:
                 if msg.ivm_config.level == transactions_pb2.MaintenanceLevel.MAINTENANCE_LEVEL_OFF:
-                    _t1902 = self._make_value_string("off")
-                    result.append(("ivm.maintenance_level", _t1902,))
-        _t1903 = self._make_value_int64(msg.semantics_version)
-        result.append(("semantics_version", _t1903,))
+                    _t1911 = self._make_value_string("off")
+                    result.append(("ivm.maintenance_level", _t1911,))
+        _t1912 = self._make_value_int64(msg.semantics_version)
+        result.append(("semantics_version", _t1912,))
         for pair in sorted(msg.configuration_values.items()):
             result.append(pair)
         return sorted(result)
 
     def deconstruct_csv_config(self, msg: logic_pb2.CSVConfig) -> list[tuple[str, logic_pb2.Value]]:
         result = []
-        _t1904 = self._make_value_int32(msg.header_row)
-        result.append(("csv_header_row", _t1904,))
-        _t1905 = self._make_value_int64(msg.skip)
-        result.append(("csv_skip", _t1905,))
+        _t1913 = self._make_value_int32(msg.header_row)
+        result.append(("csv_header_row", _t1913,))
+        _t1914 = self._make_value_int64(msg.skip)
+        result.append(("csv_skip", _t1914,))
         if msg.new_line != "":
-            _t1906 = self._make_value_string(msg.new_line)
-            result.append(("csv_new_line", _t1906,))
-        _t1907 = self._make_value_string(msg.delimiter)
-        result.append(("csv_delimiter", _t1907,))
-        _t1908 = self._make_value_string(msg.quotechar)
-        result.append(("csv_quotechar", _t1908,))
-        _t1909 = self._make_value_string(msg.escapechar)
-        result.append(("csv_escapechar", _t1909,))
+            _t1915 = self._make_value_string(msg.new_line)
+            result.append(("csv_new_line", _t1915,))
+        _t1916 = self._make_value_string(msg.delimiter)
+        result.append(("csv_delimiter", _t1916,))
+        _t1917 = self._make_value_string(msg.quotechar)
+        result.append(("csv_quotechar", _t1917,))
+        _t1918 = self._make_value_string(msg.escapechar)
+        result.append(("csv_escapechar", _t1918,))
         if msg.comment != "":
-            _t1910 = self._make_value_string(msg.comment)
-            result.append(("csv_comment", _t1910,))
+            _t1919 = self._make_value_string(msg.comment)
+            result.append(("csv_comment", _t1919,))
         for missing_string in msg.missing_strings:
-            _t1911 = self._make_value_string(missing_string)
-            result.append(("csv_missing_strings", _t1911,))
-        _t1912 = self._make_value_string(msg.decimal_separator)
-        result.append(("csv_decimal_separator", _t1912,))
-        _t1913 = self._make_value_string(msg.encoding)
-        result.append(("csv_encoding", _t1913,))
-        _t1914 = self._make_value_string(msg.compression)
-        result.append(("csv_compression", _t1914,))
+            _t1920 = self._make_value_string(missing_string)
+            result.append(("csv_missing_strings", _t1920,))
+        _t1921 = self._make_value_string(msg.decimal_separator)
+        result.append(("csv_decimal_separator", _t1921,))
+        _t1922 = self._make_value_string(msg.encoding)
+        result.append(("csv_encoding", _t1922,))
+        _t1923 = self._make_value_string(msg.compression)
+        result.append(("csv_compression", _t1923,))
         if msg.partition_size_mb != 0:
-            _t1915 = self._make_value_int64(msg.partition_size_mb)
-            result.append(("csv_partition_size_mb", _t1915,))
+            _t1924 = self._make_value_int64(msg.partition_size_mb)
+            result.append(("csv_partition_size_mb", _t1924,))
         return sorted(result)
 
     def deconstruct_csv_storage_integration_optional(self, msg: logic_pb2.CSVConfig) -> Sequence[tuple[str, logic_pb2.Value]] | None:
         if not msg.HasField("storage_integration"):
             return None
         else:
-            _t1916 = None
+            _t1925 = None
         assert msg.storage_integration is not None
         si = msg.storage_integration
         result = []
         if si.provider != "":
-            _t1917 = self._make_value_string(si.provider)
-            result.append(("provider", _t1917,))
+            _t1926 = self._make_value_string(si.provider)
+            result.append(("provider", _t1926,))
         if si.azure_sas_token != "":
-            _t1918 = self._make_value_string("***")
-            result.append(("azure_sas_token", _t1918,))
+            _t1927 = self._make_value_string("***")
+            result.append(("azure_sas_token", _t1927,))
         if si.s3_region != "":
-            _t1919 = self._make_value_string(si.s3_region)
-            result.append(("s3_region", _t1919,))
+            _t1928 = self._make_value_string(si.s3_region)
+            result.append(("s3_region", _t1928,))
         if si.s3_access_key_id != "":
-            _t1920 = self._make_value_string("***")
-            result.append(("s3_access_key_id", _t1920,))
+            _t1929 = self._make_value_string("***")
+            result.append(("s3_access_key_id", _t1929,))
         if si.s3_secret_access_key != "":
-            _t1921 = self._make_value_string("***")
-            result.append(("s3_secret_access_key", _t1921,))
+            _t1930 = self._make_value_string("***")
+            result.append(("s3_secret_access_key", _t1930,))
         return sorted(result)
 
     def deconstruct_betree_info_config(self, msg: logic_pb2.BeTreeInfo) -> list[tuple[str, logic_pb2.Value]]:
         result = []
-        _t1922 = self._make_value_float64(msg.storage_config.epsilon)
-        result.append(("betree_config_epsilon", _t1922,))
-        _t1923 = self._make_value_int64(msg.storage_config.max_pivots)
-        result.append(("betree_config_max_pivots", _t1923,))
-        _t1924 = self._make_value_int64(msg.storage_config.max_deltas)
-        result.append(("betree_config_max_deltas", _t1924,))
-        _t1925 = self._make_value_int64(msg.storage_config.max_leaf)
-        result.append(("betree_config_max_leaf", _t1925,))
+        _t1931 = self._make_value_float64(msg.storage_config.epsilon)
+        result.append(("betree_config_epsilon", _t1931,))
+        _t1932 = self._make_value_int64(msg.storage_config.max_pivots)
+        result.append(("betree_config_max_pivots", _t1932,))
+        _t1933 = self._make_value_int64(msg.storage_config.max_deltas)
+        result.append(("betree_config_max_deltas", _t1933,))
+        _t1934 = self._make_value_int64(msg.storage_config.max_leaf)
+        result.append(("betree_config_max_leaf", _t1934,))
         if msg.relation_locator.HasField("root_pageid"):
             if msg.relation_locator.root_pageid is not None:
                 assert msg.relation_locator.root_pageid is not None
-                _t1926 = self._make_value_uint128(msg.relation_locator.root_pageid)
-                result.append(("betree_locator_root_pageid", _t1926,))
+                _t1935 = self._make_value_uint128(msg.relation_locator.root_pageid)
+                result.append(("betree_locator_root_pageid", _t1935,))
         if msg.relation_locator.HasField("inline_data"):
             if msg.relation_locator.inline_data is not None:
                 assert msg.relation_locator.inline_data is not None
-                _t1927 = self._make_value_string(msg.relation_locator.inline_data.decode('utf-8'))
-                result.append(("betree_locator_inline_data", _t1927,))
-        _t1928 = self._make_value_int64(msg.relation_locator.element_count)
-        result.append(("betree_locator_element_count", _t1928,))
-        _t1929 = self._make_value_int64(msg.relation_locator.tree_height)
-        result.append(("betree_locator_tree_height", _t1929,))
+                _t1936 = self._make_value_string(msg.relation_locator.inline_data.decode('utf-8'))
+                result.append(("betree_locator_inline_data", _t1936,))
+        _t1937 = self._make_value_int64(msg.relation_locator.element_count)
+        result.append(("betree_locator_element_count", _t1937,))
+        _t1938 = self._make_value_int64(msg.relation_locator.tree_height)
+        result.append(("betree_locator_tree_height", _t1938,))
         return sorted(result)
 
     def deconstruct_export_csv_config(self, msg: transactions_pb2.ExportCSVConfig) -> list[tuple[str, logic_pb2.Value]]:
         result = []
         if msg.partition_size is not None:
             assert msg.partition_size is not None
-            _t1930 = self._make_value_int64(msg.partition_size)
-            result.append(("partition_size", _t1930,))
+            _t1939 = self._make_value_int64(msg.partition_size)
+            result.append(("partition_size", _t1939,))
         if msg.compression is not None:
             assert msg.compression is not None
-            _t1931 = self._make_value_string(msg.compression)
-            result.append(("compression", _t1931,))
+            _t1940 = self._make_value_string(msg.compression)
+            result.append(("compression", _t1940,))
         if msg.syntax_header_row is not None:
             assert msg.syntax_header_row is not None
-            _t1932 = self._make_value_boolean(msg.syntax_header_row)
-            result.append(("syntax_header_row", _t1932,))
+            _t1941 = self._make_value_boolean(msg.syntax_header_row)
+            result.append(("syntax_header_row", _t1941,))
         if msg.syntax_missing_string is not None:
             assert msg.syntax_missing_string is not None
-            _t1933 = self._make_value_string(msg.syntax_missing_string)
-            result.append(("syntax_missing_string", _t1933,))
+            _t1942 = self._make_value_string(msg.syntax_missing_string)
+            result.append(("syntax_missing_string", _t1942,))
         if msg.syntax_delim is not None:
             assert msg.syntax_delim is not None
-            _t1934 = self._make_value_string(msg.syntax_delim)
-            result.append(("syntax_delim", _t1934,))
+            _t1943 = self._make_value_string(msg.syntax_delim)
+            result.append(("syntax_delim", _t1943,))
         if msg.syntax_quotechar is not None:
             assert msg.syntax_quotechar is not None
-            _t1935 = self._make_value_string(msg.syntax_quotechar)
-            result.append(("syntax_quotechar", _t1935,))
+            _t1944 = self._make_value_string(msg.syntax_quotechar)
+            result.append(("syntax_quotechar", _t1944,))
         if msg.syntax_escapechar is not None:
             assert msg.syntax_escapechar is not None
-            _t1936 = self._make_value_string(msg.syntax_escapechar)
-            result.append(("syntax_escapechar", _t1936,))
+            _t1945 = self._make_value_string(msg.syntax_escapechar)
+            result.append(("syntax_escapechar", _t1945,))
         return sorted(result)
 
     def mask_secret_value(self, pair: tuple[str, str]) -> str:
@@ -412,14 +412,14 @@ class PrettyPrinter:
             assert msg.scope is not None
             return msg.scope
         else:
-            _t1937 = None
+            _t1946 = None
         return None
 
     def deconstruct_iceberg_data_columns_optional(self, msg: logic_pb2.IcebergData) -> Sequence[logic_pb2.GNFColumn] | None:
         if msg.HasField("relations"):
             return None
         else:
-            _t1938 = None
+            _t1947 = None
         return msg.columns
 
     def deconstruct_iceberg_data_relations_optional(self, msg: logic_pb2.IcebergData) -> logic_pb2.TargetRelations | None:
@@ -427,7 +427,7 @@ class PrettyPrinter:
             assert msg.relations is not None
             return msg.relations
         else:
-            _t1939 = None
+            _t1948 = None
         return None
 
     def deconstruct_iceberg_data_from_snapshot_optional(self, msg: logic_pb2.IcebergData) -> str | None:
@@ -436,7 +436,7 @@ class PrettyPrinter:
             assert msg.from_snapshot is not None
             return msg.from_snapshot
         else:
-            _t1940 = None
+            _t1949 = None
         return None
 
     def deconstruct_iceberg_data_to_snapshot_optional(self, msg: logic_pb2.IcebergData) -> str | None:
@@ -445,7 +445,7 @@ class PrettyPrinter:
             assert msg.to_snapshot is not None
             return msg.to_snapshot
         else:
-            _t1941 = None
+            _t1950 = None
         return None
 
     def deconstruct_export_iceberg_config_optional(self, msg: transactions_pb2.ExportIcebergConfig) -> Sequence[tuple[str, logic_pb2.Value]] | None:
@@ -453,20 +453,20 @@ class PrettyPrinter:
         assert msg.prefix is not None
         if msg.prefix != "":
             assert msg.prefix is not None
-            _t1942 = self._make_value_string(msg.prefix)
-            result.append(("prefix", _t1942,))
+            _t1951 = self._make_value_string(msg.prefix)
+            result.append(("prefix", _t1951,))
         assert msg.target_file_size_bytes is not None
         if msg.target_file_size_bytes != 0:
             assert msg.target_file_size_bytes is not None
-            _t1943 = self._make_value_int64(msg.target_file_size_bytes)
-            result.append(("target_file_size_bytes", _t1943,))
+            _t1952 = self._make_value_int64(msg.target_file_size_bytes)
+            result.append(("target_file_size_bytes", _t1952,))
         if msg.compression != "":
-            _t1944 = self._make_value_string(msg.compression)
-            result.append(("compression", _t1944,))
+            _t1953 = self._make_value_string(msg.compression)
+            result.append(("compression", _t1953,))
         if len(result) == 0:
             return None
         else:
-            _t1945 = None
+            _t1954 = None
         return sorted(result)
 
     def deconstruct_relation_id_string(self, msg: logic_pb2.RelationId) -> str:
@@ -479,7 +479,7 @@ class PrettyPrinter:
         if name is None:
             return self.relation_id_to_uint128(msg)
         else:
-            _t1946 = None
+            _t1955 = None
         return None
 
     def deconstruct_bindings(self, abs: logic_pb2.Abstraction) -> tuple[Sequence[logic_pb2.Binding], Sequence[logic_pb2.Binding]]:
@@ -494,2610 +494,2378 @@ class PrettyPrinter:
     # --- Pretty-print methods ---
 
     def pretty_transaction(self, msg: transactions_pb2.Transaction):
-        flat875 = self._try_flat(msg, self.pretty_transaction)
-        if flat875 is not None:
-            assert flat875 is not None
-            self.write(flat875)
+        flat879 = self._try_flat(msg, self.pretty_transaction)
+        if flat879 is not None:
+            assert flat879 is not None
+            self.write(flat879)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("configure"):
-                _t1732 = _dollar_dollar.configure
+                _t1740 = _dollar_dollar.configure
             else:
-                _t1732 = None
+                _t1740 = None
             if _dollar_dollar.HasField("sync"):
-                _t1733 = _dollar_dollar.sync
+                _t1741 = _dollar_dollar.sync
             else:
-                _t1733 = None
-            fields866 = (_t1732, _t1733, _dollar_dollar.epochs,)
-            assert fields866 is not None
-            unwrapped_fields867 = fields866
+                _t1741 = None
+            fields870 = (_t1740, _t1741, _dollar_dollar.epochs,)
+            assert fields870 is not None
+            unwrapped_fields871 = fields870
             self.write("(transaction")
             self.indent_sexp()
-            field868 = unwrapped_fields867[0]
-            if field868 is not None:
+            field872 = unwrapped_fields871[0]
+            if field872 is not None:
                 self.newline()
-                assert field868 is not None
-                opt_val869 = field868
-                self.pretty_configure(opt_val869)
-            field870 = unwrapped_fields867[1]
-            if field870 is not None:
+                assert field872 is not None
+                opt_val873 = field872
+                self.pretty_configure(opt_val873)
+            field874 = unwrapped_fields871[1]
+            if field874 is not None:
                 self.newline()
-                assert field870 is not None
-                opt_val871 = field870
-                self.pretty_sync(opt_val871)
-            field872 = unwrapped_fields867[2]
-            if not len(field872) == 0:
+                assert field874 is not None
+                opt_val875 = field874
+                self.pretty_sync(opt_val875)
+            field876 = unwrapped_fields871[2]
+            if not len(field876) == 0:
                 self.newline()
-                for i874, elem873 in enumerate(field872):
-                    if (i874 > 0):
+                for i878, elem877 in enumerate(field876):
+                    if (i878 > 0):
                         self.newline()
-                    self.pretty_epoch(elem873)
+                    self.pretty_epoch(elem877)
             self.dedent()
             self.write(")")
 
     def pretty_configure(self, msg: transactions_pb2.Configure):
-        flat878 = self._try_flat(msg, self.pretty_configure)
-        if flat878 is not None:
-            assert flat878 is not None
-            self.write(flat878)
-            return None
-        else:
-            _dollar_dollar = msg
-            _t1734 = self.deconstruct_configure(_dollar_dollar)
-            fields876 = _t1734
-            assert fields876 is not None
-            unwrapped_fields877 = fields876
-            self.write("(configure")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_config_dict(unwrapped_fields877)
-            self.dedent()
-            self.write(")")
-
-    def pretty_config_dict(self, msg: Sequence[tuple[str, logic_pb2.Value]]):
-        flat882 = self._try_flat(msg, self.pretty_config_dict)
+        flat882 = self._try_flat(msg, self.pretty_configure)
         if flat882 is not None:
             assert flat882 is not None
             self.write(flat882)
             return None
         else:
-            fields879 = msg
+            _dollar_dollar = msg
+            _t1742 = self.deconstruct_configure(_dollar_dollar)
+            fields880 = _t1742
+            assert fields880 is not None
+            unwrapped_fields881 = fields880
+            self.write("(configure")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_config_dict(unwrapped_fields881)
+            self.dedent()
+            self.write(")")
+
+    def pretty_config_dict(self, msg: Sequence[tuple[str, logic_pb2.Value]]):
+        flat886 = self._try_flat(msg, self.pretty_config_dict)
+        if flat886 is not None:
+            assert flat886 is not None
+            self.write(flat886)
+            return None
+        else:
+            fields883 = msg
             self.write("{")
             self.indent()
-            if not len(fields879) == 0:
+            if not len(fields883) == 0:
                 self.newline()
-                for i881, elem880 in enumerate(fields879):
-                    if (i881 > 0):
+                for i885, elem884 in enumerate(fields883):
+                    if (i885 > 0):
                         self.newline()
-                    self.pretty_config_key_value(elem880)
+                    self.pretty_config_key_value(elem884)
             self.dedent()
             self.write("}")
 
     def pretty_config_key_value(self, msg: tuple[str, logic_pb2.Value]):
-        flat887 = self._try_flat(msg, self.pretty_config_key_value)
-        if flat887 is not None:
-            assert flat887 is not None
-            self.write(flat887)
+        flat891 = self._try_flat(msg, self.pretty_config_key_value)
+        if flat891 is not None:
+            assert flat891 is not None
+            self.write(flat891)
             return None
         else:
             _dollar_dollar = msg
-            fields883 = (_dollar_dollar[0], _dollar_dollar[1],)
-            assert fields883 is not None
-            unwrapped_fields884 = fields883
+            fields887 = (_dollar_dollar[0], _dollar_dollar[1],)
+            assert fields887 is not None
+            unwrapped_fields888 = fields887
             self.write(":")
-            field885 = unwrapped_fields884[0]
-            self.write(field885)
+            field889 = unwrapped_fields888[0]
+            self.write(field889)
             self.write(" ")
-            field886 = unwrapped_fields884[1]
-            self.pretty_raw_value(field886)
+            field890 = unwrapped_fields888[1]
+            self.pretty_raw_value(field890)
 
     def pretty_raw_value(self, msg: logic_pb2.Value):
-        flat913 = self._try_flat(msg, self.pretty_raw_value)
-        if flat913 is not None:
-            assert flat913 is not None
-            self.write(flat913)
+        flat917 = self._try_flat(msg, self.pretty_raw_value)
+        if flat917 is not None:
+            assert flat917 is not None
+            self.write(flat917)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("date_value"):
-                _t1735 = _dollar_dollar.date_value
+                _t1743 = _dollar_dollar.date_value
             else:
-                _t1735 = None
-            deconstruct_result911 = _t1735
-            if deconstruct_result911 is not None:
-                assert deconstruct_result911 is not None
-                unwrapped912 = deconstruct_result911
-                self.pretty_raw_date(unwrapped912)
+                _t1743 = None
+            deconstruct_result915 = _t1743
+            if deconstruct_result915 is not None:
+                assert deconstruct_result915 is not None
+                unwrapped916 = deconstruct_result915
+                self.pretty_raw_date(unwrapped916)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("datetime_value"):
-                    _t1736 = _dollar_dollar.datetime_value
+                    _t1744 = _dollar_dollar.datetime_value
                 else:
-                    _t1736 = None
-                deconstruct_result909 = _t1736
-                if deconstruct_result909 is not None:
-                    assert deconstruct_result909 is not None
-                    unwrapped910 = deconstruct_result909
-                    self.pretty_raw_datetime(unwrapped910)
+                    _t1744 = None
+                deconstruct_result913 = _t1744
+                if deconstruct_result913 is not None:
+                    assert deconstruct_result913 is not None
+                    unwrapped914 = deconstruct_result913
+                    self.pretty_raw_datetime(unwrapped914)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("string_value"):
-                        _t1737 = _dollar_dollar.string_value
+                        _t1745 = _dollar_dollar.string_value
                     else:
-                        _t1737 = None
-                    deconstruct_result907 = _t1737
-                    if deconstruct_result907 is not None:
-                        assert deconstruct_result907 is not None
-                        unwrapped908 = deconstruct_result907
-                        self.write(self.format_string_value(unwrapped908))
+                        _t1745 = None
+                    deconstruct_result911 = _t1745
+                    if deconstruct_result911 is not None:
+                        assert deconstruct_result911 is not None
+                        unwrapped912 = deconstruct_result911
+                        self.write(self.format_string_value(unwrapped912))
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("int32_value"):
-                            _t1738 = _dollar_dollar.int32_value
+                            _t1746 = _dollar_dollar.int32_value
                         else:
-                            _t1738 = None
-                        deconstruct_result905 = _t1738
-                        if deconstruct_result905 is not None:
-                            assert deconstruct_result905 is not None
-                            unwrapped906 = deconstruct_result905
-                            self.write((str(unwrapped906) + 'i32'))
+                            _t1746 = None
+                        deconstruct_result909 = _t1746
+                        if deconstruct_result909 is not None:
+                            assert deconstruct_result909 is not None
+                            unwrapped910 = deconstruct_result909
+                            self.write((str(unwrapped910) + 'i32'))
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.HasField("int_value"):
-                                _t1739 = _dollar_dollar.int_value
+                                _t1747 = _dollar_dollar.int_value
                             else:
-                                _t1739 = None
-                            deconstruct_result903 = _t1739
-                            if deconstruct_result903 is not None:
-                                assert deconstruct_result903 is not None
-                                unwrapped904 = deconstruct_result903
-                                self.write(str(unwrapped904))
+                                _t1747 = None
+                            deconstruct_result907 = _t1747
+                            if deconstruct_result907 is not None:
+                                assert deconstruct_result907 is not None
+                                unwrapped908 = deconstruct_result907
+                                self.write(str(unwrapped908))
                             else:
                                 _dollar_dollar = msg
                                 if _dollar_dollar.HasField("float32_value"):
-                                    _t1740 = _dollar_dollar.float32_value
+                                    _t1748 = _dollar_dollar.float32_value
                                 else:
-                                    _t1740 = None
-                                deconstruct_result901 = _t1740
-                                if deconstruct_result901 is not None:
-                                    assert deconstruct_result901 is not None
-                                    unwrapped902 = deconstruct_result901
-                                    self.write(self.format_float32_literal(unwrapped902))
+                                    _t1748 = None
+                                deconstruct_result905 = _t1748
+                                if deconstruct_result905 is not None:
+                                    assert deconstruct_result905 is not None
+                                    unwrapped906 = deconstruct_result905
+                                    self.write(self.format_float32_literal(unwrapped906))
                                 else:
                                     _dollar_dollar = msg
                                     if _dollar_dollar.HasField("float_value"):
-                                        _t1741 = _dollar_dollar.float_value
+                                        _t1749 = _dollar_dollar.float_value
                                     else:
-                                        _t1741 = None
-                                    deconstruct_result899 = _t1741
-                                    if deconstruct_result899 is not None:
-                                        assert deconstruct_result899 is not None
-                                        unwrapped900 = deconstruct_result899
-                                        self.write(str(unwrapped900))
+                                        _t1749 = None
+                                    deconstruct_result903 = _t1749
+                                    if deconstruct_result903 is not None:
+                                        assert deconstruct_result903 is not None
+                                        unwrapped904 = deconstruct_result903
+                                        self.write(str(unwrapped904))
                                     else:
                                         _dollar_dollar = msg
                                         if _dollar_dollar.HasField("uint32_value"):
-                                            _t1742 = _dollar_dollar.uint32_value
+                                            _t1750 = _dollar_dollar.uint32_value
                                         else:
-                                            _t1742 = None
-                                        deconstruct_result897 = _t1742
-                                        if deconstruct_result897 is not None:
-                                            assert deconstruct_result897 is not None
-                                            unwrapped898 = deconstruct_result897
-                                            self.write((str(unwrapped898) + 'u32'))
+                                            _t1750 = None
+                                        deconstruct_result901 = _t1750
+                                        if deconstruct_result901 is not None:
+                                            assert deconstruct_result901 is not None
+                                            unwrapped902 = deconstruct_result901
+                                            self.write((str(unwrapped902) + 'u32'))
                                         else:
                                             _dollar_dollar = msg
                                             if _dollar_dollar.HasField("uint128_value"):
-                                                _t1743 = _dollar_dollar.uint128_value
+                                                _t1751 = _dollar_dollar.uint128_value
                                             else:
-                                                _t1743 = None
-                                            deconstruct_result895 = _t1743
-                                            if deconstruct_result895 is not None:
-                                                assert deconstruct_result895 is not None
-                                                unwrapped896 = deconstruct_result895
-                                                self.write(self.format_uint128(unwrapped896))
+                                                _t1751 = None
+                                            deconstruct_result899 = _t1751
+                                            if deconstruct_result899 is not None:
+                                                assert deconstruct_result899 is not None
+                                                unwrapped900 = deconstruct_result899
+                                                self.write(self.format_uint128(unwrapped900))
                                             else:
                                                 _dollar_dollar = msg
                                                 if _dollar_dollar.HasField("int128_value"):
-                                                    _t1744 = _dollar_dollar.int128_value
+                                                    _t1752 = _dollar_dollar.int128_value
                                                 else:
-                                                    _t1744 = None
-                                                deconstruct_result893 = _t1744
-                                                if deconstruct_result893 is not None:
-                                                    assert deconstruct_result893 is not None
-                                                    unwrapped894 = deconstruct_result893
-                                                    self.write(self.format_int128(unwrapped894))
+                                                    _t1752 = None
+                                                deconstruct_result897 = _t1752
+                                                if deconstruct_result897 is not None:
+                                                    assert deconstruct_result897 is not None
+                                                    unwrapped898 = deconstruct_result897
+                                                    self.write(self.format_int128(unwrapped898))
                                                 else:
                                                     _dollar_dollar = msg
                                                     if _dollar_dollar.HasField("decimal_value"):
-                                                        _t1745 = _dollar_dollar.decimal_value
+                                                        _t1753 = _dollar_dollar.decimal_value
                                                     else:
-                                                        _t1745 = None
-                                                    deconstruct_result891 = _t1745
-                                                    if deconstruct_result891 is not None:
-                                                        assert deconstruct_result891 is not None
-                                                        unwrapped892 = deconstruct_result891
-                                                        self.write(self.format_decimal(unwrapped892))
+                                                        _t1753 = None
+                                                    deconstruct_result895 = _t1753
+                                                    if deconstruct_result895 is not None:
+                                                        assert deconstruct_result895 is not None
+                                                        unwrapped896 = deconstruct_result895
+                                                        self.write(self.format_decimal(unwrapped896))
                                                     else:
                                                         _dollar_dollar = msg
                                                         if _dollar_dollar.HasField("boolean_value"):
-                                                            _t1746 = _dollar_dollar.boolean_value
+                                                            _t1754 = _dollar_dollar.boolean_value
                                                         else:
-                                                            _t1746 = None
-                                                        deconstruct_result889 = _t1746
-                                                        if deconstruct_result889 is not None:
-                                                            assert deconstruct_result889 is not None
-                                                            unwrapped890 = deconstruct_result889
-                                                            self.pretty_boolean_value(unwrapped890)
+                                                            _t1754 = None
+                                                        deconstruct_result893 = _t1754
+                                                        if deconstruct_result893 is not None:
+                                                            assert deconstruct_result893 is not None
+                                                            unwrapped894 = deconstruct_result893
+                                                            self.pretty_boolean_value(unwrapped894)
                                                         else:
-                                                            fields888 = msg
+                                                            fields892 = msg
                                                             self.write("missing")
 
     def pretty_raw_date(self, msg: logic_pb2.DateValue):
-        flat919 = self._try_flat(msg, self.pretty_raw_date)
-        if flat919 is not None:
-            assert flat919 is not None
-            self.write(flat919)
+        flat923 = self._try_flat(msg, self.pretty_raw_date)
+        if flat923 is not None:
+            assert flat923 is not None
+            self.write(flat923)
             return None
         else:
             _dollar_dollar = msg
-            fields914 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day),)
-            assert fields914 is not None
-            unwrapped_fields915 = fields914
+            fields918 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day),)
+            assert fields918 is not None
+            unwrapped_fields919 = fields918
             self.write("(date")
             self.indent_sexp()
             self.newline()
-            field916 = unwrapped_fields915[0]
-            self.write(str(field916))
+            field920 = unwrapped_fields919[0]
+            self.write(str(field920))
             self.newline()
-            field917 = unwrapped_fields915[1]
-            self.write(str(field917))
+            field921 = unwrapped_fields919[1]
+            self.write(str(field921))
             self.newline()
-            field918 = unwrapped_fields915[2]
-            self.write(str(field918))
+            field922 = unwrapped_fields919[2]
+            self.write(str(field922))
             self.dedent()
             self.write(")")
 
     def pretty_raw_datetime(self, msg: logic_pb2.DateTimeValue):
-        flat930 = self._try_flat(msg, self.pretty_raw_datetime)
-        if flat930 is not None:
-            assert flat930 is not None
-            self.write(flat930)
+        flat934 = self._try_flat(msg, self.pretty_raw_datetime)
+        if flat934 is not None:
+            assert flat934 is not None
+            self.write(flat934)
             return None
         else:
             _dollar_dollar = msg
-            fields920 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day), int(_dollar_dollar.hour), int(_dollar_dollar.minute), int(_dollar_dollar.second), int(_dollar_dollar.microsecond),)
-            assert fields920 is not None
-            unwrapped_fields921 = fields920
+            fields924 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day), int(_dollar_dollar.hour), int(_dollar_dollar.minute), int(_dollar_dollar.second), int(_dollar_dollar.microsecond),)
+            assert fields924 is not None
+            unwrapped_fields925 = fields924
             self.write("(datetime")
             self.indent_sexp()
             self.newline()
-            field922 = unwrapped_fields921[0]
-            self.write(str(field922))
-            self.newline()
-            field923 = unwrapped_fields921[1]
-            self.write(str(field923))
-            self.newline()
-            field924 = unwrapped_fields921[2]
-            self.write(str(field924))
-            self.newline()
-            field925 = unwrapped_fields921[3]
-            self.write(str(field925))
-            self.newline()
-            field926 = unwrapped_fields921[4]
+            field926 = unwrapped_fields925[0]
             self.write(str(field926))
             self.newline()
-            field927 = unwrapped_fields921[5]
+            field927 = unwrapped_fields925[1]
             self.write(str(field927))
-            field928 = unwrapped_fields921[6]
-            if field928 is not None:
+            self.newline()
+            field928 = unwrapped_fields925[2]
+            self.write(str(field928))
+            self.newline()
+            field929 = unwrapped_fields925[3]
+            self.write(str(field929))
+            self.newline()
+            field930 = unwrapped_fields925[4]
+            self.write(str(field930))
+            self.newline()
+            field931 = unwrapped_fields925[5]
+            self.write(str(field931))
+            field932 = unwrapped_fields925[6]
+            if field932 is not None:
                 self.newline()
-                assert field928 is not None
-                opt_val929 = field928
-                self.write(str(opt_val929))
+                assert field932 is not None
+                opt_val933 = field932
+                self.write(str(opt_val933))
             self.dedent()
             self.write(")")
 
     def pretty_boolean_value(self, msg: bool):
         _dollar_dollar = msg
         if _dollar_dollar:
-            _t1747 = ()
+            _t1755 = ()
         else:
-            _t1747 = None
-        deconstruct_result933 = _t1747
-        if deconstruct_result933 is not None:
-            assert deconstruct_result933 is not None
-            unwrapped934 = deconstruct_result933
+            _t1755 = None
+        deconstruct_result937 = _t1755
+        if deconstruct_result937 is not None:
+            assert deconstruct_result937 is not None
+            unwrapped938 = deconstruct_result937
             self.write("true")
         else:
             _dollar_dollar = msg
             if not _dollar_dollar:
-                _t1748 = ()
+                _t1756 = ()
             else:
-                _t1748 = None
-            deconstruct_result931 = _t1748
-            if deconstruct_result931 is not None:
-                assert deconstruct_result931 is not None
-                unwrapped932 = deconstruct_result931
+                _t1756 = None
+            deconstruct_result935 = _t1756
+            if deconstruct_result935 is not None:
+                assert deconstruct_result935 is not None
+                unwrapped936 = deconstruct_result935
                 self.write("false")
             else:
                 raise ParseError("No matching rule for boolean_value")
 
     def pretty_sync(self, msg: transactions_pb2.Sync):
-        flat939 = self._try_flat(msg, self.pretty_sync)
-        if flat939 is not None:
-            assert flat939 is not None
-            self.write(flat939)
+        flat943 = self._try_flat(msg, self.pretty_sync)
+        if flat943 is not None:
+            assert flat943 is not None
+            self.write(flat943)
             return None
         else:
             _dollar_dollar = msg
-            fields935 = _dollar_dollar.fragments
-            assert fields935 is not None
-            unwrapped_fields936 = fields935
+            fields939 = _dollar_dollar.fragments
+            assert fields939 is not None
+            unwrapped_fields940 = fields939
             self.write("(sync")
             self.indent_sexp()
-            if not len(unwrapped_fields936) == 0:
+            if not len(unwrapped_fields940) == 0:
                 self.newline()
-                for i938, elem937 in enumerate(unwrapped_fields936):
-                    if (i938 > 0):
+                for i942, elem941 in enumerate(unwrapped_fields940):
+                    if (i942 > 0):
                         self.newline()
-                    self.pretty_fragment_id(elem937)
+                    self.pretty_fragment_id(elem941)
             self.dedent()
             self.write(")")
 
     def pretty_fragment_id(self, msg: fragments_pb2.FragmentId):
-        flat942 = self._try_flat(msg, self.pretty_fragment_id)
-        if flat942 is not None:
-            assert flat942 is not None
-            self.write(flat942)
+        flat946 = self._try_flat(msg, self.pretty_fragment_id)
+        if flat946 is not None:
+            assert flat946 is not None
+            self.write(flat946)
             return None
         else:
             _dollar_dollar = msg
-            fields940 = self.fragment_id_to_string(_dollar_dollar)
-            assert fields940 is not None
-            unwrapped_fields941 = fields940
+            fields944 = self.fragment_id_to_string(_dollar_dollar)
+            assert fields944 is not None
+            unwrapped_fields945 = fields944
             self.write(":")
-            self.write(unwrapped_fields941)
+            self.write(unwrapped_fields945)
 
     def pretty_epoch(self, msg: transactions_pb2.Epoch):
-        flat949 = self._try_flat(msg, self.pretty_epoch)
-        if flat949 is not None:
-            assert flat949 is not None
-            self.write(flat949)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.writes) == 0:
-                _t1749 = _dollar_dollar.writes
-            else:
-                _t1749 = None
-            if not len(_dollar_dollar.reads) == 0:
-                _t1750 = _dollar_dollar.reads
-            else:
-                _t1750 = None
-            fields943 = (_t1749, _t1750,)
-            assert fields943 is not None
-            unwrapped_fields944 = fields943
-            self.write("(epoch")
-            self.indent_sexp()
-            field945 = unwrapped_fields944[0]
-            if field945 is not None:
-                self.newline()
-                assert field945 is not None
-                opt_val946 = field945
-                self.pretty_epoch_writes(opt_val946)
-            field947 = unwrapped_fields944[1]
-            if field947 is not None:
-                self.newline()
-                assert field947 is not None
-                opt_val948 = field947
-                self.pretty_epoch_reads(opt_val948)
-            self.dedent()
-            self.write(")")
-
-    def pretty_epoch_writes(self, msg: Sequence[transactions_pb2.Write]):
-        flat953 = self._try_flat(msg, self.pretty_epoch_writes)
+        flat953 = self._try_flat(msg, self.pretty_epoch)
         if flat953 is not None:
             assert flat953 is not None
             self.write(flat953)
             return None
         else:
-            fields950 = msg
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.writes) == 0:
+                _t1757 = _dollar_dollar.writes
+            else:
+                _t1757 = None
+            if not len(_dollar_dollar.reads) == 0:
+                _t1758 = _dollar_dollar.reads
+            else:
+                _t1758 = None
+            fields947 = (_t1757, _t1758,)
+            assert fields947 is not None
+            unwrapped_fields948 = fields947
+            self.write("(epoch")
+            self.indent_sexp()
+            field949 = unwrapped_fields948[0]
+            if field949 is not None:
+                self.newline()
+                assert field949 is not None
+                opt_val950 = field949
+                self.pretty_epoch_writes(opt_val950)
+            field951 = unwrapped_fields948[1]
+            if field951 is not None:
+                self.newline()
+                assert field951 is not None
+                opt_val952 = field951
+                self.pretty_epoch_reads(opt_val952)
+            self.dedent()
+            self.write(")")
+
+    def pretty_epoch_writes(self, msg: Sequence[transactions_pb2.Write]):
+        flat957 = self._try_flat(msg, self.pretty_epoch_writes)
+        if flat957 is not None:
+            assert flat957 is not None
+            self.write(flat957)
+            return None
+        else:
+            fields954 = msg
             self.write("(writes")
             self.indent_sexp()
-            if not len(fields950) == 0:
+            if not len(fields954) == 0:
                 self.newline()
-                for i952, elem951 in enumerate(fields950):
-                    if (i952 > 0):
+                for i956, elem955 in enumerate(fields954):
+                    if (i956 > 0):
                         self.newline()
-                    self.pretty_write(elem951)
+                    self.pretty_write(elem955)
             self.dedent()
             self.write(")")
 
     def pretty_write(self, msg: transactions_pb2.Write):
-        flat962 = self._try_flat(msg, self.pretty_write)
-        if flat962 is not None:
-            assert flat962 is not None
-            self.write(flat962)
+        flat966 = self._try_flat(msg, self.pretty_write)
+        if flat966 is not None:
+            assert flat966 is not None
+            self.write(flat966)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("define"):
-                _t1751 = _dollar_dollar.define
+                _t1759 = _dollar_dollar.define
             else:
-                _t1751 = None
-            deconstruct_result960 = _t1751
-            if deconstruct_result960 is not None:
-                assert deconstruct_result960 is not None
-                unwrapped961 = deconstruct_result960
-                self.pretty_define(unwrapped961)
+                _t1759 = None
+            deconstruct_result964 = _t1759
+            if deconstruct_result964 is not None:
+                assert deconstruct_result964 is not None
+                unwrapped965 = deconstruct_result964
+                self.pretty_define(unwrapped965)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("undefine"):
-                    _t1752 = _dollar_dollar.undefine
+                    _t1760 = _dollar_dollar.undefine
                 else:
-                    _t1752 = None
-                deconstruct_result958 = _t1752
-                if deconstruct_result958 is not None:
-                    assert deconstruct_result958 is not None
-                    unwrapped959 = deconstruct_result958
-                    self.pretty_undefine(unwrapped959)
+                    _t1760 = None
+                deconstruct_result962 = _t1760
+                if deconstruct_result962 is not None:
+                    assert deconstruct_result962 is not None
+                    unwrapped963 = deconstruct_result962
+                    self.pretty_undefine(unwrapped963)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("context"):
-                        _t1753 = _dollar_dollar.context
+                        _t1761 = _dollar_dollar.context
                     else:
-                        _t1753 = None
-                    deconstruct_result956 = _t1753
-                    if deconstruct_result956 is not None:
-                        assert deconstruct_result956 is not None
-                        unwrapped957 = deconstruct_result956
-                        self.pretty_context(unwrapped957)
+                        _t1761 = None
+                    deconstruct_result960 = _t1761
+                    if deconstruct_result960 is not None:
+                        assert deconstruct_result960 is not None
+                        unwrapped961 = deconstruct_result960
+                        self.pretty_context(unwrapped961)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("snapshot"):
-                            _t1754 = _dollar_dollar.snapshot
+                            _t1762 = _dollar_dollar.snapshot
                         else:
-                            _t1754 = None
-                        deconstruct_result954 = _t1754
-                        if deconstruct_result954 is not None:
-                            assert deconstruct_result954 is not None
-                            unwrapped955 = deconstruct_result954
-                            self.pretty_snapshot(unwrapped955)
+                            _t1762 = None
+                        deconstruct_result958 = _t1762
+                        if deconstruct_result958 is not None:
+                            assert deconstruct_result958 is not None
+                            unwrapped959 = deconstruct_result958
+                            self.pretty_snapshot(unwrapped959)
                         else:
                             raise ParseError("No matching rule for write")
 
     def pretty_define(self, msg: transactions_pb2.Define):
-        flat965 = self._try_flat(msg, self.pretty_define)
-        if flat965 is not None:
-            assert flat965 is not None
-            self.write(flat965)
+        flat969 = self._try_flat(msg, self.pretty_define)
+        if flat969 is not None:
+            assert flat969 is not None
+            self.write(flat969)
             return None
         else:
             _dollar_dollar = msg
-            fields963 = _dollar_dollar.fragment
-            assert fields963 is not None
-            unwrapped_fields964 = fields963
+            fields967 = _dollar_dollar.fragment
+            assert fields967 is not None
+            unwrapped_fields968 = fields967
             self.write("(define")
             self.indent_sexp()
             self.newline()
-            self.pretty_fragment(unwrapped_fields964)
+            self.pretty_fragment(unwrapped_fields968)
             self.dedent()
             self.write(")")
 
     def pretty_fragment(self, msg: fragments_pb2.Fragment):
-        flat972 = self._try_flat(msg, self.pretty_fragment)
-        if flat972 is not None:
-            assert flat972 is not None
-            self.write(flat972)
+        flat976 = self._try_flat(msg, self.pretty_fragment)
+        if flat976 is not None:
+            assert flat976 is not None
+            self.write(flat976)
             return None
         else:
             _dollar_dollar = msg
             self.start_pretty_fragment(_dollar_dollar)
-            fields966 = (_dollar_dollar.id, _dollar_dollar.declarations,)
-            assert fields966 is not None
-            unwrapped_fields967 = fields966
+            fields970 = (_dollar_dollar.id, _dollar_dollar.declarations,)
+            assert fields970 is not None
+            unwrapped_fields971 = fields970
             self.write("(fragment")
             self.indent_sexp()
             self.newline()
-            field968 = unwrapped_fields967[0]
-            self.pretty_new_fragment_id(field968)
-            field969 = unwrapped_fields967[1]
-            if not len(field969) == 0:
+            field972 = unwrapped_fields971[0]
+            self.pretty_new_fragment_id(field972)
+            field973 = unwrapped_fields971[1]
+            if not len(field973) == 0:
                 self.newline()
-                for i971, elem970 in enumerate(field969):
-                    if (i971 > 0):
+                for i975, elem974 in enumerate(field973):
+                    if (i975 > 0):
                         self.newline()
-                    self.pretty_declaration(elem970)
+                    self.pretty_declaration(elem974)
             self.dedent()
             self.write(")")
 
     def pretty_new_fragment_id(self, msg: fragments_pb2.FragmentId):
-        flat974 = self._try_flat(msg, self.pretty_new_fragment_id)
-        if flat974 is not None:
-            assert flat974 is not None
-            self.write(flat974)
+        flat978 = self._try_flat(msg, self.pretty_new_fragment_id)
+        if flat978 is not None:
+            assert flat978 is not None
+            self.write(flat978)
             return None
         else:
-            fields973 = msg
-            self.pretty_fragment_id(fields973)
+            fields977 = msg
+            self.pretty_fragment_id(fields977)
 
     def pretty_declaration(self, msg: logic_pb2.Declaration):
-        flat983 = self._try_flat(msg, self.pretty_declaration)
-        if flat983 is not None:
-            assert flat983 is not None
-            self.write(flat983)
+        flat987 = self._try_flat(msg, self.pretty_declaration)
+        if flat987 is not None:
+            assert flat987 is not None
+            self.write(flat987)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("def"):
-                _t1755 = getattr(_dollar_dollar, 'def')
+                _t1763 = getattr(_dollar_dollar, 'def')
             else:
-                _t1755 = None
-            deconstruct_result981 = _t1755
-            if deconstruct_result981 is not None:
-                assert deconstruct_result981 is not None
-                unwrapped982 = deconstruct_result981
-                self.pretty_def(unwrapped982)
+                _t1763 = None
+            deconstruct_result985 = _t1763
+            if deconstruct_result985 is not None:
+                assert deconstruct_result985 is not None
+                unwrapped986 = deconstruct_result985
+                self.pretty_def(unwrapped986)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("algorithm"):
-                    _t1756 = _dollar_dollar.algorithm
+                    _t1764 = _dollar_dollar.algorithm
                 else:
-                    _t1756 = None
-                deconstruct_result979 = _t1756
-                if deconstruct_result979 is not None:
-                    assert deconstruct_result979 is not None
-                    unwrapped980 = deconstruct_result979
-                    self.pretty_algorithm(unwrapped980)
+                    _t1764 = None
+                deconstruct_result983 = _t1764
+                if deconstruct_result983 is not None:
+                    assert deconstruct_result983 is not None
+                    unwrapped984 = deconstruct_result983
+                    self.pretty_algorithm(unwrapped984)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("constraint"):
-                        _t1757 = _dollar_dollar.constraint
+                        _t1765 = _dollar_dollar.constraint
                     else:
-                        _t1757 = None
-                    deconstruct_result977 = _t1757
-                    if deconstruct_result977 is not None:
-                        assert deconstruct_result977 is not None
-                        unwrapped978 = deconstruct_result977
-                        self.pretty_constraint(unwrapped978)
+                        _t1765 = None
+                    deconstruct_result981 = _t1765
+                    if deconstruct_result981 is not None:
+                        assert deconstruct_result981 is not None
+                        unwrapped982 = deconstruct_result981
+                        self.pretty_constraint(unwrapped982)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("data"):
-                            _t1758 = _dollar_dollar.data
+                            _t1766 = _dollar_dollar.data
                         else:
-                            _t1758 = None
-                        deconstruct_result975 = _t1758
-                        if deconstruct_result975 is not None:
-                            assert deconstruct_result975 is not None
-                            unwrapped976 = deconstruct_result975
-                            self.pretty_data(unwrapped976)
+                            _t1766 = None
+                        deconstruct_result979 = _t1766
+                        if deconstruct_result979 is not None:
+                            assert deconstruct_result979 is not None
+                            unwrapped980 = deconstruct_result979
+                            self.pretty_data(unwrapped980)
                         else:
                             raise ParseError("No matching rule for declaration")
 
     def pretty_def(self, msg: logic_pb2.Def):
-        flat990 = self._try_flat(msg, self.pretty_def)
-        if flat990 is not None:
-            assert flat990 is not None
-            self.write(flat990)
+        flat994 = self._try_flat(msg, self.pretty_def)
+        if flat994 is not None:
+            assert flat994 is not None
+            self.write(flat994)
             return None
         else:
             _dollar_dollar = msg
             if not len(_dollar_dollar.attrs) == 0:
-                _t1759 = _dollar_dollar.attrs
+                _t1767 = _dollar_dollar.attrs
             else:
-                _t1759 = None
-            fields984 = (_dollar_dollar.name, _dollar_dollar.body, _t1759,)
-            assert fields984 is not None
-            unwrapped_fields985 = fields984
+                _t1767 = None
+            fields988 = (_dollar_dollar.name, _dollar_dollar.body, _t1767,)
+            assert fields988 is not None
+            unwrapped_fields989 = fields988
             self.write("(def")
             self.indent_sexp()
             self.newline()
-            field986 = unwrapped_fields985[0]
-            self.pretty_relation_id(field986)
+            field990 = unwrapped_fields989[0]
+            self.pretty_relation_id(field990)
             self.newline()
-            field987 = unwrapped_fields985[1]
-            self.pretty_abstraction(field987)
-            field988 = unwrapped_fields985[2]
-            if field988 is not None:
+            field991 = unwrapped_fields989[1]
+            self.pretty_abstraction(field991)
+            field992 = unwrapped_fields989[2]
+            if field992 is not None:
                 self.newline()
-                assert field988 is not None
-                opt_val989 = field988
-                self.pretty_attrs(opt_val989)
+                assert field992 is not None
+                opt_val993 = field992
+                self.pretty_attrs(opt_val993)
             self.dedent()
             self.write(")")
 
     def pretty_relation_id(self, msg: logic_pb2.RelationId):
-        flat995 = self._try_flat(msg, self.pretty_relation_id)
-        if flat995 is not None:
-            assert flat995 is not None
-            self.write(flat995)
+        flat999 = self._try_flat(msg, self.pretty_relation_id)
+        if flat999 is not None:
+            assert flat999 is not None
+            self.write(flat999)
             return None
         else:
             _dollar_dollar = msg
             if self.relation_id_to_string(_dollar_dollar) is not None:
-                _t1761 = self.deconstruct_relation_id_string(_dollar_dollar)
-                _t1760 = _t1761
+                _t1769 = self.deconstruct_relation_id_string(_dollar_dollar)
+                _t1768 = _t1769
             else:
-                _t1760 = None
-            deconstruct_result993 = _t1760
-            if deconstruct_result993 is not None:
-                assert deconstruct_result993 is not None
-                unwrapped994 = deconstruct_result993
+                _t1768 = None
+            deconstruct_result997 = _t1768
+            if deconstruct_result997 is not None:
+                assert deconstruct_result997 is not None
+                unwrapped998 = deconstruct_result997
                 self.write(":")
-                self.write(unwrapped994)
+                self.write(unwrapped998)
             else:
                 _dollar_dollar = msg
-                _t1762 = self.deconstruct_relation_id_uint128(_dollar_dollar)
-                deconstruct_result991 = _t1762
-                if deconstruct_result991 is not None:
-                    assert deconstruct_result991 is not None
-                    unwrapped992 = deconstruct_result991
-                    self.write(self.format_uint128(unwrapped992))
+                _t1770 = self.deconstruct_relation_id_uint128(_dollar_dollar)
+                deconstruct_result995 = _t1770
+                if deconstruct_result995 is not None:
+                    assert deconstruct_result995 is not None
+                    unwrapped996 = deconstruct_result995
+                    self.write(self.format_uint128(unwrapped996))
                 else:
                     raise ParseError("No matching rule for relation_id")
 
     def pretty_abstraction(self, msg: logic_pb2.Abstraction):
-        flat1000 = self._try_flat(msg, self.pretty_abstraction)
-        if flat1000 is not None:
-            assert flat1000 is not None
-            self.write(flat1000)
+        flat1004 = self._try_flat(msg, self.pretty_abstraction)
+        if flat1004 is not None:
+            assert flat1004 is not None
+            self.write(flat1004)
             return None
         else:
             _dollar_dollar = msg
-            _t1763 = self.deconstruct_bindings(_dollar_dollar)
-            fields996 = (_t1763, _dollar_dollar.value,)
-            assert fields996 is not None
-            unwrapped_fields997 = fields996
+            _t1771 = self.deconstruct_bindings(_dollar_dollar)
+            fields1000 = (_t1771, _dollar_dollar.value,)
+            assert fields1000 is not None
+            unwrapped_fields1001 = fields1000
             self.write("(")
             self.indent()
-            field998 = unwrapped_fields997[0]
-            self.pretty_bindings(field998)
+            field1002 = unwrapped_fields1001[0]
+            self.pretty_bindings(field1002)
             self.newline()
-            field999 = unwrapped_fields997[1]
-            self.pretty_formula(field999)
+            field1003 = unwrapped_fields1001[1]
+            self.pretty_formula(field1003)
             self.dedent()
             self.write(")")
 
     def pretty_bindings(self, msg: tuple[Sequence[logic_pb2.Binding], Sequence[logic_pb2.Binding]]):
-        flat1008 = self._try_flat(msg, self.pretty_bindings)
-        if flat1008 is not None:
-            assert flat1008 is not None
-            self.write(flat1008)
+        flat1012 = self._try_flat(msg, self.pretty_bindings)
+        if flat1012 is not None:
+            assert flat1012 is not None
+            self.write(flat1012)
             return None
         else:
             _dollar_dollar = msg
             if not len(_dollar_dollar[1]) == 0:
-                _t1764 = _dollar_dollar[1]
+                _t1772 = _dollar_dollar[1]
             else:
-                _t1764 = None
-            fields1001 = (_dollar_dollar[0], _t1764,)
-            assert fields1001 is not None
-            unwrapped_fields1002 = fields1001
+                _t1772 = None
+            fields1005 = (_dollar_dollar[0], _t1772,)
+            assert fields1005 is not None
+            unwrapped_fields1006 = fields1005
             self.write("[")
             self.indent()
-            field1003 = unwrapped_fields1002[0]
-            for i1005, elem1004 in enumerate(field1003):
-                if (i1005 > 0):
+            field1007 = unwrapped_fields1006[0]
+            for i1009, elem1008 in enumerate(field1007):
+                if (i1009 > 0):
                     self.newline()
-                self.pretty_binding(elem1004)
-            field1006 = unwrapped_fields1002[1]
-            if field1006 is not None:
+                self.pretty_binding(elem1008)
+            field1010 = unwrapped_fields1006[1]
+            if field1010 is not None:
                 self.newline()
-                assert field1006 is not None
-                opt_val1007 = field1006
-                self.pretty_value_bindings(opt_val1007)
+                assert field1010 is not None
+                opt_val1011 = field1010
+                self.pretty_value_bindings(opt_val1011)
             self.dedent()
             self.write("]")
 
     def pretty_binding(self, msg: logic_pb2.Binding):
-        flat1013 = self._try_flat(msg, self.pretty_binding)
-        if flat1013 is not None:
-            assert flat1013 is not None
-            self.write(flat1013)
+        flat1017 = self._try_flat(msg, self.pretty_binding)
+        if flat1017 is not None:
+            assert flat1017 is not None
+            self.write(flat1017)
             return None
         else:
             _dollar_dollar = msg
-            fields1009 = (_dollar_dollar.var.name, _dollar_dollar.type,)
-            assert fields1009 is not None
-            unwrapped_fields1010 = fields1009
-            field1011 = unwrapped_fields1010[0]
-            self.write(field1011)
+            fields1013 = (_dollar_dollar.var.name, _dollar_dollar.type,)
+            assert fields1013 is not None
+            unwrapped_fields1014 = fields1013
+            field1015 = unwrapped_fields1014[0]
+            self.write(field1015)
             self.write("::")
-            field1012 = unwrapped_fields1010[1]
-            self.pretty_type(field1012)
+            field1016 = unwrapped_fields1014[1]
+            self.pretty_type(field1016)
 
     def pretty_type(self, msg: logic_pb2.Type):
-        flat1044 = self._try_flat(msg, self.pretty_type)
-        if flat1044 is not None:
-            assert flat1044 is not None
-            self.write(flat1044)
+        flat1048 = self._try_flat(msg, self.pretty_type)
+        if flat1048 is not None:
+            assert flat1048 is not None
+            self.write(flat1048)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("unspecified_type"):
-                _t1765 = _dollar_dollar.unspecified_type
+                _t1773 = _dollar_dollar.unspecified_type
             else:
-                _t1765 = None
-            deconstruct_result1042 = _t1765
-            if deconstruct_result1042 is not None:
-                assert deconstruct_result1042 is not None
-                unwrapped1043 = deconstruct_result1042
-                self.pretty_unspecified_type(unwrapped1043)
+                _t1773 = None
+            deconstruct_result1046 = _t1773
+            if deconstruct_result1046 is not None:
+                assert deconstruct_result1046 is not None
+                unwrapped1047 = deconstruct_result1046
+                self.pretty_unspecified_type(unwrapped1047)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("string_type"):
-                    _t1766 = _dollar_dollar.string_type
+                    _t1774 = _dollar_dollar.string_type
                 else:
-                    _t1766 = None
-                deconstruct_result1040 = _t1766
-                if deconstruct_result1040 is not None:
-                    assert deconstruct_result1040 is not None
-                    unwrapped1041 = deconstruct_result1040
-                    self.pretty_string_type(unwrapped1041)
+                    _t1774 = None
+                deconstruct_result1044 = _t1774
+                if deconstruct_result1044 is not None:
+                    assert deconstruct_result1044 is not None
+                    unwrapped1045 = deconstruct_result1044
+                    self.pretty_string_type(unwrapped1045)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("int_type"):
-                        _t1767 = _dollar_dollar.int_type
+                        _t1775 = _dollar_dollar.int_type
                     else:
-                        _t1767 = None
-                    deconstruct_result1038 = _t1767
-                    if deconstruct_result1038 is not None:
-                        assert deconstruct_result1038 is not None
-                        unwrapped1039 = deconstruct_result1038
-                        self.pretty_int_type(unwrapped1039)
+                        _t1775 = None
+                    deconstruct_result1042 = _t1775
+                    if deconstruct_result1042 is not None:
+                        assert deconstruct_result1042 is not None
+                        unwrapped1043 = deconstruct_result1042
+                        self.pretty_int_type(unwrapped1043)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("float_type"):
-                            _t1768 = _dollar_dollar.float_type
+                            _t1776 = _dollar_dollar.float_type
                         else:
-                            _t1768 = None
-                        deconstruct_result1036 = _t1768
-                        if deconstruct_result1036 is not None:
-                            assert deconstruct_result1036 is not None
-                            unwrapped1037 = deconstruct_result1036
-                            self.pretty_float_type(unwrapped1037)
+                            _t1776 = None
+                        deconstruct_result1040 = _t1776
+                        if deconstruct_result1040 is not None:
+                            assert deconstruct_result1040 is not None
+                            unwrapped1041 = deconstruct_result1040
+                            self.pretty_float_type(unwrapped1041)
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.HasField("uint128_type"):
-                                _t1769 = _dollar_dollar.uint128_type
+                                _t1777 = _dollar_dollar.uint128_type
                             else:
-                                _t1769 = None
-                            deconstruct_result1034 = _t1769
-                            if deconstruct_result1034 is not None:
-                                assert deconstruct_result1034 is not None
-                                unwrapped1035 = deconstruct_result1034
-                                self.pretty_uint128_type(unwrapped1035)
+                                _t1777 = None
+                            deconstruct_result1038 = _t1777
+                            if deconstruct_result1038 is not None:
+                                assert deconstruct_result1038 is not None
+                                unwrapped1039 = deconstruct_result1038
+                                self.pretty_uint128_type(unwrapped1039)
                             else:
                                 _dollar_dollar = msg
                                 if _dollar_dollar.HasField("int128_type"):
-                                    _t1770 = _dollar_dollar.int128_type
+                                    _t1778 = _dollar_dollar.int128_type
                                 else:
-                                    _t1770 = None
-                                deconstruct_result1032 = _t1770
-                                if deconstruct_result1032 is not None:
-                                    assert deconstruct_result1032 is not None
-                                    unwrapped1033 = deconstruct_result1032
-                                    self.pretty_int128_type(unwrapped1033)
+                                    _t1778 = None
+                                deconstruct_result1036 = _t1778
+                                if deconstruct_result1036 is not None:
+                                    assert deconstruct_result1036 is not None
+                                    unwrapped1037 = deconstruct_result1036
+                                    self.pretty_int128_type(unwrapped1037)
                                 else:
                                     _dollar_dollar = msg
                                     if _dollar_dollar.HasField("date_type"):
-                                        _t1771 = _dollar_dollar.date_type
+                                        _t1779 = _dollar_dollar.date_type
                                     else:
-                                        _t1771 = None
-                                    deconstruct_result1030 = _t1771
-                                    if deconstruct_result1030 is not None:
-                                        assert deconstruct_result1030 is not None
-                                        unwrapped1031 = deconstruct_result1030
-                                        self.pretty_date_type(unwrapped1031)
+                                        _t1779 = None
+                                    deconstruct_result1034 = _t1779
+                                    if deconstruct_result1034 is not None:
+                                        assert deconstruct_result1034 is not None
+                                        unwrapped1035 = deconstruct_result1034
+                                        self.pretty_date_type(unwrapped1035)
                                     else:
                                         _dollar_dollar = msg
                                         if _dollar_dollar.HasField("datetime_type"):
-                                            _t1772 = _dollar_dollar.datetime_type
+                                            _t1780 = _dollar_dollar.datetime_type
                                         else:
-                                            _t1772 = None
-                                        deconstruct_result1028 = _t1772
-                                        if deconstruct_result1028 is not None:
-                                            assert deconstruct_result1028 is not None
-                                            unwrapped1029 = deconstruct_result1028
-                                            self.pretty_datetime_type(unwrapped1029)
+                                            _t1780 = None
+                                        deconstruct_result1032 = _t1780
+                                        if deconstruct_result1032 is not None:
+                                            assert deconstruct_result1032 is not None
+                                            unwrapped1033 = deconstruct_result1032
+                                            self.pretty_datetime_type(unwrapped1033)
                                         else:
                                             _dollar_dollar = msg
                                             if _dollar_dollar.HasField("missing_type"):
-                                                _t1773 = _dollar_dollar.missing_type
+                                                _t1781 = _dollar_dollar.missing_type
                                             else:
-                                                _t1773 = None
-                                            deconstruct_result1026 = _t1773
-                                            if deconstruct_result1026 is not None:
-                                                assert deconstruct_result1026 is not None
-                                                unwrapped1027 = deconstruct_result1026
-                                                self.pretty_missing_type(unwrapped1027)
+                                                _t1781 = None
+                                            deconstruct_result1030 = _t1781
+                                            if deconstruct_result1030 is not None:
+                                                assert deconstruct_result1030 is not None
+                                                unwrapped1031 = deconstruct_result1030
+                                                self.pretty_missing_type(unwrapped1031)
                                             else:
                                                 _dollar_dollar = msg
                                                 if _dollar_dollar.HasField("decimal_type"):
-                                                    _t1774 = _dollar_dollar.decimal_type
+                                                    _t1782 = _dollar_dollar.decimal_type
                                                 else:
-                                                    _t1774 = None
-                                                deconstruct_result1024 = _t1774
-                                                if deconstruct_result1024 is not None:
-                                                    assert deconstruct_result1024 is not None
-                                                    unwrapped1025 = deconstruct_result1024
-                                                    self.pretty_decimal_type(unwrapped1025)
+                                                    _t1782 = None
+                                                deconstruct_result1028 = _t1782
+                                                if deconstruct_result1028 is not None:
+                                                    assert deconstruct_result1028 is not None
+                                                    unwrapped1029 = deconstruct_result1028
+                                                    self.pretty_decimal_type(unwrapped1029)
                                                 else:
                                                     _dollar_dollar = msg
                                                     if _dollar_dollar.HasField("boolean_type"):
-                                                        _t1775 = _dollar_dollar.boolean_type
+                                                        _t1783 = _dollar_dollar.boolean_type
                                                     else:
-                                                        _t1775 = None
-                                                    deconstruct_result1022 = _t1775
-                                                    if deconstruct_result1022 is not None:
-                                                        assert deconstruct_result1022 is not None
-                                                        unwrapped1023 = deconstruct_result1022
-                                                        self.pretty_boolean_type(unwrapped1023)
+                                                        _t1783 = None
+                                                    deconstruct_result1026 = _t1783
+                                                    if deconstruct_result1026 is not None:
+                                                        assert deconstruct_result1026 is not None
+                                                        unwrapped1027 = deconstruct_result1026
+                                                        self.pretty_boolean_type(unwrapped1027)
                                                     else:
                                                         _dollar_dollar = msg
                                                         if _dollar_dollar.HasField("int32_type"):
-                                                            _t1776 = _dollar_dollar.int32_type
+                                                            _t1784 = _dollar_dollar.int32_type
                                                         else:
-                                                            _t1776 = None
-                                                        deconstruct_result1020 = _t1776
-                                                        if deconstruct_result1020 is not None:
-                                                            assert deconstruct_result1020 is not None
-                                                            unwrapped1021 = deconstruct_result1020
-                                                            self.pretty_int32_type(unwrapped1021)
+                                                            _t1784 = None
+                                                        deconstruct_result1024 = _t1784
+                                                        if deconstruct_result1024 is not None:
+                                                            assert deconstruct_result1024 is not None
+                                                            unwrapped1025 = deconstruct_result1024
+                                                            self.pretty_int32_type(unwrapped1025)
                                                         else:
                                                             _dollar_dollar = msg
                                                             if _dollar_dollar.HasField("float32_type"):
-                                                                _t1777 = _dollar_dollar.float32_type
+                                                                _t1785 = _dollar_dollar.float32_type
                                                             else:
-                                                                _t1777 = None
-                                                            deconstruct_result1018 = _t1777
-                                                            if deconstruct_result1018 is not None:
-                                                                assert deconstruct_result1018 is not None
-                                                                unwrapped1019 = deconstruct_result1018
-                                                                self.pretty_float32_type(unwrapped1019)
+                                                                _t1785 = None
+                                                            deconstruct_result1022 = _t1785
+                                                            if deconstruct_result1022 is not None:
+                                                                assert deconstruct_result1022 is not None
+                                                                unwrapped1023 = deconstruct_result1022
+                                                                self.pretty_float32_type(unwrapped1023)
                                                             else:
                                                                 _dollar_dollar = msg
                                                                 if _dollar_dollar.HasField("uint32_type"):
-                                                                    _t1778 = _dollar_dollar.uint32_type
+                                                                    _t1786 = _dollar_dollar.uint32_type
                                                                 else:
-                                                                    _t1778 = None
-                                                                deconstruct_result1016 = _t1778
-                                                                if deconstruct_result1016 is not None:
-                                                                    assert deconstruct_result1016 is not None
-                                                                    unwrapped1017 = deconstruct_result1016
-                                                                    self.pretty_uint32_type(unwrapped1017)
+                                                                    _t1786 = None
+                                                                deconstruct_result1020 = _t1786
+                                                                if deconstruct_result1020 is not None:
+                                                                    assert deconstruct_result1020 is not None
+                                                                    unwrapped1021 = deconstruct_result1020
+                                                                    self.pretty_uint32_type(unwrapped1021)
                                                                 else:
                                                                     _dollar_dollar = msg
                                                                     if _dollar_dollar.HasField("fixed_type"):
-                                                                        _t1779 = _dollar_dollar.fixed_type
+                                                                        _t1787 = _dollar_dollar.fixed_type
                                                                     else:
-                                                                        _t1779 = None
-                                                                    deconstruct_result1014 = _t1779
-                                                                    if deconstruct_result1014 is not None:
-                                                                        assert deconstruct_result1014 is not None
-                                                                        unwrapped1015 = deconstruct_result1014
-                                                                        self.pretty_fixed_type(unwrapped1015)
+                                                                        _t1787 = None
+                                                                    deconstruct_result1018 = _t1787
+                                                                    if deconstruct_result1018 is not None:
+                                                                        assert deconstruct_result1018 is not None
+                                                                        unwrapped1019 = deconstruct_result1018
+                                                                        self.pretty_fixed_type(unwrapped1019)
                                                                     else:
                                                                         raise ParseError("No matching rule for type")
 
     def pretty_unspecified_type(self, msg: logic_pb2.UnspecifiedType):
-        fields1045 = msg
+        fields1049 = msg
         self.write("UNKNOWN")
 
     def pretty_string_type(self, msg: logic_pb2.StringType):
-        fields1046 = msg
+        fields1050 = msg
         self.write("STRING")
 
     def pretty_int_type(self, msg: logic_pb2.IntType):
-        fields1047 = msg
+        fields1051 = msg
         self.write("INT")
 
     def pretty_float_type(self, msg: logic_pb2.FloatType):
-        fields1048 = msg
+        fields1052 = msg
         self.write("FLOAT")
 
     def pretty_uint128_type(self, msg: logic_pb2.UInt128Type):
-        fields1049 = msg
+        fields1053 = msg
         self.write("UINT128")
 
     def pretty_int128_type(self, msg: logic_pb2.Int128Type):
-        fields1050 = msg
+        fields1054 = msg
         self.write("INT128")
 
     def pretty_date_type(self, msg: logic_pb2.DateType):
-        fields1051 = msg
+        fields1055 = msg
         self.write("DATE")
 
     def pretty_datetime_type(self, msg: logic_pb2.DateTimeType):
-        fields1052 = msg
+        fields1056 = msg
         self.write("DATETIME")
 
     def pretty_missing_type(self, msg: logic_pb2.MissingType):
-        fields1053 = msg
+        fields1057 = msg
         self.write("MISSING")
 
     def pretty_decimal_type(self, msg: logic_pb2.DecimalType):
-        flat1058 = self._try_flat(msg, self.pretty_decimal_type)
-        if flat1058 is not None:
-            assert flat1058 is not None
-            self.write(flat1058)
+        flat1062 = self._try_flat(msg, self.pretty_decimal_type)
+        if flat1062 is not None:
+            assert flat1062 is not None
+            self.write(flat1062)
             return None
         else:
             _dollar_dollar = msg
-            fields1054 = (int(_dollar_dollar.precision), int(_dollar_dollar.scale),)
-            assert fields1054 is not None
-            unwrapped_fields1055 = fields1054
+            fields1058 = (int(_dollar_dollar.precision), int(_dollar_dollar.scale),)
+            assert fields1058 is not None
+            unwrapped_fields1059 = fields1058
             self.write("(DECIMAL")
             self.indent_sexp()
             self.newline()
-            field1056 = unwrapped_fields1055[0]
-            self.write(str(field1056))
+            field1060 = unwrapped_fields1059[0]
+            self.write(str(field1060))
             self.newline()
-            field1057 = unwrapped_fields1055[1]
-            self.write(str(field1057))
+            field1061 = unwrapped_fields1059[1]
+            self.write(str(field1061))
             self.dedent()
             self.write(")")
 
     def pretty_boolean_type(self, msg: logic_pb2.BooleanType):
-        fields1059 = msg
+        fields1063 = msg
         self.write("BOOLEAN")
 
     def pretty_int32_type(self, msg: logic_pb2.Int32Type):
-        fields1060 = msg
+        fields1064 = msg
         self.write("INT32")
 
     def pretty_float32_type(self, msg: logic_pb2.Float32Type):
-        fields1061 = msg
+        fields1065 = msg
         self.write("FLOAT32")
 
     def pretty_uint32_type(self, msg: logic_pb2.UInt32Type):
-        fields1062 = msg
+        fields1066 = msg
         self.write("UINT32")
 
     def pretty_fixed_type(self, msg: logic_pb2.FixedType):
-        flat1065 = self._try_flat(msg, self.pretty_fixed_type)
-        if flat1065 is not None:
-            assert flat1065 is not None
-            self.write(flat1065)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1063 = int(_dollar_dollar.length)
-            assert fields1063 is not None
-            unwrapped_fields1064 = fields1063
-            self.write("(FIXED")
-            self.indent_sexp()
-            self.newline()
-            self.write(str(unwrapped_fields1064))
-            self.dedent()
-            self.write(")")
-
-    def pretty_value_bindings(self, msg: Sequence[logic_pb2.Binding]):
-        flat1069 = self._try_flat(msg, self.pretty_value_bindings)
+        flat1069 = self._try_flat(msg, self.pretty_fixed_type)
         if flat1069 is not None:
             assert flat1069 is not None
             self.write(flat1069)
             return None
         else:
-            fields1066 = msg
+            _dollar_dollar = msg
+            fields1067 = int(_dollar_dollar.length)
+            assert fields1067 is not None
+            unwrapped_fields1068 = fields1067
+            self.write("(FIXED")
+            self.indent_sexp()
+            self.newline()
+            self.write(str(unwrapped_fields1068))
+            self.dedent()
+            self.write(")")
+
+    def pretty_value_bindings(self, msg: Sequence[logic_pb2.Binding]):
+        flat1073 = self._try_flat(msg, self.pretty_value_bindings)
+        if flat1073 is not None:
+            assert flat1073 is not None
+            self.write(flat1073)
+            return None
+        else:
+            fields1070 = msg
             self.write("|")
-            if not len(fields1066) == 0:
+            if not len(fields1070) == 0:
                 self.write(" ")
-                for i1068, elem1067 in enumerate(fields1066):
-                    if (i1068 > 0):
+                for i1072, elem1071 in enumerate(fields1070):
+                    if (i1072 > 0):
                         self.newline()
-                    self.pretty_binding(elem1067)
+                    self.pretty_binding(elem1071)
 
     def pretty_formula(self, msg: logic_pb2.Formula):
-        flat1096 = self._try_flat(msg, self.pretty_formula)
-        if flat1096 is not None:
-            assert flat1096 is not None
-            self.write(flat1096)
+        flat1100 = self._try_flat(msg, self.pretty_formula)
+        if flat1100 is not None:
+            assert flat1100 is not None
+            self.write(flat1100)
             return None
         else:
             _dollar_dollar = msg
             if (_dollar_dollar.HasField("conjunction") and len(_dollar_dollar.conjunction.args) == 0):
-                _t1780 = _dollar_dollar.conjunction
+                _t1788 = _dollar_dollar.conjunction
             else:
-                _t1780 = None
-            deconstruct_result1094 = _t1780
-            if deconstruct_result1094 is not None:
-                assert deconstruct_result1094 is not None
-                unwrapped1095 = deconstruct_result1094
-                self.pretty_true(unwrapped1095)
+                _t1788 = None
+            deconstruct_result1098 = _t1788
+            if deconstruct_result1098 is not None:
+                assert deconstruct_result1098 is not None
+                unwrapped1099 = deconstruct_result1098
+                self.pretty_true(unwrapped1099)
             else:
                 _dollar_dollar = msg
                 if (_dollar_dollar.HasField("disjunction") and len(_dollar_dollar.disjunction.args) == 0):
-                    _t1781 = _dollar_dollar.disjunction
+                    _t1789 = _dollar_dollar.disjunction
                 else:
-                    _t1781 = None
-                deconstruct_result1092 = _t1781
-                if deconstruct_result1092 is not None:
-                    assert deconstruct_result1092 is not None
-                    unwrapped1093 = deconstruct_result1092
-                    self.pretty_false(unwrapped1093)
+                    _t1789 = None
+                deconstruct_result1096 = _t1789
+                if deconstruct_result1096 is not None:
+                    assert deconstruct_result1096 is not None
+                    unwrapped1097 = deconstruct_result1096
+                    self.pretty_false(unwrapped1097)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("exists"):
-                        _t1782 = _dollar_dollar.exists
+                        _t1790 = _dollar_dollar.exists
                     else:
-                        _t1782 = None
-                    deconstruct_result1090 = _t1782
-                    if deconstruct_result1090 is not None:
-                        assert deconstruct_result1090 is not None
-                        unwrapped1091 = deconstruct_result1090
-                        self.pretty_exists(unwrapped1091)
+                        _t1790 = None
+                    deconstruct_result1094 = _t1790
+                    if deconstruct_result1094 is not None:
+                        assert deconstruct_result1094 is not None
+                        unwrapped1095 = deconstruct_result1094
+                        self.pretty_exists(unwrapped1095)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("reduce"):
-                            _t1783 = _dollar_dollar.reduce
+                            _t1791 = _dollar_dollar.reduce
                         else:
-                            _t1783 = None
-                        deconstruct_result1088 = _t1783
-                        if deconstruct_result1088 is not None:
-                            assert deconstruct_result1088 is not None
-                            unwrapped1089 = deconstruct_result1088
-                            self.pretty_reduce(unwrapped1089)
+                            _t1791 = None
+                        deconstruct_result1092 = _t1791
+                        if deconstruct_result1092 is not None:
+                            assert deconstruct_result1092 is not None
+                            unwrapped1093 = deconstruct_result1092
+                            self.pretty_reduce(unwrapped1093)
                         else:
                             _dollar_dollar = msg
                             if (_dollar_dollar.HasField("conjunction") and not len(_dollar_dollar.conjunction.args) == 0):
-                                _t1784 = _dollar_dollar.conjunction
+                                _t1792 = _dollar_dollar.conjunction
                             else:
-                                _t1784 = None
-                            deconstruct_result1086 = _t1784
-                            if deconstruct_result1086 is not None:
-                                assert deconstruct_result1086 is not None
-                                unwrapped1087 = deconstruct_result1086
-                                self.pretty_conjunction(unwrapped1087)
+                                _t1792 = None
+                            deconstruct_result1090 = _t1792
+                            if deconstruct_result1090 is not None:
+                                assert deconstruct_result1090 is not None
+                                unwrapped1091 = deconstruct_result1090
+                                self.pretty_conjunction(unwrapped1091)
                             else:
                                 _dollar_dollar = msg
                                 if (_dollar_dollar.HasField("disjunction") and not len(_dollar_dollar.disjunction.args) == 0):
-                                    _t1785 = _dollar_dollar.disjunction
+                                    _t1793 = _dollar_dollar.disjunction
                                 else:
-                                    _t1785 = None
-                                deconstruct_result1084 = _t1785
-                                if deconstruct_result1084 is not None:
-                                    assert deconstruct_result1084 is not None
-                                    unwrapped1085 = deconstruct_result1084
-                                    self.pretty_disjunction(unwrapped1085)
+                                    _t1793 = None
+                                deconstruct_result1088 = _t1793
+                                if deconstruct_result1088 is not None:
+                                    assert deconstruct_result1088 is not None
+                                    unwrapped1089 = deconstruct_result1088
+                                    self.pretty_disjunction(unwrapped1089)
                                 else:
                                     _dollar_dollar = msg
                                     if _dollar_dollar.HasField("not"):
-                                        _t1786 = getattr(_dollar_dollar, 'not')
+                                        _t1794 = getattr(_dollar_dollar, 'not')
                                     else:
-                                        _t1786 = None
-                                    deconstruct_result1082 = _t1786
-                                    if deconstruct_result1082 is not None:
-                                        assert deconstruct_result1082 is not None
-                                        unwrapped1083 = deconstruct_result1082
-                                        self.pretty_not(unwrapped1083)
+                                        _t1794 = None
+                                    deconstruct_result1086 = _t1794
+                                    if deconstruct_result1086 is not None:
+                                        assert deconstruct_result1086 is not None
+                                        unwrapped1087 = deconstruct_result1086
+                                        self.pretty_not(unwrapped1087)
                                     else:
                                         _dollar_dollar = msg
                                         if _dollar_dollar.HasField("ffi"):
-                                            _t1787 = _dollar_dollar.ffi
+                                            _t1795 = _dollar_dollar.ffi
                                         else:
-                                            _t1787 = None
-                                        deconstruct_result1080 = _t1787
-                                        if deconstruct_result1080 is not None:
-                                            assert deconstruct_result1080 is not None
-                                            unwrapped1081 = deconstruct_result1080
-                                            self.pretty_ffi(unwrapped1081)
+                                            _t1795 = None
+                                        deconstruct_result1084 = _t1795
+                                        if deconstruct_result1084 is not None:
+                                            assert deconstruct_result1084 is not None
+                                            unwrapped1085 = deconstruct_result1084
+                                            self.pretty_ffi(unwrapped1085)
                                         else:
                                             _dollar_dollar = msg
                                             if _dollar_dollar.HasField("atom"):
-                                                _t1788 = _dollar_dollar.atom
+                                                _t1796 = _dollar_dollar.atom
                                             else:
-                                                _t1788 = None
-                                            deconstruct_result1078 = _t1788
-                                            if deconstruct_result1078 is not None:
-                                                assert deconstruct_result1078 is not None
-                                                unwrapped1079 = deconstruct_result1078
-                                                self.pretty_atom(unwrapped1079)
+                                                _t1796 = None
+                                            deconstruct_result1082 = _t1796
+                                            if deconstruct_result1082 is not None:
+                                                assert deconstruct_result1082 is not None
+                                                unwrapped1083 = deconstruct_result1082
+                                                self.pretty_atom(unwrapped1083)
                                             else:
                                                 _dollar_dollar = msg
                                                 if _dollar_dollar.HasField("pragma"):
-                                                    _t1789 = _dollar_dollar.pragma
+                                                    _t1797 = _dollar_dollar.pragma
                                                 else:
-                                                    _t1789 = None
-                                                deconstruct_result1076 = _t1789
-                                                if deconstruct_result1076 is not None:
-                                                    assert deconstruct_result1076 is not None
-                                                    unwrapped1077 = deconstruct_result1076
-                                                    self.pretty_pragma(unwrapped1077)
+                                                    _t1797 = None
+                                                deconstruct_result1080 = _t1797
+                                                if deconstruct_result1080 is not None:
+                                                    assert deconstruct_result1080 is not None
+                                                    unwrapped1081 = deconstruct_result1080
+                                                    self.pretty_pragma(unwrapped1081)
                                                 else:
                                                     _dollar_dollar = msg
                                                     if _dollar_dollar.HasField("primitive"):
-                                                        _t1790 = _dollar_dollar.primitive
+                                                        _t1798 = _dollar_dollar.primitive
                                                     else:
-                                                        _t1790 = None
-                                                    deconstruct_result1074 = _t1790
-                                                    if deconstruct_result1074 is not None:
-                                                        assert deconstruct_result1074 is not None
-                                                        unwrapped1075 = deconstruct_result1074
-                                                        self.pretty_primitive(unwrapped1075)
+                                                        _t1798 = None
+                                                    deconstruct_result1078 = _t1798
+                                                    if deconstruct_result1078 is not None:
+                                                        assert deconstruct_result1078 is not None
+                                                        unwrapped1079 = deconstruct_result1078
+                                                        self.pretty_primitive(unwrapped1079)
                                                     else:
                                                         _dollar_dollar = msg
                                                         if _dollar_dollar.HasField("rel_atom"):
-                                                            _t1791 = _dollar_dollar.rel_atom
+                                                            _t1799 = _dollar_dollar.rel_atom
                                                         else:
-                                                            _t1791 = None
-                                                        deconstruct_result1072 = _t1791
-                                                        if deconstruct_result1072 is not None:
-                                                            assert deconstruct_result1072 is not None
-                                                            unwrapped1073 = deconstruct_result1072
-                                                            self.pretty_rel_atom(unwrapped1073)
+                                                            _t1799 = None
+                                                        deconstruct_result1076 = _t1799
+                                                        if deconstruct_result1076 is not None:
+                                                            assert deconstruct_result1076 is not None
+                                                            unwrapped1077 = deconstruct_result1076
+                                                            self.pretty_rel_atom(unwrapped1077)
                                                         else:
                                                             _dollar_dollar = msg
                                                             if _dollar_dollar.HasField("cast"):
-                                                                _t1792 = _dollar_dollar.cast
+                                                                _t1800 = _dollar_dollar.cast
                                                             else:
-                                                                _t1792 = None
-                                                            deconstruct_result1070 = _t1792
-                                                            if deconstruct_result1070 is not None:
-                                                                assert deconstruct_result1070 is not None
-                                                                unwrapped1071 = deconstruct_result1070
-                                                                self.pretty_cast(unwrapped1071)
+                                                                _t1800 = None
+                                                            deconstruct_result1074 = _t1800
+                                                            if deconstruct_result1074 is not None:
+                                                                assert deconstruct_result1074 is not None
+                                                                unwrapped1075 = deconstruct_result1074
+                                                                self.pretty_cast(unwrapped1075)
                                                             else:
                                                                 raise ParseError("No matching rule for formula")
 
     def pretty_true(self, msg: logic_pb2.Conjunction):
-        fields1097 = msg
+        fields1101 = msg
         self.write("(true)")
 
     def pretty_false(self, msg: logic_pb2.Disjunction):
-        fields1098 = msg
+        fields1102 = msg
         self.write("(false)")
 
     def pretty_exists(self, msg: logic_pb2.Exists):
-        flat1103 = self._try_flat(msg, self.pretty_exists)
-        if flat1103 is not None:
-            assert flat1103 is not None
-            self.write(flat1103)
+        flat1107 = self._try_flat(msg, self.pretty_exists)
+        if flat1107 is not None:
+            assert flat1107 is not None
+            self.write(flat1107)
             return None
         else:
             _dollar_dollar = msg
-            _t1793 = self.deconstruct_bindings(_dollar_dollar.body)
-            fields1099 = (_t1793, _dollar_dollar.body.value,)
-            assert fields1099 is not None
-            unwrapped_fields1100 = fields1099
+            _t1801 = self.deconstruct_bindings(_dollar_dollar.body)
+            fields1103 = (_t1801, _dollar_dollar.body.value,)
+            assert fields1103 is not None
+            unwrapped_fields1104 = fields1103
             self.write("(exists")
             self.indent_sexp()
             self.newline()
-            field1101 = unwrapped_fields1100[0]
-            self.pretty_bindings(field1101)
+            field1105 = unwrapped_fields1104[0]
+            self.pretty_bindings(field1105)
             self.newline()
-            field1102 = unwrapped_fields1100[1]
-            self.pretty_formula(field1102)
+            field1106 = unwrapped_fields1104[1]
+            self.pretty_formula(field1106)
             self.dedent()
             self.write(")")
 
     def pretty_reduce(self, msg: logic_pb2.Reduce):
-        flat1109 = self._try_flat(msg, self.pretty_reduce)
-        if flat1109 is not None:
-            assert flat1109 is not None
-            self.write(flat1109)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1104 = (_dollar_dollar.op, _dollar_dollar.body, _dollar_dollar.terms,)
-            assert fields1104 is not None
-            unwrapped_fields1105 = fields1104
-            self.write("(reduce")
-            self.indent_sexp()
-            self.newline()
-            field1106 = unwrapped_fields1105[0]
-            self.pretty_abstraction(field1106)
-            self.newline()
-            field1107 = unwrapped_fields1105[1]
-            self.pretty_abstraction(field1107)
-            self.newline()
-            field1108 = unwrapped_fields1105[2]
-            self.pretty_terms(field1108)
-            self.dedent()
-            self.write(")")
-
-    def pretty_terms(self, msg: Sequence[logic_pb2.Term]):
-        flat1113 = self._try_flat(msg, self.pretty_terms)
+        flat1113 = self._try_flat(msg, self.pretty_reduce)
         if flat1113 is not None:
             assert flat1113 is not None
             self.write(flat1113)
             return None
         else:
-            fields1110 = msg
+            _dollar_dollar = msg
+            fields1108 = (_dollar_dollar.op, _dollar_dollar.body, _dollar_dollar.terms,)
+            assert fields1108 is not None
+            unwrapped_fields1109 = fields1108
+            self.write("(reduce")
+            self.indent_sexp()
+            self.newline()
+            field1110 = unwrapped_fields1109[0]
+            self.pretty_abstraction(field1110)
+            self.newline()
+            field1111 = unwrapped_fields1109[1]
+            self.pretty_abstraction(field1111)
+            self.newline()
+            field1112 = unwrapped_fields1109[2]
+            self.pretty_terms(field1112)
+            self.dedent()
+            self.write(")")
+
+    def pretty_terms(self, msg: Sequence[logic_pb2.Term]):
+        flat1117 = self._try_flat(msg, self.pretty_terms)
+        if flat1117 is not None:
+            assert flat1117 is not None
+            self.write(flat1117)
+            return None
+        else:
+            fields1114 = msg
             self.write("(terms")
             self.indent_sexp()
-            if not len(fields1110) == 0:
+            if not len(fields1114) == 0:
                 self.newline()
-                for i1112, elem1111 in enumerate(fields1110):
-                    if (i1112 > 0):
+                for i1116, elem1115 in enumerate(fields1114):
+                    if (i1116 > 0):
                         self.newline()
-                    self.pretty_term(elem1111)
+                    self.pretty_term(elem1115)
             self.dedent()
             self.write(")")
 
     def pretty_term(self, msg: logic_pb2.Term):
-        flat1118 = self._try_flat(msg, self.pretty_term)
-        if flat1118 is not None:
-            assert flat1118 is not None
-            self.write(flat1118)
+        flat1122 = self._try_flat(msg, self.pretty_term)
+        if flat1122 is not None:
+            assert flat1122 is not None
+            self.write(flat1122)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("var"):
-                _t1794 = _dollar_dollar.var
+                _t1802 = _dollar_dollar.var
             else:
-                _t1794 = None
-            deconstruct_result1116 = _t1794
-            if deconstruct_result1116 is not None:
-                assert deconstruct_result1116 is not None
-                unwrapped1117 = deconstruct_result1116
-                self.pretty_var(unwrapped1117)
+                _t1802 = None
+            deconstruct_result1120 = _t1802
+            if deconstruct_result1120 is not None:
+                assert deconstruct_result1120 is not None
+                unwrapped1121 = deconstruct_result1120
+                self.pretty_var(unwrapped1121)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("constant"):
-                    _t1795 = _dollar_dollar.constant
+                    _t1803 = _dollar_dollar.constant
                 else:
-                    _t1795 = None
-                deconstruct_result1114 = _t1795
-                if deconstruct_result1114 is not None:
-                    assert deconstruct_result1114 is not None
-                    unwrapped1115 = deconstruct_result1114
-                    self.pretty_value(unwrapped1115)
+                    _t1803 = None
+                deconstruct_result1118 = _t1803
+                if deconstruct_result1118 is not None:
+                    assert deconstruct_result1118 is not None
+                    unwrapped1119 = deconstruct_result1118
+                    self.pretty_value(unwrapped1119)
                 else:
                     raise ParseError("No matching rule for term")
 
     def pretty_var(self, msg: logic_pb2.Var):
-        flat1121 = self._try_flat(msg, self.pretty_var)
-        if flat1121 is not None:
-            assert flat1121 is not None
-            self.write(flat1121)
+        flat1125 = self._try_flat(msg, self.pretty_var)
+        if flat1125 is not None:
+            assert flat1125 is not None
+            self.write(flat1125)
             return None
         else:
             _dollar_dollar = msg
-            fields1119 = _dollar_dollar.name
-            assert fields1119 is not None
-            unwrapped_fields1120 = fields1119
-            self.write(unwrapped_fields1120)
+            fields1123 = _dollar_dollar.name
+            assert fields1123 is not None
+            unwrapped_fields1124 = fields1123
+            self.write(unwrapped_fields1124)
 
     def pretty_value(self, msg: logic_pb2.Value):
-        flat1147 = self._try_flat(msg, self.pretty_value)
-        if flat1147 is not None:
-            assert flat1147 is not None
-            self.write(flat1147)
+        flat1151 = self._try_flat(msg, self.pretty_value)
+        if flat1151 is not None:
+            assert flat1151 is not None
+            self.write(flat1151)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("date_value"):
-                _t1796 = _dollar_dollar.date_value
+                _t1804 = _dollar_dollar.date_value
             else:
-                _t1796 = None
-            deconstruct_result1145 = _t1796
-            if deconstruct_result1145 is not None:
-                assert deconstruct_result1145 is not None
-                unwrapped1146 = deconstruct_result1145
-                self.pretty_date(unwrapped1146)
+                _t1804 = None
+            deconstruct_result1149 = _t1804
+            if deconstruct_result1149 is not None:
+                assert deconstruct_result1149 is not None
+                unwrapped1150 = deconstruct_result1149
+                self.pretty_date(unwrapped1150)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("datetime_value"):
-                    _t1797 = _dollar_dollar.datetime_value
+                    _t1805 = _dollar_dollar.datetime_value
                 else:
-                    _t1797 = None
-                deconstruct_result1143 = _t1797
-                if deconstruct_result1143 is not None:
-                    assert deconstruct_result1143 is not None
-                    unwrapped1144 = deconstruct_result1143
-                    self.pretty_datetime(unwrapped1144)
+                    _t1805 = None
+                deconstruct_result1147 = _t1805
+                if deconstruct_result1147 is not None:
+                    assert deconstruct_result1147 is not None
+                    unwrapped1148 = deconstruct_result1147
+                    self.pretty_datetime(unwrapped1148)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("string_value"):
-                        _t1798 = _dollar_dollar.string_value
+                        _t1806 = _dollar_dollar.string_value
                     else:
-                        _t1798 = None
-                    deconstruct_result1141 = _t1798
-                    if deconstruct_result1141 is not None:
-                        assert deconstruct_result1141 is not None
-                        unwrapped1142 = deconstruct_result1141
-                        self.write(self.format_string_value(unwrapped1142))
+                        _t1806 = None
+                    deconstruct_result1145 = _t1806
+                    if deconstruct_result1145 is not None:
+                        assert deconstruct_result1145 is not None
+                        unwrapped1146 = deconstruct_result1145
+                        self.write(self.format_string_value(unwrapped1146))
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("int32_value"):
-                            _t1799 = _dollar_dollar.int32_value
+                            _t1807 = _dollar_dollar.int32_value
                         else:
-                            _t1799 = None
-                        deconstruct_result1139 = _t1799
-                        if deconstruct_result1139 is not None:
-                            assert deconstruct_result1139 is not None
-                            unwrapped1140 = deconstruct_result1139
-                            self.write((str(unwrapped1140) + 'i32'))
+                            _t1807 = None
+                        deconstruct_result1143 = _t1807
+                        if deconstruct_result1143 is not None:
+                            assert deconstruct_result1143 is not None
+                            unwrapped1144 = deconstruct_result1143
+                            self.write((str(unwrapped1144) + 'i32'))
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.HasField("int_value"):
-                                _t1800 = _dollar_dollar.int_value
+                                _t1808 = _dollar_dollar.int_value
                             else:
-                                _t1800 = None
-                            deconstruct_result1137 = _t1800
-                            if deconstruct_result1137 is not None:
-                                assert deconstruct_result1137 is not None
-                                unwrapped1138 = deconstruct_result1137
-                                self.write(str(unwrapped1138))
+                                _t1808 = None
+                            deconstruct_result1141 = _t1808
+                            if deconstruct_result1141 is not None:
+                                assert deconstruct_result1141 is not None
+                                unwrapped1142 = deconstruct_result1141
+                                self.write(str(unwrapped1142))
                             else:
                                 _dollar_dollar = msg
                                 if _dollar_dollar.HasField("float32_value"):
-                                    _t1801 = _dollar_dollar.float32_value
+                                    _t1809 = _dollar_dollar.float32_value
                                 else:
-                                    _t1801 = None
-                                deconstruct_result1135 = _t1801
-                                if deconstruct_result1135 is not None:
-                                    assert deconstruct_result1135 is not None
-                                    unwrapped1136 = deconstruct_result1135
-                                    self.write(self.format_float32_literal(unwrapped1136))
+                                    _t1809 = None
+                                deconstruct_result1139 = _t1809
+                                if deconstruct_result1139 is not None:
+                                    assert deconstruct_result1139 is not None
+                                    unwrapped1140 = deconstruct_result1139
+                                    self.write(self.format_float32_literal(unwrapped1140))
                                 else:
                                     _dollar_dollar = msg
                                     if _dollar_dollar.HasField("float_value"):
-                                        _t1802 = _dollar_dollar.float_value
+                                        _t1810 = _dollar_dollar.float_value
                                     else:
-                                        _t1802 = None
-                                    deconstruct_result1133 = _t1802
-                                    if deconstruct_result1133 is not None:
-                                        assert deconstruct_result1133 is not None
-                                        unwrapped1134 = deconstruct_result1133
-                                        self.write(str(unwrapped1134))
+                                        _t1810 = None
+                                    deconstruct_result1137 = _t1810
+                                    if deconstruct_result1137 is not None:
+                                        assert deconstruct_result1137 is not None
+                                        unwrapped1138 = deconstruct_result1137
+                                        self.write(str(unwrapped1138))
                                     else:
                                         _dollar_dollar = msg
                                         if _dollar_dollar.HasField("uint32_value"):
-                                            _t1803 = _dollar_dollar.uint32_value
+                                            _t1811 = _dollar_dollar.uint32_value
                                         else:
-                                            _t1803 = None
-                                        deconstruct_result1131 = _t1803
-                                        if deconstruct_result1131 is not None:
-                                            assert deconstruct_result1131 is not None
-                                            unwrapped1132 = deconstruct_result1131
-                                            self.write((str(unwrapped1132) + 'u32'))
+                                            _t1811 = None
+                                        deconstruct_result1135 = _t1811
+                                        if deconstruct_result1135 is not None:
+                                            assert deconstruct_result1135 is not None
+                                            unwrapped1136 = deconstruct_result1135
+                                            self.write((str(unwrapped1136) + 'u32'))
                                         else:
                                             _dollar_dollar = msg
                                             if _dollar_dollar.HasField("uint128_value"):
-                                                _t1804 = _dollar_dollar.uint128_value
+                                                _t1812 = _dollar_dollar.uint128_value
                                             else:
-                                                _t1804 = None
-                                            deconstruct_result1129 = _t1804
-                                            if deconstruct_result1129 is not None:
-                                                assert deconstruct_result1129 is not None
-                                                unwrapped1130 = deconstruct_result1129
-                                                self.write(self.format_uint128(unwrapped1130))
+                                                _t1812 = None
+                                            deconstruct_result1133 = _t1812
+                                            if deconstruct_result1133 is not None:
+                                                assert deconstruct_result1133 is not None
+                                                unwrapped1134 = deconstruct_result1133
+                                                self.write(self.format_uint128(unwrapped1134))
                                             else:
                                                 _dollar_dollar = msg
                                                 if _dollar_dollar.HasField("int128_value"):
-                                                    _t1805 = _dollar_dollar.int128_value
+                                                    _t1813 = _dollar_dollar.int128_value
                                                 else:
-                                                    _t1805 = None
-                                                deconstruct_result1127 = _t1805
-                                                if deconstruct_result1127 is not None:
-                                                    assert deconstruct_result1127 is not None
-                                                    unwrapped1128 = deconstruct_result1127
-                                                    self.write(self.format_int128(unwrapped1128))
+                                                    _t1813 = None
+                                                deconstruct_result1131 = _t1813
+                                                if deconstruct_result1131 is not None:
+                                                    assert deconstruct_result1131 is not None
+                                                    unwrapped1132 = deconstruct_result1131
+                                                    self.write(self.format_int128(unwrapped1132))
                                                 else:
                                                     _dollar_dollar = msg
                                                     if _dollar_dollar.HasField("decimal_value"):
-                                                        _t1806 = _dollar_dollar.decimal_value
+                                                        _t1814 = _dollar_dollar.decimal_value
                                                     else:
-                                                        _t1806 = None
-                                                    deconstruct_result1125 = _t1806
-                                                    if deconstruct_result1125 is not None:
-                                                        assert deconstruct_result1125 is not None
-                                                        unwrapped1126 = deconstruct_result1125
-                                                        self.write(self.format_decimal(unwrapped1126))
+                                                        _t1814 = None
+                                                    deconstruct_result1129 = _t1814
+                                                    if deconstruct_result1129 is not None:
+                                                        assert deconstruct_result1129 is not None
+                                                        unwrapped1130 = deconstruct_result1129
+                                                        self.write(self.format_decimal(unwrapped1130))
                                                     else:
                                                         _dollar_dollar = msg
                                                         if _dollar_dollar.HasField("boolean_value"):
-                                                            _t1807 = _dollar_dollar.boolean_value
+                                                            _t1815 = _dollar_dollar.boolean_value
                                                         else:
-                                                            _t1807 = None
-                                                        deconstruct_result1123 = _t1807
-                                                        if deconstruct_result1123 is not None:
-                                                            assert deconstruct_result1123 is not None
-                                                            unwrapped1124 = deconstruct_result1123
-                                                            self.pretty_boolean_value(unwrapped1124)
+                                                            _t1815 = None
+                                                        deconstruct_result1127 = _t1815
+                                                        if deconstruct_result1127 is not None:
+                                                            assert deconstruct_result1127 is not None
+                                                            unwrapped1128 = deconstruct_result1127
+                                                            self.pretty_boolean_value(unwrapped1128)
                                                         else:
-                                                            fields1122 = msg
+                                                            fields1126 = msg
                                                             self.write("missing")
 
     def pretty_date(self, msg: logic_pb2.DateValue):
-        flat1153 = self._try_flat(msg, self.pretty_date)
-        if flat1153 is not None:
-            assert flat1153 is not None
-            self.write(flat1153)
+        flat1157 = self._try_flat(msg, self.pretty_date)
+        if flat1157 is not None:
+            assert flat1157 is not None
+            self.write(flat1157)
             return None
         else:
             _dollar_dollar = msg
-            fields1148 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day),)
-            assert fields1148 is not None
-            unwrapped_fields1149 = fields1148
+            fields1152 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day),)
+            assert fields1152 is not None
+            unwrapped_fields1153 = fields1152
             self.write("(date")
             self.indent_sexp()
             self.newline()
-            field1150 = unwrapped_fields1149[0]
-            self.write(str(field1150))
+            field1154 = unwrapped_fields1153[0]
+            self.write(str(field1154))
             self.newline()
-            field1151 = unwrapped_fields1149[1]
-            self.write(str(field1151))
+            field1155 = unwrapped_fields1153[1]
+            self.write(str(field1155))
             self.newline()
-            field1152 = unwrapped_fields1149[2]
-            self.write(str(field1152))
+            field1156 = unwrapped_fields1153[2]
+            self.write(str(field1156))
             self.dedent()
             self.write(")")
 
     def pretty_datetime(self, msg: logic_pb2.DateTimeValue):
-        flat1164 = self._try_flat(msg, self.pretty_datetime)
-        if flat1164 is not None:
-            assert flat1164 is not None
-            self.write(flat1164)
+        flat1168 = self._try_flat(msg, self.pretty_datetime)
+        if flat1168 is not None:
+            assert flat1168 is not None
+            self.write(flat1168)
             return None
         else:
             _dollar_dollar = msg
-            fields1154 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day), int(_dollar_dollar.hour), int(_dollar_dollar.minute), int(_dollar_dollar.second), int(_dollar_dollar.microsecond),)
-            assert fields1154 is not None
-            unwrapped_fields1155 = fields1154
+            fields1158 = (int(_dollar_dollar.year), int(_dollar_dollar.month), int(_dollar_dollar.day), int(_dollar_dollar.hour), int(_dollar_dollar.minute), int(_dollar_dollar.second), int(_dollar_dollar.microsecond),)
+            assert fields1158 is not None
+            unwrapped_fields1159 = fields1158
             self.write("(datetime")
             self.indent_sexp()
             self.newline()
-            field1156 = unwrapped_fields1155[0]
-            self.write(str(field1156))
-            self.newline()
-            field1157 = unwrapped_fields1155[1]
-            self.write(str(field1157))
-            self.newline()
-            field1158 = unwrapped_fields1155[2]
-            self.write(str(field1158))
-            self.newline()
-            field1159 = unwrapped_fields1155[3]
-            self.write(str(field1159))
-            self.newline()
-            field1160 = unwrapped_fields1155[4]
+            field1160 = unwrapped_fields1159[0]
             self.write(str(field1160))
             self.newline()
-            field1161 = unwrapped_fields1155[5]
+            field1161 = unwrapped_fields1159[1]
             self.write(str(field1161))
-            field1162 = unwrapped_fields1155[6]
-            if field1162 is not None:
+            self.newline()
+            field1162 = unwrapped_fields1159[2]
+            self.write(str(field1162))
+            self.newline()
+            field1163 = unwrapped_fields1159[3]
+            self.write(str(field1163))
+            self.newline()
+            field1164 = unwrapped_fields1159[4]
+            self.write(str(field1164))
+            self.newline()
+            field1165 = unwrapped_fields1159[5]
+            self.write(str(field1165))
+            field1166 = unwrapped_fields1159[6]
+            if field1166 is not None:
                 self.newline()
-                assert field1162 is not None
-                opt_val1163 = field1162
-                self.write(str(opt_val1163))
+                assert field1166 is not None
+                opt_val1167 = field1166
+                self.write(str(opt_val1167))
             self.dedent()
             self.write(")")
 
     def pretty_conjunction(self, msg: logic_pb2.Conjunction):
-        flat1169 = self._try_flat(msg, self.pretty_conjunction)
-        if flat1169 is not None:
-            assert flat1169 is not None
-            self.write(flat1169)
+        flat1173 = self._try_flat(msg, self.pretty_conjunction)
+        if flat1173 is not None:
+            assert flat1173 is not None
+            self.write(flat1173)
             return None
         else:
             _dollar_dollar = msg
-            fields1165 = _dollar_dollar.args
-            assert fields1165 is not None
-            unwrapped_fields1166 = fields1165
+            fields1169 = _dollar_dollar.args
+            assert fields1169 is not None
+            unwrapped_fields1170 = fields1169
             self.write("(and")
             self.indent_sexp()
-            if not len(unwrapped_fields1166) == 0:
+            if not len(unwrapped_fields1170) == 0:
                 self.newline()
-                for i1168, elem1167 in enumerate(unwrapped_fields1166):
-                    if (i1168 > 0):
+                for i1172, elem1171 in enumerate(unwrapped_fields1170):
+                    if (i1172 > 0):
                         self.newline()
-                    self.pretty_formula(elem1167)
+                    self.pretty_formula(elem1171)
             self.dedent()
             self.write(")")
 
     def pretty_disjunction(self, msg: logic_pb2.Disjunction):
-        flat1174 = self._try_flat(msg, self.pretty_disjunction)
-        if flat1174 is not None:
-            assert flat1174 is not None
-            self.write(flat1174)
+        flat1178 = self._try_flat(msg, self.pretty_disjunction)
+        if flat1178 is not None:
+            assert flat1178 is not None
+            self.write(flat1178)
             return None
         else:
             _dollar_dollar = msg
-            fields1170 = _dollar_dollar.args
-            assert fields1170 is not None
-            unwrapped_fields1171 = fields1170
+            fields1174 = _dollar_dollar.args
+            assert fields1174 is not None
+            unwrapped_fields1175 = fields1174
             self.write("(or")
             self.indent_sexp()
-            if not len(unwrapped_fields1171) == 0:
+            if not len(unwrapped_fields1175) == 0:
                 self.newline()
-                for i1173, elem1172 in enumerate(unwrapped_fields1171):
-                    if (i1173 > 0):
+                for i1177, elem1176 in enumerate(unwrapped_fields1175):
+                    if (i1177 > 0):
                         self.newline()
-                    self.pretty_formula(elem1172)
+                    self.pretty_formula(elem1176)
             self.dedent()
             self.write(")")
 
     def pretty_not(self, msg: logic_pb2.Not):
-        flat1177 = self._try_flat(msg, self.pretty_not)
-        if flat1177 is not None:
-            assert flat1177 is not None
-            self.write(flat1177)
+        flat1181 = self._try_flat(msg, self.pretty_not)
+        if flat1181 is not None:
+            assert flat1181 is not None
+            self.write(flat1181)
             return None
         else:
             _dollar_dollar = msg
-            fields1175 = _dollar_dollar.arg
-            assert fields1175 is not None
-            unwrapped_fields1176 = fields1175
+            fields1179 = _dollar_dollar.arg
+            assert fields1179 is not None
+            unwrapped_fields1180 = fields1179
             self.write("(not")
             self.indent_sexp()
             self.newline()
-            self.pretty_formula(unwrapped_fields1176)
+            self.pretty_formula(unwrapped_fields1180)
             self.dedent()
             self.write(")")
 
     def pretty_ffi(self, msg: logic_pb2.FFI):
-        flat1183 = self._try_flat(msg, self.pretty_ffi)
-        if flat1183 is not None:
-            assert flat1183 is not None
-            self.write(flat1183)
+        flat1187 = self._try_flat(msg, self.pretty_ffi)
+        if flat1187 is not None:
+            assert flat1187 is not None
+            self.write(flat1187)
             return None
         else:
             _dollar_dollar = msg
-            fields1178 = (_dollar_dollar.name, _dollar_dollar.args, _dollar_dollar.terms,)
-            assert fields1178 is not None
-            unwrapped_fields1179 = fields1178
+            fields1182 = (_dollar_dollar.name, _dollar_dollar.args, _dollar_dollar.terms,)
+            assert fields1182 is not None
+            unwrapped_fields1183 = fields1182
             self.write("(ffi")
             self.indent_sexp()
             self.newline()
-            field1180 = unwrapped_fields1179[0]
-            self.pretty_name(field1180)
+            field1184 = unwrapped_fields1183[0]
+            self.pretty_name(field1184)
             self.newline()
-            field1181 = unwrapped_fields1179[1]
-            self.pretty_ffi_args(field1181)
+            field1185 = unwrapped_fields1183[1]
+            self.pretty_ffi_args(field1185)
             self.newline()
-            field1182 = unwrapped_fields1179[2]
-            self.pretty_terms(field1182)
+            field1186 = unwrapped_fields1183[2]
+            self.pretty_terms(field1186)
             self.dedent()
             self.write(")")
 
     def pretty_name(self, msg: str):
-        flat1185 = self._try_flat(msg, self.pretty_name)
-        if flat1185 is not None:
-            assert flat1185 is not None
-            self.write(flat1185)
-            return None
-        else:
-            fields1184 = msg
-            self.write(":")
-            self.write(fields1184)
-
-    def pretty_ffi_args(self, msg: Sequence[logic_pb2.Abstraction]):
-        flat1189 = self._try_flat(msg, self.pretty_ffi_args)
+        flat1189 = self._try_flat(msg, self.pretty_name)
         if flat1189 is not None:
             assert flat1189 is not None
             self.write(flat1189)
             return None
         else:
-            fields1186 = msg
+            fields1188 = msg
+            self.write(":")
+            self.write(fields1188)
+
+    def pretty_ffi_args(self, msg: Sequence[logic_pb2.Abstraction]):
+        flat1193 = self._try_flat(msg, self.pretty_ffi_args)
+        if flat1193 is not None:
+            assert flat1193 is not None
+            self.write(flat1193)
+            return None
+        else:
+            fields1190 = msg
             self.write("(args")
             self.indent_sexp()
-            if not len(fields1186) == 0:
+            if not len(fields1190) == 0:
                 self.newline()
-                for i1188, elem1187 in enumerate(fields1186):
-                    if (i1188 > 0):
+                for i1192, elem1191 in enumerate(fields1190):
+                    if (i1192 > 0):
                         self.newline()
-                    self.pretty_abstraction(elem1187)
+                    self.pretty_abstraction(elem1191)
             self.dedent()
             self.write(")")
 
     def pretty_atom(self, msg: logic_pb2.Atom):
-        flat1196 = self._try_flat(msg, self.pretty_atom)
-        if flat1196 is not None:
-            assert flat1196 is not None
-            self.write(flat1196)
+        flat1200 = self._try_flat(msg, self.pretty_atom)
+        if flat1200 is not None:
+            assert flat1200 is not None
+            self.write(flat1200)
             return None
         else:
             _dollar_dollar = msg
-            fields1190 = (_dollar_dollar.name, _dollar_dollar.terms,)
-            assert fields1190 is not None
-            unwrapped_fields1191 = fields1190
+            fields1194 = (_dollar_dollar.name, _dollar_dollar.terms,)
+            assert fields1194 is not None
+            unwrapped_fields1195 = fields1194
             self.write("(atom")
             self.indent_sexp()
             self.newline()
-            field1192 = unwrapped_fields1191[0]
-            self.pretty_relation_id(field1192)
-            field1193 = unwrapped_fields1191[1]
-            if not len(field1193) == 0:
+            field1196 = unwrapped_fields1195[0]
+            self.pretty_relation_id(field1196)
+            field1197 = unwrapped_fields1195[1]
+            if not len(field1197) == 0:
                 self.newline()
-                for i1195, elem1194 in enumerate(field1193):
-                    if (i1195 > 0):
+                for i1199, elem1198 in enumerate(field1197):
+                    if (i1199 > 0):
                         self.newline()
-                    self.pretty_term(elem1194)
+                    self.pretty_term(elem1198)
             self.dedent()
             self.write(")")
 
     def pretty_pragma(self, msg: logic_pb2.Pragma):
-        flat1203 = self._try_flat(msg, self.pretty_pragma)
-        if flat1203 is not None:
-            assert flat1203 is not None
-            self.write(flat1203)
+        flat1207 = self._try_flat(msg, self.pretty_pragma)
+        if flat1207 is not None:
+            assert flat1207 is not None
+            self.write(flat1207)
             return None
         else:
             _dollar_dollar = msg
-            fields1197 = (_dollar_dollar.name, _dollar_dollar.terms,)
-            assert fields1197 is not None
-            unwrapped_fields1198 = fields1197
+            fields1201 = (_dollar_dollar.name, _dollar_dollar.terms,)
+            assert fields1201 is not None
+            unwrapped_fields1202 = fields1201
             self.write("(pragma")
             self.indent_sexp()
             self.newline()
-            field1199 = unwrapped_fields1198[0]
-            self.pretty_name(field1199)
-            field1200 = unwrapped_fields1198[1]
-            if not len(field1200) == 0:
+            field1203 = unwrapped_fields1202[0]
+            self.pretty_name(field1203)
+            field1204 = unwrapped_fields1202[1]
+            if not len(field1204) == 0:
                 self.newline()
-                for i1202, elem1201 in enumerate(field1200):
-                    if (i1202 > 0):
+                for i1206, elem1205 in enumerate(field1204):
+                    if (i1206 > 0):
                         self.newline()
-                    self.pretty_term(elem1201)
+                    self.pretty_term(elem1205)
             self.dedent()
             self.write(")")
 
     def pretty_primitive(self, msg: logic_pb2.Primitive):
-        flat1219 = self._try_flat(msg, self.pretty_primitive)
-        if flat1219 is not None:
-            assert flat1219 is not None
-            self.write(flat1219)
+        flat1223 = self._try_flat(msg, self.pretty_primitive)
+        if flat1223 is not None:
+            assert flat1223 is not None
+            self.write(flat1223)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_eq":
-                _t1808 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1816 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1808 = None
-            guard_result1218 = _t1808
-            if guard_result1218 is not None:
+                _t1816 = None
+            guard_result1222 = _t1816
+            if guard_result1222 is not None:
                 self.pretty_eq(msg)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.name == "rel_primitive_lt_monotype":
-                    _t1809 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                    _t1817 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
                 else:
-                    _t1809 = None
-                guard_result1217 = _t1809
-                if guard_result1217 is not None:
+                    _t1817 = None
+                guard_result1221 = _t1817
+                if guard_result1221 is not None:
                     self.pretty_lt(msg)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.name == "rel_primitive_lt_eq_monotype":
-                        _t1810 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                        _t1818 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
                     else:
-                        _t1810 = None
-                    guard_result1216 = _t1810
-                    if guard_result1216 is not None:
+                        _t1818 = None
+                    guard_result1220 = _t1818
+                    if guard_result1220 is not None:
                         self.pretty_lt_eq(msg)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.name == "rel_primitive_gt_monotype":
-                            _t1811 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                            _t1819 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
                         else:
-                            _t1811 = None
-                        guard_result1215 = _t1811
-                        if guard_result1215 is not None:
+                            _t1819 = None
+                        guard_result1219 = _t1819
+                        if guard_result1219 is not None:
                             self.pretty_gt(msg)
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.name == "rel_primitive_gt_eq_monotype":
-                                _t1812 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                                _t1820 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
                             else:
-                                _t1812 = None
-                            guard_result1214 = _t1812
-                            if guard_result1214 is not None:
+                                _t1820 = None
+                            guard_result1218 = _t1820
+                            if guard_result1218 is not None:
                                 self.pretty_gt_eq(msg)
                             else:
                                 _dollar_dollar = msg
                                 if _dollar_dollar.name == "rel_primitive_add_monotype":
-                                    _t1813 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                                    _t1821 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
                                 else:
-                                    _t1813 = None
-                                guard_result1213 = _t1813
-                                if guard_result1213 is not None:
+                                    _t1821 = None
+                                guard_result1217 = _t1821
+                                if guard_result1217 is not None:
                                     self.pretty_add(msg)
                                 else:
                                     _dollar_dollar = msg
                                     if _dollar_dollar.name == "rel_primitive_subtract_monotype":
-                                        _t1814 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                                        _t1822 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
                                     else:
-                                        _t1814 = None
-                                    guard_result1212 = _t1814
-                                    if guard_result1212 is not None:
+                                        _t1822 = None
+                                    guard_result1216 = _t1822
+                                    if guard_result1216 is not None:
                                         self.pretty_minus(msg)
                                     else:
                                         _dollar_dollar = msg
                                         if _dollar_dollar.name == "rel_primitive_multiply_monotype":
-                                            _t1815 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                                            _t1823 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
                                         else:
-                                            _t1815 = None
-                                        guard_result1211 = _t1815
-                                        if guard_result1211 is not None:
+                                            _t1823 = None
+                                        guard_result1215 = _t1823
+                                        if guard_result1215 is not None:
                                             self.pretty_multiply(msg)
                                         else:
                                             _dollar_dollar = msg
                                             if _dollar_dollar.name == "rel_primitive_divide_monotype":
-                                                _t1816 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                                                _t1824 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
                                             else:
-                                                _t1816 = None
-                                            guard_result1210 = _t1816
-                                            if guard_result1210 is not None:
+                                                _t1824 = None
+                                            guard_result1214 = _t1824
+                                            if guard_result1214 is not None:
                                                 self.pretty_divide(msg)
                                             else:
                                                 _dollar_dollar = msg
-                                                fields1204 = (_dollar_dollar.name, _dollar_dollar.terms,)
-                                                assert fields1204 is not None
-                                                unwrapped_fields1205 = fields1204
+                                                fields1208 = (_dollar_dollar.name, _dollar_dollar.terms,)
+                                                assert fields1208 is not None
+                                                unwrapped_fields1209 = fields1208
                                                 self.write("(primitive")
                                                 self.indent_sexp()
                                                 self.newline()
-                                                field1206 = unwrapped_fields1205[0]
-                                                self.pretty_name(field1206)
-                                                field1207 = unwrapped_fields1205[1]
-                                                if not len(field1207) == 0:
+                                                field1210 = unwrapped_fields1209[0]
+                                                self.pretty_name(field1210)
+                                                field1211 = unwrapped_fields1209[1]
+                                                if not len(field1211) == 0:
                                                     self.newline()
-                                                    for i1209, elem1208 in enumerate(field1207):
-                                                        if (i1209 > 0):
+                                                    for i1213, elem1212 in enumerate(field1211):
+                                                        if (i1213 > 0):
                                                             self.newline()
-                                                        self.pretty_rel_term(elem1208)
+                                                        self.pretty_rel_term(elem1212)
                                                 self.dedent()
                                                 self.write(")")
 
     def pretty_eq(self, msg: logic_pb2.Primitive):
-        flat1224 = self._try_flat(msg, self.pretty_eq)
-        if flat1224 is not None:
-            assert flat1224 is not None
-            self.write(flat1224)
+        flat1228 = self._try_flat(msg, self.pretty_eq)
+        if flat1228 is not None:
+            assert flat1228 is not None
+            self.write(flat1228)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_eq":
-                _t1817 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1825 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1817 = None
-            fields1220 = _t1817
-            assert fields1220 is not None
-            unwrapped_fields1221 = fields1220
+                _t1825 = None
+            fields1224 = _t1825
+            assert fields1224 is not None
+            unwrapped_fields1225 = fields1224
             self.write("(=")
             self.indent_sexp()
             self.newline()
-            field1222 = unwrapped_fields1221[0]
-            self.pretty_term(field1222)
+            field1226 = unwrapped_fields1225[0]
+            self.pretty_term(field1226)
             self.newline()
-            field1223 = unwrapped_fields1221[1]
-            self.pretty_term(field1223)
+            field1227 = unwrapped_fields1225[1]
+            self.pretty_term(field1227)
             self.dedent()
             self.write(")")
 
     def pretty_lt(self, msg: logic_pb2.Primitive):
-        flat1229 = self._try_flat(msg, self.pretty_lt)
-        if flat1229 is not None:
-            assert flat1229 is not None
-            self.write(flat1229)
+        flat1233 = self._try_flat(msg, self.pretty_lt)
+        if flat1233 is not None:
+            assert flat1233 is not None
+            self.write(flat1233)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_lt_monotype":
-                _t1818 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1826 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1818 = None
-            fields1225 = _t1818
-            assert fields1225 is not None
-            unwrapped_fields1226 = fields1225
+                _t1826 = None
+            fields1229 = _t1826
+            assert fields1229 is not None
+            unwrapped_fields1230 = fields1229
             self.write("(<")
             self.indent_sexp()
             self.newline()
-            field1227 = unwrapped_fields1226[0]
-            self.pretty_term(field1227)
+            field1231 = unwrapped_fields1230[0]
+            self.pretty_term(field1231)
             self.newline()
-            field1228 = unwrapped_fields1226[1]
-            self.pretty_term(field1228)
+            field1232 = unwrapped_fields1230[1]
+            self.pretty_term(field1232)
             self.dedent()
             self.write(")")
 
     def pretty_lt_eq(self, msg: logic_pb2.Primitive):
-        flat1234 = self._try_flat(msg, self.pretty_lt_eq)
-        if flat1234 is not None:
-            assert flat1234 is not None
-            self.write(flat1234)
+        flat1238 = self._try_flat(msg, self.pretty_lt_eq)
+        if flat1238 is not None:
+            assert flat1238 is not None
+            self.write(flat1238)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_lt_eq_monotype":
-                _t1819 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1827 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1819 = None
-            fields1230 = _t1819
-            assert fields1230 is not None
-            unwrapped_fields1231 = fields1230
+                _t1827 = None
+            fields1234 = _t1827
+            assert fields1234 is not None
+            unwrapped_fields1235 = fields1234
             self.write("(<=")
             self.indent_sexp()
             self.newline()
-            field1232 = unwrapped_fields1231[0]
-            self.pretty_term(field1232)
+            field1236 = unwrapped_fields1235[0]
+            self.pretty_term(field1236)
             self.newline()
-            field1233 = unwrapped_fields1231[1]
-            self.pretty_term(field1233)
+            field1237 = unwrapped_fields1235[1]
+            self.pretty_term(field1237)
             self.dedent()
             self.write(")")
 
     def pretty_gt(self, msg: logic_pb2.Primitive):
-        flat1239 = self._try_flat(msg, self.pretty_gt)
-        if flat1239 is not None:
-            assert flat1239 is not None
-            self.write(flat1239)
+        flat1243 = self._try_flat(msg, self.pretty_gt)
+        if flat1243 is not None:
+            assert flat1243 is not None
+            self.write(flat1243)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_gt_monotype":
-                _t1820 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1828 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1820 = None
-            fields1235 = _t1820
-            assert fields1235 is not None
-            unwrapped_fields1236 = fields1235
+                _t1828 = None
+            fields1239 = _t1828
+            assert fields1239 is not None
+            unwrapped_fields1240 = fields1239
             self.write("(>")
             self.indent_sexp()
             self.newline()
-            field1237 = unwrapped_fields1236[0]
-            self.pretty_term(field1237)
+            field1241 = unwrapped_fields1240[0]
+            self.pretty_term(field1241)
             self.newline()
-            field1238 = unwrapped_fields1236[1]
-            self.pretty_term(field1238)
+            field1242 = unwrapped_fields1240[1]
+            self.pretty_term(field1242)
             self.dedent()
             self.write(")")
 
     def pretty_gt_eq(self, msg: logic_pb2.Primitive):
-        flat1244 = self._try_flat(msg, self.pretty_gt_eq)
-        if flat1244 is not None:
-            assert flat1244 is not None
-            self.write(flat1244)
+        flat1248 = self._try_flat(msg, self.pretty_gt_eq)
+        if flat1248 is not None:
+            assert flat1248 is not None
+            self.write(flat1248)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_gt_eq_monotype":
-                _t1821 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
+                _t1829 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term,)
             else:
-                _t1821 = None
-            fields1240 = _t1821
-            assert fields1240 is not None
-            unwrapped_fields1241 = fields1240
+                _t1829 = None
+            fields1244 = _t1829
+            assert fields1244 is not None
+            unwrapped_fields1245 = fields1244
             self.write("(>=")
             self.indent_sexp()
             self.newline()
-            field1242 = unwrapped_fields1241[0]
-            self.pretty_term(field1242)
+            field1246 = unwrapped_fields1245[0]
+            self.pretty_term(field1246)
             self.newline()
-            field1243 = unwrapped_fields1241[1]
-            self.pretty_term(field1243)
+            field1247 = unwrapped_fields1245[1]
+            self.pretty_term(field1247)
             self.dedent()
             self.write(")")
 
     def pretty_add(self, msg: logic_pb2.Primitive):
-        flat1250 = self._try_flat(msg, self.pretty_add)
-        if flat1250 is not None:
-            assert flat1250 is not None
-            self.write(flat1250)
+        flat1254 = self._try_flat(msg, self.pretty_add)
+        if flat1254 is not None:
+            assert flat1254 is not None
+            self.write(flat1254)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_add_monotype":
-                _t1822 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                _t1830 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
             else:
-                _t1822 = None
-            fields1245 = _t1822
-            assert fields1245 is not None
-            unwrapped_fields1246 = fields1245
+                _t1830 = None
+            fields1249 = _t1830
+            assert fields1249 is not None
+            unwrapped_fields1250 = fields1249
             self.write("(+")
             self.indent_sexp()
             self.newline()
-            field1247 = unwrapped_fields1246[0]
-            self.pretty_term(field1247)
+            field1251 = unwrapped_fields1250[0]
+            self.pretty_term(field1251)
             self.newline()
-            field1248 = unwrapped_fields1246[1]
-            self.pretty_term(field1248)
+            field1252 = unwrapped_fields1250[1]
+            self.pretty_term(field1252)
             self.newline()
-            field1249 = unwrapped_fields1246[2]
-            self.pretty_term(field1249)
+            field1253 = unwrapped_fields1250[2]
+            self.pretty_term(field1253)
             self.dedent()
             self.write(")")
 
     def pretty_minus(self, msg: logic_pb2.Primitive):
-        flat1256 = self._try_flat(msg, self.pretty_minus)
-        if flat1256 is not None:
-            assert flat1256 is not None
-            self.write(flat1256)
+        flat1260 = self._try_flat(msg, self.pretty_minus)
+        if flat1260 is not None:
+            assert flat1260 is not None
+            self.write(flat1260)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_subtract_monotype":
-                _t1823 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                _t1831 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
             else:
-                _t1823 = None
-            fields1251 = _t1823
-            assert fields1251 is not None
-            unwrapped_fields1252 = fields1251
+                _t1831 = None
+            fields1255 = _t1831
+            assert fields1255 is not None
+            unwrapped_fields1256 = fields1255
             self.write("(-")
             self.indent_sexp()
             self.newline()
-            field1253 = unwrapped_fields1252[0]
-            self.pretty_term(field1253)
+            field1257 = unwrapped_fields1256[0]
+            self.pretty_term(field1257)
             self.newline()
-            field1254 = unwrapped_fields1252[1]
-            self.pretty_term(field1254)
+            field1258 = unwrapped_fields1256[1]
+            self.pretty_term(field1258)
             self.newline()
-            field1255 = unwrapped_fields1252[2]
-            self.pretty_term(field1255)
+            field1259 = unwrapped_fields1256[2]
+            self.pretty_term(field1259)
             self.dedent()
             self.write(")")
 
     def pretty_multiply(self, msg: logic_pb2.Primitive):
-        flat1262 = self._try_flat(msg, self.pretty_multiply)
-        if flat1262 is not None:
-            assert flat1262 is not None
-            self.write(flat1262)
+        flat1266 = self._try_flat(msg, self.pretty_multiply)
+        if flat1266 is not None:
+            assert flat1266 is not None
+            self.write(flat1266)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_multiply_monotype":
-                _t1824 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                _t1832 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
             else:
-                _t1824 = None
-            fields1257 = _t1824
-            assert fields1257 is not None
-            unwrapped_fields1258 = fields1257
+                _t1832 = None
+            fields1261 = _t1832
+            assert fields1261 is not None
+            unwrapped_fields1262 = fields1261
             self.write("(*")
             self.indent_sexp()
             self.newline()
-            field1259 = unwrapped_fields1258[0]
-            self.pretty_term(field1259)
+            field1263 = unwrapped_fields1262[0]
+            self.pretty_term(field1263)
             self.newline()
-            field1260 = unwrapped_fields1258[1]
-            self.pretty_term(field1260)
+            field1264 = unwrapped_fields1262[1]
+            self.pretty_term(field1264)
             self.newline()
-            field1261 = unwrapped_fields1258[2]
-            self.pretty_term(field1261)
+            field1265 = unwrapped_fields1262[2]
+            self.pretty_term(field1265)
             self.dedent()
             self.write(")")
 
     def pretty_divide(self, msg: logic_pb2.Primitive):
-        flat1268 = self._try_flat(msg, self.pretty_divide)
-        if flat1268 is not None:
-            assert flat1268 is not None
-            self.write(flat1268)
+        flat1272 = self._try_flat(msg, self.pretty_divide)
+        if flat1272 is not None:
+            assert flat1272 is not None
+            self.write(flat1272)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_divide_monotype":
-                _t1825 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
+                _t1833 = (_dollar_dollar.terms[0].term, _dollar_dollar.terms[1].term, _dollar_dollar.terms[2].term,)
             else:
-                _t1825 = None
-            fields1263 = _t1825
-            assert fields1263 is not None
-            unwrapped_fields1264 = fields1263
+                _t1833 = None
+            fields1267 = _t1833
+            assert fields1267 is not None
+            unwrapped_fields1268 = fields1267
             self.write("(/")
             self.indent_sexp()
             self.newline()
-            field1265 = unwrapped_fields1264[0]
-            self.pretty_term(field1265)
+            field1269 = unwrapped_fields1268[0]
+            self.pretty_term(field1269)
             self.newline()
-            field1266 = unwrapped_fields1264[1]
-            self.pretty_term(field1266)
+            field1270 = unwrapped_fields1268[1]
+            self.pretty_term(field1270)
             self.newline()
-            field1267 = unwrapped_fields1264[2]
-            self.pretty_term(field1267)
+            field1271 = unwrapped_fields1268[2]
+            self.pretty_term(field1271)
             self.dedent()
             self.write(")")
 
     def pretty_rel_term(self, msg: logic_pb2.RelTerm):
-        flat1273 = self._try_flat(msg, self.pretty_rel_term)
-        if flat1273 is not None:
-            assert flat1273 is not None
-            self.write(flat1273)
+        flat1277 = self._try_flat(msg, self.pretty_rel_term)
+        if flat1277 is not None:
+            assert flat1277 is not None
+            self.write(flat1277)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("specialized_value"):
-                _t1826 = _dollar_dollar.specialized_value
+                _t1834 = _dollar_dollar.specialized_value
             else:
-                _t1826 = None
-            deconstruct_result1271 = _t1826
-            if deconstruct_result1271 is not None:
-                assert deconstruct_result1271 is not None
-                unwrapped1272 = deconstruct_result1271
-                self.pretty_specialized_value(unwrapped1272)
+                _t1834 = None
+            deconstruct_result1275 = _t1834
+            if deconstruct_result1275 is not None:
+                assert deconstruct_result1275 is not None
+                unwrapped1276 = deconstruct_result1275
+                self.pretty_specialized_value(unwrapped1276)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("term"):
-                    _t1827 = _dollar_dollar.term
+                    _t1835 = _dollar_dollar.term
                 else:
-                    _t1827 = None
-                deconstruct_result1269 = _t1827
-                if deconstruct_result1269 is not None:
-                    assert deconstruct_result1269 is not None
-                    unwrapped1270 = deconstruct_result1269
-                    self.pretty_term(unwrapped1270)
+                    _t1835 = None
+                deconstruct_result1273 = _t1835
+                if deconstruct_result1273 is not None:
+                    assert deconstruct_result1273 is not None
+                    unwrapped1274 = deconstruct_result1273
+                    self.pretty_term(unwrapped1274)
                 else:
                     raise ParseError("No matching rule for rel_term")
 
     def pretty_specialized_value(self, msg: logic_pb2.Value):
-        flat1275 = self._try_flat(msg, self.pretty_specialized_value)
-        if flat1275 is not None:
-            assert flat1275 is not None
-            self.write(flat1275)
+        flat1279 = self._try_flat(msg, self.pretty_specialized_value)
+        if flat1279 is not None:
+            assert flat1279 is not None
+            self.write(flat1279)
             return None
         else:
-            fields1274 = msg
+            fields1278 = msg
             self.write("#")
-            self.pretty_raw_value(fields1274)
+            self.pretty_raw_value(fields1278)
 
     def pretty_rel_atom(self, msg: logic_pb2.RelAtom):
-        flat1282 = self._try_flat(msg, self.pretty_rel_atom)
-        if flat1282 is not None:
-            assert flat1282 is not None
-            self.write(flat1282)
+        flat1286 = self._try_flat(msg, self.pretty_rel_atom)
+        if flat1286 is not None:
+            assert flat1286 is not None
+            self.write(flat1286)
             return None
         else:
             _dollar_dollar = msg
-            fields1276 = (_dollar_dollar.name, _dollar_dollar.terms,)
-            assert fields1276 is not None
-            unwrapped_fields1277 = fields1276
+            fields1280 = (_dollar_dollar.name, _dollar_dollar.terms,)
+            assert fields1280 is not None
+            unwrapped_fields1281 = fields1280
             self.write("(relatom")
             self.indent_sexp()
             self.newline()
-            field1278 = unwrapped_fields1277[0]
-            self.pretty_name(field1278)
-            field1279 = unwrapped_fields1277[1]
-            if not len(field1279) == 0:
+            field1282 = unwrapped_fields1281[0]
+            self.pretty_name(field1282)
+            field1283 = unwrapped_fields1281[1]
+            if not len(field1283) == 0:
                 self.newline()
-                for i1281, elem1280 in enumerate(field1279):
-                    if (i1281 > 0):
+                for i1285, elem1284 in enumerate(field1283):
+                    if (i1285 > 0):
                         self.newline()
-                    self.pretty_rel_term(elem1280)
+                    self.pretty_rel_term(elem1284)
             self.dedent()
             self.write(")")
 
     def pretty_cast(self, msg: logic_pb2.Cast):
-        flat1287 = self._try_flat(msg, self.pretty_cast)
-        if flat1287 is not None:
-            assert flat1287 is not None
-            self.write(flat1287)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1283 = (_dollar_dollar.input, _dollar_dollar.result,)
-            assert fields1283 is not None
-            unwrapped_fields1284 = fields1283
-            self.write("(cast")
-            self.indent_sexp()
-            self.newline()
-            field1285 = unwrapped_fields1284[0]
-            self.pretty_term(field1285)
-            self.newline()
-            field1286 = unwrapped_fields1284[1]
-            self.pretty_term(field1286)
-            self.dedent()
-            self.write(")")
-
-    def pretty_attrs(self, msg: Sequence[logic_pb2.Attribute]):
-        flat1291 = self._try_flat(msg, self.pretty_attrs)
+        flat1291 = self._try_flat(msg, self.pretty_cast)
         if flat1291 is not None:
             assert flat1291 is not None
             self.write(flat1291)
             return None
         else:
-            fields1288 = msg
+            _dollar_dollar = msg
+            fields1287 = (_dollar_dollar.input, _dollar_dollar.result,)
+            assert fields1287 is not None
+            unwrapped_fields1288 = fields1287
+            self.write("(cast")
+            self.indent_sexp()
+            self.newline()
+            field1289 = unwrapped_fields1288[0]
+            self.pretty_term(field1289)
+            self.newline()
+            field1290 = unwrapped_fields1288[1]
+            self.pretty_term(field1290)
+            self.dedent()
+            self.write(")")
+
+    def pretty_attrs(self, msg: Sequence[logic_pb2.Attribute]):
+        flat1295 = self._try_flat(msg, self.pretty_attrs)
+        if flat1295 is not None:
+            assert flat1295 is not None
+            self.write(flat1295)
+            return None
+        else:
+            fields1292 = msg
             self.write("(attrs")
             self.indent_sexp()
-            if not len(fields1288) == 0:
+            if not len(fields1292) == 0:
                 self.newline()
-                for i1290, elem1289 in enumerate(fields1288):
-                    if (i1290 > 0):
+                for i1294, elem1293 in enumerate(fields1292):
+                    if (i1294 > 0):
                         self.newline()
-                    self.pretty_attribute(elem1289)
+                    self.pretty_attribute(elem1293)
             self.dedent()
             self.write(")")
 
     def pretty_attribute(self, msg: logic_pb2.Attribute):
-        flat1298 = self._try_flat(msg, self.pretty_attribute)
-        if flat1298 is not None:
-            assert flat1298 is not None
-            self.write(flat1298)
+        flat1302 = self._try_flat(msg, self.pretty_attribute)
+        if flat1302 is not None:
+            assert flat1302 is not None
+            self.write(flat1302)
             return None
         else:
             _dollar_dollar = msg
-            fields1292 = (_dollar_dollar.name, _dollar_dollar.args,)
-            assert fields1292 is not None
-            unwrapped_fields1293 = fields1292
+            fields1296 = (_dollar_dollar.name, _dollar_dollar.args,)
+            assert fields1296 is not None
+            unwrapped_fields1297 = fields1296
             self.write("(attribute")
             self.indent_sexp()
             self.newline()
-            field1294 = unwrapped_fields1293[0]
-            self.pretty_name(field1294)
-            field1295 = unwrapped_fields1293[1]
-            if not len(field1295) == 0:
+            field1298 = unwrapped_fields1297[0]
+            self.pretty_name(field1298)
+            field1299 = unwrapped_fields1297[1]
+            if not len(field1299) == 0:
                 self.newline()
-                for i1297, elem1296 in enumerate(field1295):
-                    if (i1297 > 0):
+                for i1301, elem1300 in enumerate(field1299):
+                    if (i1301 > 0):
                         self.newline()
-                    self.pretty_raw_value(elem1296)
+                    self.pretty_raw_value(elem1300)
             self.dedent()
             self.write(")")
 
     def pretty_algorithm(self, msg: logic_pb2.Algorithm):
-        flat1307 = self._try_flat(msg, self.pretty_algorithm)
-        if flat1307 is not None:
-            assert flat1307 is not None
-            self.write(flat1307)
+        flat1311 = self._try_flat(msg, self.pretty_algorithm)
+        if flat1311 is not None:
+            assert flat1311 is not None
+            self.write(flat1311)
             return None
         else:
             _dollar_dollar = msg
             if not len(_dollar_dollar.attrs) == 0:
-                _t1828 = _dollar_dollar.attrs
+                _t1836 = _dollar_dollar.attrs
             else:
-                _t1828 = None
-            fields1299 = (getattr(_dollar_dollar, 'global'), _dollar_dollar.body, _t1828,)
-            assert fields1299 is not None
-            unwrapped_fields1300 = fields1299
+                _t1836 = None
+            fields1303 = (getattr(_dollar_dollar, 'global'), _dollar_dollar.body, _t1836,)
+            assert fields1303 is not None
+            unwrapped_fields1304 = fields1303
             self.write("(algorithm")
             self.indent_sexp()
-            field1301 = unwrapped_fields1300[0]
-            if not len(field1301) == 0:
+            field1305 = unwrapped_fields1304[0]
+            if not len(field1305) == 0:
                 self.newline()
-                for i1303, elem1302 in enumerate(field1301):
-                    if (i1303 > 0):
+                for i1307, elem1306 in enumerate(field1305):
+                    if (i1307 > 0):
                         self.newline()
-                    self.pretty_relation_id(elem1302)
+                    self.pretty_relation_id(elem1306)
             self.newline()
-            field1304 = unwrapped_fields1300[1]
-            self.pretty_script(field1304)
-            field1305 = unwrapped_fields1300[2]
-            if field1305 is not None:
+            field1308 = unwrapped_fields1304[1]
+            self.pretty_script(field1308)
+            field1309 = unwrapped_fields1304[2]
+            if field1309 is not None:
                 self.newline()
-                assert field1305 is not None
-                opt_val1306 = field1305
-                self.pretty_attrs(opt_val1306)
+                assert field1309 is not None
+                opt_val1310 = field1309
+                self.pretty_attrs(opt_val1310)
             self.dedent()
             self.write(")")
 
     def pretty_script(self, msg: logic_pb2.Script):
-        flat1312 = self._try_flat(msg, self.pretty_script)
-        if flat1312 is not None:
-            assert flat1312 is not None
-            self.write(flat1312)
+        flat1316 = self._try_flat(msg, self.pretty_script)
+        if flat1316 is not None:
+            assert flat1316 is not None
+            self.write(flat1316)
             return None
         else:
             _dollar_dollar = msg
-            fields1308 = _dollar_dollar.constructs
-            assert fields1308 is not None
-            unwrapped_fields1309 = fields1308
+            fields1312 = _dollar_dollar.constructs
+            assert fields1312 is not None
+            unwrapped_fields1313 = fields1312
             self.write("(script")
             self.indent_sexp()
-            if not len(unwrapped_fields1309) == 0:
+            if not len(unwrapped_fields1313) == 0:
                 self.newline()
-                for i1311, elem1310 in enumerate(unwrapped_fields1309):
-                    if (i1311 > 0):
+                for i1315, elem1314 in enumerate(unwrapped_fields1313):
+                    if (i1315 > 0):
                         self.newline()
-                    self.pretty_construct(elem1310)
+                    self.pretty_construct(elem1314)
             self.dedent()
             self.write(")")
 
     def pretty_construct(self, msg: logic_pb2.Construct):
-        flat1317 = self._try_flat(msg, self.pretty_construct)
-        if flat1317 is not None:
-            assert flat1317 is not None
-            self.write(flat1317)
+        flat1321 = self._try_flat(msg, self.pretty_construct)
+        if flat1321 is not None:
+            assert flat1321 is not None
+            self.write(flat1321)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("loop"):
-                _t1829 = _dollar_dollar.loop
+                _t1837 = _dollar_dollar.loop
             else:
-                _t1829 = None
-            deconstruct_result1315 = _t1829
-            if deconstruct_result1315 is not None:
-                assert deconstruct_result1315 is not None
-                unwrapped1316 = deconstruct_result1315
-                self.pretty_loop(unwrapped1316)
+                _t1837 = None
+            deconstruct_result1319 = _t1837
+            if deconstruct_result1319 is not None:
+                assert deconstruct_result1319 is not None
+                unwrapped1320 = deconstruct_result1319
+                self.pretty_loop(unwrapped1320)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("instruction"):
-                    _t1830 = _dollar_dollar.instruction
+                    _t1838 = _dollar_dollar.instruction
                 else:
-                    _t1830 = None
-                deconstruct_result1313 = _t1830
-                if deconstruct_result1313 is not None:
-                    assert deconstruct_result1313 is not None
-                    unwrapped1314 = deconstruct_result1313
-                    self.pretty_instruction(unwrapped1314)
+                    _t1838 = None
+                deconstruct_result1317 = _t1838
+                if deconstruct_result1317 is not None:
+                    assert deconstruct_result1317 is not None
+                    unwrapped1318 = deconstruct_result1317
+                    self.pretty_instruction(unwrapped1318)
                 else:
                     raise ParseError("No matching rule for construct")
 
     def pretty_loop(self, msg: logic_pb2.Loop):
-        flat1324 = self._try_flat(msg, self.pretty_loop)
-        if flat1324 is not None:
-            assert flat1324 is not None
-            self.write(flat1324)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.attrs) == 0:
-                _t1831 = _dollar_dollar.attrs
-            else:
-                _t1831 = None
-            fields1318 = (_dollar_dollar.init, _dollar_dollar.body, _t1831,)
-            assert fields1318 is not None
-            unwrapped_fields1319 = fields1318
-            self.write("(loop")
-            self.indent_sexp()
-            self.newline()
-            field1320 = unwrapped_fields1319[0]
-            self.pretty_init(field1320)
-            self.newline()
-            field1321 = unwrapped_fields1319[1]
-            self.pretty_script(field1321)
-            field1322 = unwrapped_fields1319[2]
-            if field1322 is not None:
-                self.newline()
-                assert field1322 is not None
-                opt_val1323 = field1322
-                self.pretty_attrs(opt_val1323)
-            self.dedent()
-            self.write(")")
-
-    def pretty_init(self, msg: Sequence[logic_pb2.Instruction]):
-        flat1328 = self._try_flat(msg, self.pretty_init)
+        flat1328 = self._try_flat(msg, self.pretty_loop)
         if flat1328 is not None:
             assert flat1328 is not None
             self.write(flat1328)
             return None
         else:
-            fields1325 = msg
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.attrs) == 0:
+                _t1839 = _dollar_dollar.attrs
+            else:
+                _t1839 = None
+            fields1322 = (_dollar_dollar.init, _dollar_dollar.body, _t1839,)
+            assert fields1322 is not None
+            unwrapped_fields1323 = fields1322
+            self.write("(loop")
+            self.indent_sexp()
+            self.newline()
+            field1324 = unwrapped_fields1323[0]
+            self.pretty_init(field1324)
+            self.newline()
+            field1325 = unwrapped_fields1323[1]
+            self.pretty_script(field1325)
+            field1326 = unwrapped_fields1323[2]
+            if field1326 is not None:
+                self.newline()
+                assert field1326 is not None
+                opt_val1327 = field1326
+                self.pretty_attrs(opt_val1327)
+            self.dedent()
+            self.write(")")
+
+    def pretty_init(self, msg: Sequence[logic_pb2.Instruction]):
+        flat1332 = self._try_flat(msg, self.pretty_init)
+        if flat1332 is not None:
+            assert flat1332 is not None
+            self.write(flat1332)
+            return None
+        else:
+            fields1329 = msg
             self.write("(init")
             self.indent_sexp()
-            if not len(fields1325) == 0:
+            if not len(fields1329) == 0:
                 self.newline()
-                for i1327, elem1326 in enumerate(fields1325):
-                    if (i1327 > 0):
+                for i1331, elem1330 in enumerate(fields1329):
+                    if (i1331 > 0):
                         self.newline()
-                    self.pretty_instruction(elem1326)
+                    self.pretty_instruction(elem1330)
             self.dedent()
             self.write(")")
 
     def pretty_instruction(self, msg: logic_pb2.Instruction):
-        flat1339 = self._try_flat(msg, self.pretty_instruction)
-        if flat1339 is not None:
-            assert flat1339 is not None
-            self.write(flat1339)
+        flat1343 = self._try_flat(msg, self.pretty_instruction)
+        if flat1343 is not None:
+            assert flat1343 is not None
+            self.write(flat1343)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("assign"):
-                _t1832 = _dollar_dollar.assign
+                _t1840 = _dollar_dollar.assign
             else:
-                _t1832 = None
-            deconstruct_result1337 = _t1832
-            if deconstruct_result1337 is not None:
-                assert deconstruct_result1337 is not None
-                unwrapped1338 = deconstruct_result1337
-                self.pretty_assign(unwrapped1338)
+                _t1840 = None
+            deconstruct_result1341 = _t1840
+            if deconstruct_result1341 is not None:
+                assert deconstruct_result1341 is not None
+                unwrapped1342 = deconstruct_result1341
+                self.pretty_assign(unwrapped1342)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("upsert"):
-                    _t1833 = _dollar_dollar.upsert
+                    _t1841 = _dollar_dollar.upsert
                 else:
-                    _t1833 = None
-                deconstruct_result1335 = _t1833
-                if deconstruct_result1335 is not None:
-                    assert deconstruct_result1335 is not None
-                    unwrapped1336 = deconstruct_result1335
-                    self.pretty_upsert(unwrapped1336)
+                    _t1841 = None
+                deconstruct_result1339 = _t1841
+                if deconstruct_result1339 is not None:
+                    assert deconstruct_result1339 is not None
+                    unwrapped1340 = deconstruct_result1339
+                    self.pretty_upsert(unwrapped1340)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("break"):
-                        _t1834 = getattr(_dollar_dollar, 'break')
+                        _t1842 = getattr(_dollar_dollar, 'break')
                     else:
-                        _t1834 = None
-                    deconstruct_result1333 = _t1834
-                    if deconstruct_result1333 is not None:
-                        assert deconstruct_result1333 is not None
-                        unwrapped1334 = deconstruct_result1333
-                        self.pretty_break(unwrapped1334)
+                        _t1842 = None
+                    deconstruct_result1337 = _t1842
+                    if deconstruct_result1337 is not None:
+                        assert deconstruct_result1337 is not None
+                        unwrapped1338 = deconstruct_result1337
+                        self.pretty_break(unwrapped1338)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("monoid_def"):
-                            _t1835 = _dollar_dollar.monoid_def
+                            _t1843 = _dollar_dollar.monoid_def
                         else:
-                            _t1835 = None
-                        deconstruct_result1331 = _t1835
-                        if deconstruct_result1331 is not None:
-                            assert deconstruct_result1331 is not None
-                            unwrapped1332 = deconstruct_result1331
-                            self.pretty_monoid_def(unwrapped1332)
+                            _t1843 = None
+                        deconstruct_result1335 = _t1843
+                        if deconstruct_result1335 is not None:
+                            assert deconstruct_result1335 is not None
+                            unwrapped1336 = deconstruct_result1335
+                            self.pretty_monoid_def(unwrapped1336)
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.HasField("monus_def"):
-                                _t1836 = _dollar_dollar.monus_def
+                                _t1844 = _dollar_dollar.monus_def
                             else:
-                                _t1836 = None
-                            deconstruct_result1329 = _t1836
-                            if deconstruct_result1329 is not None:
-                                assert deconstruct_result1329 is not None
-                                unwrapped1330 = deconstruct_result1329
-                                self.pretty_monus_def(unwrapped1330)
+                                _t1844 = None
+                            deconstruct_result1333 = _t1844
+                            if deconstruct_result1333 is not None:
+                                assert deconstruct_result1333 is not None
+                                unwrapped1334 = deconstruct_result1333
+                                self.pretty_monus_def(unwrapped1334)
                             else:
                                 raise ParseError("No matching rule for instruction")
 
     def pretty_assign(self, msg: logic_pb2.Assign):
-        flat1346 = self._try_flat(msg, self.pretty_assign)
-        if flat1346 is not None:
-            assert flat1346 is not None
-            self.write(flat1346)
+        flat1350 = self._try_flat(msg, self.pretty_assign)
+        if flat1350 is not None:
+            assert flat1350 is not None
+            self.write(flat1350)
             return None
         else:
             _dollar_dollar = msg
             if not len(_dollar_dollar.attrs) == 0:
-                _t1837 = _dollar_dollar.attrs
+                _t1845 = _dollar_dollar.attrs
             else:
-                _t1837 = None
-            fields1340 = (_dollar_dollar.name, _dollar_dollar.body, _t1837,)
-            assert fields1340 is not None
-            unwrapped_fields1341 = fields1340
+                _t1845 = None
+            fields1344 = (_dollar_dollar.name, _dollar_dollar.body, _t1845,)
+            assert fields1344 is not None
+            unwrapped_fields1345 = fields1344
             self.write("(assign")
             self.indent_sexp()
             self.newline()
-            field1342 = unwrapped_fields1341[0]
-            self.pretty_relation_id(field1342)
+            field1346 = unwrapped_fields1345[0]
+            self.pretty_relation_id(field1346)
             self.newline()
-            field1343 = unwrapped_fields1341[1]
-            self.pretty_abstraction(field1343)
-            field1344 = unwrapped_fields1341[2]
-            if field1344 is not None:
+            field1347 = unwrapped_fields1345[1]
+            self.pretty_abstraction(field1347)
+            field1348 = unwrapped_fields1345[2]
+            if field1348 is not None:
                 self.newline()
-                assert field1344 is not None
-                opt_val1345 = field1344
-                self.pretty_attrs(opt_val1345)
+                assert field1348 is not None
+                opt_val1349 = field1348
+                self.pretty_attrs(opt_val1349)
             self.dedent()
             self.write(")")
 
     def pretty_upsert(self, msg: logic_pb2.Upsert):
-        flat1353 = self._try_flat(msg, self.pretty_upsert)
-        if flat1353 is not None:
-            assert flat1353 is not None
-            self.write(flat1353)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.attrs) == 0:
-                _t1838 = _dollar_dollar.attrs
-            else:
-                _t1838 = None
-            fields1347 = (_dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1838,)
-            assert fields1347 is not None
-            unwrapped_fields1348 = fields1347
-            self.write("(upsert")
-            self.indent_sexp()
-            self.newline()
-            field1349 = unwrapped_fields1348[0]
-            self.pretty_relation_id(field1349)
-            self.newline()
-            field1350 = unwrapped_fields1348[1]
-            self.pretty_abstraction_with_arity(field1350)
-            field1351 = unwrapped_fields1348[2]
-            if field1351 is not None:
-                self.newline()
-                assert field1351 is not None
-                opt_val1352 = field1351
-                self.pretty_attrs(opt_val1352)
-            self.dedent()
-            self.write(")")
-
-    def pretty_abstraction_with_arity(self, msg: tuple[logic_pb2.Abstraction, int]):
-        flat1358 = self._try_flat(msg, self.pretty_abstraction_with_arity)
-        if flat1358 is not None:
-            assert flat1358 is not None
-            self.write(flat1358)
-            return None
-        else:
-            _dollar_dollar = msg
-            _t1839 = self.deconstruct_bindings_with_arity(_dollar_dollar[0], _dollar_dollar[1])
-            fields1354 = (_t1839, _dollar_dollar[0].value,)
-            assert fields1354 is not None
-            unwrapped_fields1355 = fields1354
-            self.write("(")
-            self.indent()
-            field1356 = unwrapped_fields1355[0]
-            self.pretty_bindings(field1356)
-            self.newline()
-            field1357 = unwrapped_fields1355[1]
-            self.pretty_formula(field1357)
-            self.dedent()
-            self.write(")")
-
-    def pretty_break(self, msg: logic_pb2.Break):
-        flat1365 = self._try_flat(msg, self.pretty_break)
-        if flat1365 is not None:
-            assert flat1365 is not None
-            self.write(flat1365)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.attrs) == 0:
-                _t1840 = _dollar_dollar.attrs
-            else:
-                _t1840 = None
-            fields1359 = (_dollar_dollar.name, _dollar_dollar.body, _t1840,)
-            assert fields1359 is not None
-            unwrapped_fields1360 = fields1359
-            self.write("(break")
-            self.indent_sexp()
-            self.newline()
-            field1361 = unwrapped_fields1360[0]
-            self.pretty_relation_id(field1361)
-            self.newline()
-            field1362 = unwrapped_fields1360[1]
-            self.pretty_abstraction(field1362)
-            field1363 = unwrapped_fields1360[2]
-            if field1363 is not None:
-                self.newline()
-                assert field1363 is not None
-                opt_val1364 = field1363
-                self.pretty_attrs(opt_val1364)
-            self.dedent()
-            self.write(")")
-
-    def pretty_monoid_def(self, msg: logic_pb2.MonoidDef):
-        flat1373 = self._try_flat(msg, self.pretty_monoid_def)
-        if flat1373 is not None:
-            assert flat1373 is not None
-            self.write(flat1373)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.attrs) == 0:
-                _t1841 = _dollar_dollar.attrs
-            else:
-                _t1841 = None
-            fields1366 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1841,)
-            assert fields1366 is not None
-            unwrapped_fields1367 = fields1366
-            self.write("(monoid")
-            self.indent_sexp()
-            self.newline()
-            field1368 = unwrapped_fields1367[0]
-            self.pretty_monoid(field1368)
-            self.newline()
-            field1369 = unwrapped_fields1367[1]
-            self.pretty_relation_id(field1369)
-            self.newline()
-            field1370 = unwrapped_fields1367[2]
-            self.pretty_abstraction_with_arity(field1370)
-            field1371 = unwrapped_fields1367[3]
-            if field1371 is not None:
-                self.newline()
-                assert field1371 is not None
-                opt_val1372 = field1371
-                self.pretty_attrs(opt_val1372)
-            self.dedent()
-            self.write(")")
-
-    def pretty_monoid(self, msg: logic_pb2.Monoid):
-        flat1382 = self._try_flat(msg, self.pretty_monoid)
-        if flat1382 is not None:
-            assert flat1382 is not None
-            self.write(flat1382)
-            return None
-        else:
-            _dollar_dollar = msg
-            if _dollar_dollar.HasField("or_monoid"):
-                _t1842 = _dollar_dollar.or_monoid
-            else:
-                _t1842 = None
-            deconstruct_result1380 = _t1842
-            if deconstruct_result1380 is not None:
-                assert deconstruct_result1380 is not None
-                unwrapped1381 = deconstruct_result1380
-                self.pretty_or_monoid(unwrapped1381)
-            else:
-                _dollar_dollar = msg
-                if _dollar_dollar.HasField("min_monoid"):
-                    _t1843 = _dollar_dollar.min_monoid
-                else:
-                    _t1843 = None
-                deconstruct_result1378 = _t1843
-                if deconstruct_result1378 is not None:
-                    assert deconstruct_result1378 is not None
-                    unwrapped1379 = deconstruct_result1378
-                    self.pretty_min_monoid(unwrapped1379)
-                else:
-                    _dollar_dollar = msg
-                    if _dollar_dollar.HasField("max_monoid"):
-                        _t1844 = _dollar_dollar.max_monoid
-                    else:
-                        _t1844 = None
-                    deconstruct_result1376 = _t1844
-                    if deconstruct_result1376 is not None:
-                        assert deconstruct_result1376 is not None
-                        unwrapped1377 = deconstruct_result1376
-                        self.pretty_max_monoid(unwrapped1377)
-                    else:
-                        _dollar_dollar = msg
-                        if _dollar_dollar.HasField("sum_monoid"):
-                            _t1845 = _dollar_dollar.sum_monoid
-                        else:
-                            _t1845 = None
-                        deconstruct_result1374 = _t1845
-                        if deconstruct_result1374 is not None:
-                            assert deconstruct_result1374 is not None
-                            unwrapped1375 = deconstruct_result1374
-                            self.pretty_sum_monoid(unwrapped1375)
-                        else:
-                            raise ParseError("No matching rule for monoid")
-
-    def pretty_or_monoid(self, msg: logic_pb2.OrMonoid):
-        fields1383 = msg
-        self.write("(or)")
-
-    def pretty_min_monoid(self, msg: logic_pb2.MinMonoid):
-        flat1386 = self._try_flat(msg, self.pretty_min_monoid)
-        if flat1386 is not None:
-            assert flat1386 is not None
-            self.write(flat1386)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1384 = _dollar_dollar.type
-            assert fields1384 is not None
-            unwrapped_fields1385 = fields1384
-            self.write("(min")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_type(unwrapped_fields1385)
-            self.dedent()
-            self.write(")")
-
-    def pretty_max_monoid(self, msg: logic_pb2.MaxMonoid):
-        flat1389 = self._try_flat(msg, self.pretty_max_monoid)
-        if flat1389 is not None:
-            assert flat1389 is not None
-            self.write(flat1389)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1387 = _dollar_dollar.type
-            assert fields1387 is not None
-            unwrapped_fields1388 = fields1387
-            self.write("(max")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_type(unwrapped_fields1388)
-            self.dedent()
-            self.write(")")
-
-    def pretty_sum_monoid(self, msg: logic_pb2.SumMonoid):
-        flat1392 = self._try_flat(msg, self.pretty_sum_monoid)
-        if flat1392 is not None:
-            assert flat1392 is not None
-            self.write(flat1392)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1390 = _dollar_dollar.type
-            assert fields1390 is not None
-            unwrapped_fields1391 = fields1390
-            self.write("(sum")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_type(unwrapped_fields1391)
-            self.dedent()
-            self.write(")")
-
-    def pretty_monus_def(self, msg: logic_pb2.MonusDef):
-        flat1400 = self._try_flat(msg, self.pretty_monus_def)
-        if flat1400 is not None:
-            assert flat1400 is not None
-            self.write(flat1400)
+        flat1357 = self._try_flat(msg, self.pretty_upsert)
+        if flat1357 is not None:
+            assert flat1357 is not None
+            self.write(flat1357)
             return None
         else:
             _dollar_dollar = msg
@@ -3105,85 +2873,298 @@ class PrettyPrinter:
                 _t1846 = _dollar_dollar.attrs
             else:
                 _t1846 = None
-            fields1393 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1846,)
-            assert fields1393 is not None
-            unwrapped_fields1394 = fields1393
+            fields1351 = (_dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1846,)
+            assert fields1351 is not None
+            unwrapped_fields1352 = fields1351
+            self.write("(upsert")
+            self.indent_sexp()
+            self.newline()
+            field1353 = unwrapped_fields1352[0]
+            self.pretty_relation_id(field1353)
+            self.newline()
+            field1354 = unwrapped_fields1352[1]
+            self.pretty_abstraction_with_arity(field1354)
+            field1355 = unwrapped_fields1352[2]
+            if field1355 is not None:
+                self.newline()
+                assert field1355 is not None
+                opt_val1356 = field1355
+                self.pretty_attrs(opt_val1356)
+            self.dedent()
+            self.write(")")
+
+    def pretty_abstraction_with_arity(self, msg: tuple[logic_pb2.Abstraction, int]):
+        flat1362 = self._try_flat(msg, self.pretty_abstraction_with_arity)
+        if flat1362 is not None:
+            assert flat1362 is not None
+            self.write(flat1362)
+            return None
+        else:
+            _dollar_dollar = msg
+            _t1847 = self.deconstruct_bindings_with_arity(_dollar_dollar[0], _dollar_dollar[1])
+            fields1358 = (_t1847, _dollar_dollar[0].value,)
+            assert fields1358 is not None
+            unwrapped_fields1359 = fields1358
+            self.write("(")
+            self.indent()
+            field1360 = unwrapped_fields1359[0]
+            self.pretty_bindings(field1360)
+            self.newline()
+            field1361 = unwrapped_fields1359[1]
+            self.pretty_formula(field1361)
+            self.dedent()
+            self.write(")")
+
+    def pretty_break(self, msg: logic_pb2.Break):
+        flat1369 = self._try_flat(msg, self.pretty_break)
+        if flat1369 is not None:
+            assert flat1369 is not None
+            self.write(flat1369)
+            return None
+        else:
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.attrs) == 0:
+                _t1848 = _dollar_dollar.attrs
+            else:
+                _t1848 = None
+            fields1363 = (_dollar_dollar.name, _dollar_dollar.body, _t1848,)
+            assert fields1363 is not None
+            unwrapped_fields1364 = fields1363
+            self.write("(break")
+            self.indent_sexp()
+            self.newline()
+            field1365 = unwrapped_fields1364[0]
+            self.pretty_relation_id(field1365)
+            self.newline()
+            field1366 = unwrapped_fields1364[1]
+            self.pretty_abstraction(field1366)
+            field1367 = unwrapped_fields1364[2]
+            if field1367 is not None:
+                self.newline()
+                assert field1367 is not None
+                opt_val1368 = field1367
+                self.pretty_attrs(opt_val1368)
+            self.dedent()
+            self.write(")")
+
+    def pretty_monoid_def(self, msg: logic_pb2.MonoidDef):
+        flat1377 = self._try_flat(msg, self.pretty_monoid_def)
+        if flat1377 is not None:
+            assert flat1377 is not None
+            self.write(flat1377)
+            return None
+        else:
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.attrs) == 0:
+                _t1849 = _dollar_dollar.attrs
+            else:
+                _t1849 = None
+            fields1370 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1849,)
+            assert fields1370 is not None
+            unwrapped_fields1371 = fields1370
+            self.write("(monoid")
+            self.indent_sexp()
+            self.newline()
+            field1372 = unwrapped_fields1371[0]
+            self.pretty_monoid(field1372)
+            self.newline()
+            field1373 = unwrapped_fields1371[1]
+            self.pretty_relation_id(field1373)
+            self.newline()
+            field1374 = unwrapped_fields1371[2]
+            self.pretty_abstraction_with_arity(field1374)
+            field1375 = unwrapped_fields1371[3]
+            if field1375 is not None:
+                self.newline()
+                assert field1375 is not None
+                opt_val1376 = field1375
+                self.pretty_attrs(opt_val1376)
+            self.dedent()
+            self.write(")")
+
+    def pretty_monoid(self, msg: logic_pb2.Monoid):
+        flat1386 = self._try_flat(msg, self.pretty_monoid)
+        if flat1386 is not None:
+            assert flat1386 is not None
+            self.write(flat1386)
+            return None
+        else:
+            _dollar_dollar = msg
+            if _dollar_dollar.HasField("or_monoid"):
+                _t1850 = _dollar_dollar.or_monoid
+            else:
+                _t1850 = None
+            deconstruct_result1384 = _t1850
+            if deconstruct_result1384 is not None:
+                assert deconstruct_result1384 is not None
+                unwrapped1385 = deconstruct_result1384
+                self.pretty_or_monoid(unwrapped1385)
+            else:
+                _dollar_dollar = msg
+                if _dollar_dollar.HasField("min_monoid"):
+                    _t1851 = _dollar_dollar.min_monoid
+                else:
+                    _t1851 = None
+                deconstruct_result1382 = _t1851
+                if deconstruct_result1382 is not None:
+                    assert deconstruct_result1382 is not None
+                    unwrapped1383 = deconstruct_result1382
+                    self.pretty_min_monoid(unwrapped1383)
+                else:
+                    _dollar_dollar = msg
+                    if _dollar_dollar.HasField("max_monoid"):
+                        _t1852 = _dollar_dollar.max_monoid
+                    else:
+                        _t1852 = None
+                    deconstruct_result1380 = _t1852
+                    if deconstruct_result1380 is not None:
+                        assert deconstruct_result1380 is not None
+                        unwrapped1381 = deconstruct_result1380
+                        self.pretty_max_monoid(unwrapped1381)
+                    else:
+                        _dollar_dollar = msg
+                        if _dollar_dollar.HasField("sum_monoid"):
+                            _t1853 = _dollar_dollar.sum_monoid
+                        else:
+                            _t1853 = None
+                        deconstruct_result1378 = _t1853
+                        if deconstruct_result1378 is not None:
+                            assert deconstruct_result1378 is not None
+                            unwrapped1379 = deconstruct_result1378
+                            self.pretty_sum_monoid(unwrapped1379)
+                        else:
+                            raise ParseError("No matching rule for monoid")
+
+    def pretty_or_monoid(self, msg: logic_pb2.OrMonoid):
+        fields1387 = msg
+        self.write("(or)")
+
+    def pretty_min_monoid(self, msg: logic_pb2.MinMonoid):
+        flat1390 = self._try_flat(msg, self.pretty_min_monoid)
+        if flat1390 is not None:
+            assert flat1390 is not None
+            self.write(flat1390)
+            return None
+        else:
+            _dollar_dollar = msg
+            fields1388 = _dollar_dollar.type
+            assert fields1388 is not None
+            unwrapped_fields1389 = fields1388
+            self.write("(min")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_type(unwrapped_fields1389)
+            self.dedent()
+            self.write(")")
+
+    def pretty_max_monoid(self, msg: logic_pb2.MaxMonoid):
+        flat1393 = self._try_flat(msg, self.pretty_max_monoid)
+        if flat1393 is not None:
+            assert flat1393 is not None
+            self.write(flat1393)
+            return None
+        else:
+            _dollar_dollar = msg
+            fields1391 = _dollar_dollar.type
+            assert fields1391 is not None
+            unwrapped_fields1392 = fields1391
+            self.write("(max")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_type(unwrapped_fields1392)
+            self.dedent()
+            self.write(")")
+
+    def pretty_sum_monoid(self, msg: logic_pb2.SumMonoid):
+        flat1396 = self._try_flat(msg, self.pretty_sum_monoid)
+        if flat1396 is not None:
+            assert flat1396 is not None
+            self.write(flat1396)
+            return None
+        else:
+            _dollar_dollar = msg
+            fields1394 = _dollar_dollar.type
+            assert fields1394 is not None
+            unwrapped_fields1395 = fields1394
+            self.write("(sum")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_type(unwrapped_fields1395)
+            self.dedent()
+            self.write(")")
+
+    def pretty_monus_def(self, msg: logic_pb2.MonusDef):
+        flat1404 = self._try_flat(msg, self.pretty_monus_def)
+        if flat1404 is not None:
+            assert flat1404 is not None
+            self.write(flat1404)
+            return None
+        else:
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.attrs) == 0:
+                _t1854 = _dollar_dollar.attrs
+            else:
+                _t1854 = None
+            fields1397 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1854,)
+            assert fields1397 is not None
+            unwrapped_fields1398 = fields1397
             self.write("(monus")
             self.indent_sexp()
             self.newline()
-            field1395 = unwrapped_fields1394[0]
-            self.pretty_monoid(field1395)
+            field1399 = unwrapped_fields1398[0]
+            self.pretty_monoid(field1399)
             self.newline()
-            field1396 = unwrapped_fields1394[1]
-            self.pretty_relation_id(field1396)
+            field1400 = unwrapped_fields1398[1]
+            self.pretty_relation_id(field1400)
             self.newline()
-            field1397 = unwrapped_fields1394[2]
-            self.pretty_abstraction_with_arity(field1397)
-            field1398 = unwrapped_fields1394[3]
-            if field1398 is not None:
+            field1401 = unwrapped_fields1398[2]
+            self.pretty_abstraction_with_arity(field1401)
+            field1402 = unwrapped_fields1398[3]
+            if field1402 is not None:
                 self.newline()
-                assert field1398 is not None
-                opt_val1399 = field1398
-                self.pretty_attrs(opt_val1399)
+                assert field1402 is not None
+                opt_val1403 = field1402
+                self.pretty_attrs(opt_val1403)
             self.dedent()
             self.write(")")
 
     def pretty_constraint(self, msg: logic_pb2.Constraint):
-        flat1407 = self._try_flat(msg, self.pretty_constraint)
-        if flat1407 is not None:
-            assert flat1407 is not None
-            self.write(flat1407)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1401 = (_dollar_dollar.name, _dollar_dollar.functional_dependency.guard, _dollar_dollar.functional_dependency.keys, _dollar_dollar.functional_dependency.values,)
-            assert fields1401 is not None
-            unwrapped_fields1402 = fields1401
-            self.write("(functional_dependency")
-            self.indent_sexp()
-            self.newline()
-            field1403 = unwrapped_fields1402[0]
-            self.pretty_relation_id(field1403)
-            self.newline()
-            field1404 = unwrapped_fields1402[1]
-            self.pretty_abstraction(field1404)
-            self.newline()
-            field1405 = unwrapped_fields1402[2]
-            self.pretty_functional_dependency_keys(field1405)
-            self.newline()
-            field1406 = unwrapped_fields1402[3]
-            self.pretty_functional_dependency_values(field1406)
-            self.dedent()
-            self.write(")")
-
-    def pretty_functional_dependency_keys(self, msg: Sequence[logic_pb2.Var]):
-        flat1411 = self._try_flat(msg, self.pretty_functional_dependency_keys)
+        flat1411 = self._try_flat(msg, self.pretty_constraint)
         if flat1411 is not None:
             assert flat1411 is not None
             self.write(flat1411)
             return None
         else:
-            fields1408 = msg
-            self.write("(keys")
+            _dollar_dollar = msg
+            fields1405 = (_dollar_dollar.name, _dollar_dollar.functional_dependency.guard, _dollar_dollar.functional_dependency.keys, _dollar_dollar.functional_dependency.values,)
+            assert fields1405 is not None
+            unwrapped_fields1406 = fields1405
+            self.write("(functional_dependency")
             self.indent_sexp()
-            if not len(fields1408) == 0:
-                self.newline()
-                for i1410, elem1409 in enumerate(fields1408):
-                    if (i1410 > 0):
-                        self.newline()
-                    self.pretty_var(elem1409)
+            self.newline()
+            field1407 = unwrapped_fields1406[0]
+            self.pretty_relation_id(field1407)
+            self.newline()
+            field1408 = unwrapped_fields1406[1]
+            self.pretty_abstraction(field1408)
+            self.newline()
+            field1409 = unwrapped_fields1406[2]
+            self.pretty_functional_dependency_keys(field1409)
+            self.newline()
+            field1410 = unwrapped_fields1406[3]
+            self.pretty_functional_dependency_values(field1410)
             self.dedent()
             self.write(")")
 
-    def pretty_functional_dependency_values(self, msg: Sequence[logic_pb2.Var]):
-        flat1415 = self._try_flat(msg, self.pretty_functional_dependency_values)
+    def pretty_functional_dependency_keys(self, msg: Sequence[logic_pb2.Var]):
+        flat1415 = self._try_flat(msg, self.pretty_functional_dependency_keys)
         if flat1415 is not None:
             assert flat1415 is not None
             self.write(flat1415)
             return None
         else:
             fields1412 = msg
-            self.write("(values")
+            self.write("(keys")
             self.indent_sexp()
             if not len(fields1412) == 0:
                 self.newline()
@@ -3194,103 +3175,105 @@ class PrettyPrinter:
             self.dedent()
             self.write(")")
 
+    def pretty_functional_dependency_values(self, msg: Sequence[logic_pb2.Var]):
+        flat1419 = self._try_flat(msg, self.pretty_functional_dependency_values)
+        if flat1419 is not None:
+            assert flat1419 is not None
+            self.write(flat1419)
+            return None
+        else:
+            fields1416 = msg
+            self.write("(values")
+            self.indent_sexp()
+            if not len(fields1416) == 0:
+                self.newline()
+                for i1418, elem1417 in enumerate(fields1416):
+                    if (i1418 > 0):
+                        self.newline()
+                    self.pretty_var(elem1417)
+            self.dedent()
+            self.write(")")
+
     def pretty_data(self, msg: logic_pb2.Data):
-        flat1424 = self._try_flat(msg, self.pretty_data)
-        if flat1424 is not None:
-            assert flat1424 is not None
-            self.write(flat1424)
+        flat1428 = self._try_flat(msg, self.pretty_data)
+        if flat1428 is not None:
+            assert flat1428 is not None
+            self.write(flat1428)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("edb"):
-                _t1847 = _dollar_dollar.edb
+                _t1855 = _dollar_dollar.edb
             else:
-                _t1847 = None
-            deconstruct_result1422 = _t1847
-            if deconstruct_result1422 is not None:
-                assert deconstruct_result1422 is not None
-                unwrapped1423 = deconstruct_result1422
-                self.pretty_edb(unwrapped1423)
+                _t1855 = None
+            deconstruct_result1426 = _t1855
+            if deconstruct_result1426 is not None:
+                assert deconstruct_result1426 is not None
+                unwrapped1427 = deconstruct_result1426
+                self.pretty_edb(unwrapped1427)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("betree_relation"):
-                    _t1848 = _dollar_dollar.betree_relation
+                    _t1856 = _dollar_dollar.betree_relation
                 else:
-                    _t1848 = None
-                deconstruct_result1420 = _t1848
-                if deconstruct_result1420 is not None:
-                    assert deconstruct_result1420 is not None
-                    unwrapped1421 = deconstruct_result1420
-                    self.pretty_betree_relation(unwrapped1421)
+                    _t1856 = None
+                deconstruct_result1424 = _t1856
+                if deconstruct_result1424 is not None:
+                    assert deconstruct_result1424 is not None
+                    unwrapped1425 = deconstruct_result1424
+                    self.pretty_betree_relation(unwrapped1425)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("csv_data"):
-                        _t1849 = _dollar_dollar.csv_data
+                        _t1857 = _dollar_dollar.csv_data
                     else:
-                        _t1849 = None
-                    deconstruct_result1418 = _t1849
-                    if deconstruct_result1418 is not None:
-                        assert deconstruct_result1418 is not None
-                        unwrapped1419 = deconstruct_result1418
-                        self.pretty_csv_data(unwrapped1419)
+                        _t1857 = None
+                    deconstruct_result1422 = _t1857
+                    if deconstruct_result1422 is not None:
+                        assert deconstruct_result1422 is not None
+                        unwrapped1423 = deconstruct_result1422
+                        self.pretty_csv_data(unwrapped1423)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("iceberg_data"):
-                            _t1850 = _dollar_dollar.iceberg_data
+                            _t1858 = _dollar_dollar.iceberg_data
                         else:
-                            _t1850 = None
-                        deconstruct_result1416 = _t1850
-                        if deconstruct_result1416 is not None:
-                            assert deconstruct_result1416 is not None
-                            unwrapped1417 = deconstruct_result1416
-                            self.pretty_iceberg_data(unwrapped1417)
+                            _t1858 = None
+                        deconstruct_result1420 = _t1858
+                        if deconstruct_result1420 is not None:
+                            assert deconstruct_result1420 is not None
+                            unwrapped1421 = deconstruct_result1420
+                            self.pretty_iceberg_data(unwrapped1421)
                         else:
                             raise ParseError("No matching rule for data")
 
     def pretty_edb(self, msg: logic_pb2.EDB):
-        flat1430 = self._try_flat(msg, self.pretty_edb)
-        if flat1430 is not None:
-            assert flat1430 is not None
-            self.write(flat1430)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1425 = (_dollar_dollar.target_id, _dollar_dollar.path, _dollar_dollar.types,)
-            assert fields1425 is not None
-            unwrapped_fields1426 = fields1425
-            self.write("(edb")
-            self.indent_sexp()
-            self.newline()
-            field1427 = unwrapped_fields1426[0]
-            self.pretty_relation_id(field1427)
-            self.newline()
-            field1428 = unwrapped_fields1426[1]
-            self.pretty_edb_path(field1428)
-            self.newline()
-            field1429 = unwrapped_fields1426[2]
-            self.pretty_edb_types(field1429)
-            self.dedent()
-            self.write(")")
-
-    def pretty_edb_path(self, msg: Sequence[str]):
-        flat1434 = self._try_flat(msg, self.pretty_edb_path)
+        flat1434 = self._try_flat(msg, self.pretty_edb)
         if flat1434 is not None:
             assert flat1434 is not None
             self.write(flat1434)
             return None
         else:
-            fields1431 = msg
-            self.write("[")
-            self.indent()
-            for i1433, elem1432 in enumerate(fields1431):
-                if (i1433 > 0):
-                    self.newline()
-                self.write(self.format_string_value(elem1432))
+            _dollar_dollar = msg
+            fields1429 = (_dollar_dollar.target_id, _dollar_dollar.path, _dollar_dollar.types,)
+            assert fields1429 is not None
+            unwrapped_fields1430 = fields1429
+            self.write("(edb")
+            self.indent_sexp()
+            self.newline()
+            field1431 = unwrapped_fields1430[0]
+            self.pretty_relation_id(field1431)
+            self.newline()
+            field1432 = unwrapped_fields1430[1]
+            self.pretty_edb_path(field1432)
+            self.newline()
+            field1433 = unwrapped_fields1430[2]
+            self.pretty_edb_types(field1433)
             self.dedent()
-            self.write("]")
+            self.write(")")
 
-    def pretty_edb_types(self, msg: Sequence[logic_pb2.Type]):
-        flat1438 = self._try_flat(msg, self.pretty_edb_types)
+    def pretty_edb_path(self, msg: Sequence[str]):
+        flat1438 = self._try_flat(msg, self.pretty_edb_path)
         if flat1438 is not None:
             assert flat1438 is not None
             self.write(flat1438)
@@ -3302,86 +3285,84 @@ class PrettyPrinter:
             for i1437, elem1436 in enumerate(fields1435):
                 if (i1437 > 0):
                     self.newline()
-                self.pretty_type(elem1436)
+                self.write(self.format_string_value(elem1436))
+            self.dedent()
+            self.write("]")
+
+    def pretty_edb_types(self, msg: Sequence[logic_pb2.Type]):
+        flat1442 = self._try_flat(msg, self.pretty_edb_types)
+        if flat1442 is not None:
+            assert flat1442 is not None
+            self.write(flat1442)
+            return None
+        else:
+            fields1439 = msg
+            self.write("[")
+            self.indent()
+            for i1441, elem1440 in enumerate(fields1439):
+                if (i1441 > 0):
+                    self.newline()
+                self.pretty_type(elem1440)
             self.dedent()
             self.write("]")
 
     def pretty_betree_relation(self, msg: logic_pb2.BeTreeRelation):
-        flat1443 = self._try_flat(msg, self.pretty_betree_relation)
-        if flat1443 is not None:
-            assert flat1443 is not None
-            self.write(flat1443)
+        flat1447 = self._try_flat(msg, self.pretty_betree_relation)
+        if flat1447 is not None:
+            assert flat1447 is not None
+            self.write(flat1447)
             return None
         else:
             _dollar_dollar = msg
-            fields1439 = (_dollar_dollar.name, _dollar_dollar.relation_info,)
-            assert fields1439 is not None
-            unwrapped_fields1440 = fields1439
+            fields1443 = (_dollar_dollar.name, _dollar_dollar.relation_info,)
+            assert fields1443 is not None
+            unwrapped_fields1444 = fields1443
             self.write("(betree_relation")
             self.indent_sexp()
             self.newline()
-            field1441 = unwrapped_fields1440[0]
-            self.pretty_relation_id(field1441)
+            field1445 = unwrapped_fields1444[0]
+            self.pretty_relation_id(field1445)
             self.newline()
-            field1442 = unwrapped_fields1440[1]
-            self.pretty_betree_info(field1442)
+            field1446 = unwrapped_fields1444[1]
+            self.pretty_betree_info(field1446)
             self.dedent()
             self.write(")")
 
     def pretty_betree_info(self, msg: logic_pb2.BeTreeInfo):
-        flat1449 = self._try_flat(msg, self.pretty_betree_info)
-        if flat1449 is not None:
-            assert flat1449 is not None
-            self.write(flat1449)
-            return None
-        else:
-            _dollar_dollar = msg
-            _t1851 = self.deconstruct_betree_info_config(_dollar_dollar)
-            fields1444 = (_dollar_dollar.key_types, _dollar_dollar.value_types, _t1851,)
-            assert fields1444 is not None
-            unwrapped_fields1445 = fields1444
-            self.write("(betree_info")
-            self.indent_sexp()
-            self.newline()
-            field1446 = unwrapped_fields1445[0]
-            self.pretty_betree_info_key_types(field1446)
-            self.newline()
-            field1447 = unwrapped_fields1445[1]
-            self.pretty_betree_info_value_types(field1447)
-            self.newline()
-            field1448 = unwrapped_fields1445[2]
-            self.pretty_config_dict(field1448)
-            self.dedent()
-            self.write(")")
-
-    def pretty_betree_info_key_types(self, msg: Sequence[logic_pb2.Type]):
-        flat1453 = self._try_flat(msg, self.pretty_betree_info_key_types)
+        flat1453 = self._try_flat(msg, self.pretty_betree_info)
         if flat1453 is not None:
             assert flat1453 is not None
             self.write(flat1453)
             return None
         else:
-            fields1450 = msg
-            self.write("(key_types")
+            _dollar_dollar = msg
+            _t1859 = self.deconstruct_betree_info_config(_dollar_dollar)
+            fields1448 = (_dollar_dollar.key_types, _dollar_dollar.value_types, _t1859,)
+            assert fields1448 is not None
+            unwrapped_fields1449 = fields1448
+            self.write("(betree_info")
             self.indent_sexp()
-            if not len(fields1450) == 0:
-                self.newline()
-                for i1452, elem1451 in enumerate(fields1450):
-                    if (i1452 > 0):
-                        self.newline()
-                    self.pretty_type(elem1451)
+            self.newline()
+            field1450 = unwrapped_fields1449[0]
+            self.pretty_betree_info_key_types(field1450)
+            self.newline()
+            field1451 = unwrapped_fields1449[1]
+            self.pretty_betree_info_value_types(field1451)
+            self.newline()
+            field1452 = unwrapped_fields1449[2]
+            self.pretty_config_dict(field1452)
             self.dedent()
             self.write(")")
 
-    def pretty_betree_info_value_types(self, msg: Sequence[logic_pb2.Type]):
-        flat1457 = self._try_flat(msg, self.pretty_betree_info_value_types)
+    def pretty_betree_info_key_types(self, msg: Sequence[logic_pb2.Type]):
+        flat1457 = self._try_flat(msg, self.pretty_betree_info_key_types)
         if flat1457 is not None:
             assert flat1457 is not None
             self.write(flat1457)
             return None
         else:
             fields1454 = msg
-            self.write("(value_types")
+            self.write("(key_types")
             self.indent_sexp()
             if not len(fields1454) == 0:
                 self.newline()
@@ -3392,342 +3373,361 @@ class PrettyPrinter:
             self.dedent()
             self.write(")")
 
+    def pretty_betree_info_value_types(self, msg: Sequence[logic_pb2.Type]):
+        flat1461 = self._try_flat(msg, self.pretty_betree_info_value_types)
+        if flat1461 is not None:
+            assert flat1461 is not None
+            self.write(flat1461)
+            return None
+        else:
+            fields1458 = msg
+            self.write("(value_types")
+            self.indent_sexp()
+            if not len(fields1458) == 0:
+                self.newline()
+                for i1460, elem1459 in enumerate(fields1458):
+                    if (i1460 > 0):
+                        self.newline()
+                    self.pretty_type(elem1459)
+            self.dedent()
+            self.write(")")
+
     def pretty_csv_data(self, msg: logic_pb2.CSVData):
-        flat1467 = self._try_flat(msg, self.pretty_csv_data)
-        if flat1467 is not None:
-            assert flat1467 is not None
-            self.write(flat1467)
+        flat1471 = self._try_flat(msg, self.pretty_csv_data)
+        if flat1471 is not None:
+            assert flat1471 is not None
+            self.write(flat1471)
             return None
         else:
             _dollar_dollar = msg
-            _t1852 = self.deconstruct_csv_data_columns_optional(_dollar_dollar)
-            _t1853 = self.deconstruct_csv_data_relations_optional(_dollar_dollar)
-            fields1458 = (_dollar_dollar.locator, _dollar_dollar.config, _t1852, _t1853, _dollar_dollar.asof,)
-            assert fields1458 is not None
-            unwrapped_fields1459 = fields1458
+            _t1860 = self.deconstruct_csv_data_columns_optional(_dollar_dollar)
+            _t1861 = self.deconstruct_csv_data_relations_optional(_dollar_dollar)
+            fields1462 = (_dollar_dollar.locator, _dollar_dollar.config, _t1860, _t1861, _dollar_dollar.asof,)
+            assert fields1462 is not None
+            unwrapped_fields1463 = fields1462
             self.write("(csv_data")
             self.indent_sexp()
             self.newline()
-            field1460 = unwrapped_fields1459[0]
-            self.pretty_csvlocator(field1460)
+            field1464 = unwrapped_fields1463[0]
+            self.pretty_csvlocator(field1464)
             self.newline()
-            field1461 = unwrapped_fields1459[1]
-            self.pretty_csv_config(field1461)
-            field1462 = unwrapped_fields1459[2]
-            if field1462 is not None:
+            field1465 = unwrapped_fields1463[1]
+            self.pretty_csv_config(field1465)
+            field1466 = unwrapped_fields1463[2]
+            if field1466 is not None:
                 self.newline()
-                assert field1462 is not None
-                opt_val1463 = field1462
-                self.pretty_gnf_columns(opt_val1463)
-            field1464 = unwrapped_fields1459[3]
-            if field1464 is not None:
+                assert field1466 is not None
+                opt_val1467 = field1466
+                self.pretty_gnf_columns(opt_val1467)
+            field1468 = unwrapped_fields1463[3]
+            if field1468 is not None:
                 self.newline()
-                assert field1464 is not None
-                opt_val1465 = field1464
-                self.pretty_target_relations(opt_val1465)
+                assert field1468 is not None
+                opt_val1469 = field1468
+                self.pretty_target_relations(opt_val1469)
             self.newline()
-            field1466 = unwrapped_fields1459[4]
-            self.pretty_csv_asof(field1466)
+            field1470 = unwrapped_fields1463[4]
+            self.pretty_csv_asof(field1470)
             self.dedent()
             self.write(")")
 
     def pretty_csvlocator(self, msg: logic_pb2.CSVLocator):
-        flat1476 = self._try_flat(msg, self.pretty_csvlocator)
-        if flat1476 is not None:
-            assert flat1476 is not None
-            self.write(flat1476)
-            return None
-        else:
-            _dollar_dollar = msg
-            if not len(_dollar_dollar.paths) == 0:
-                _t1854 = _dollar_dollar.paths
-            else:
-                _t1854 = None
-            if _dollar_dollar.inline_data.decode('utf-8') != "":
-                _t1855 = _dollar_dollar.inline_data.decode('utf-8')
-            else:
-                _t1855 = None
-            if _dollar_dollar.skip_missing_files:
-                _t1856 = True
-            else:
-                _t1856 = None
-            fields1468 = (_t1854, _t1855, _t1856,)
-            assert fields1468 is not None
-            unwrapped_fields1469 = fields1468
-            self.write("(csv_locator")
-            self.indent_sexp()
-            field1470 = unwrapped_fields1469[0]
-            if field1470 is not None:
-                self.newline()
-                assert field1470 is not None
-                opt_val1471 = field1470
-                self.pretty_csv_locator_paths(opt_val1471)
-            field1472 = unwrapped_fields1469[1]
-            if field1472 is not None:
-                self.newline()
-                assert field1472 is not None
-                opt_val1473 = field1472
-                self.pretty_csv_locator_inline_data(opt_val1473)
-            field1474 = unwrapped_fields1469[2]
-            if field1474 is not None:
-                self.newline()
-                assert field1474 is not None
-                opt_val1475 = field1474
-                self.pretty_csv_locator_skip_missing_files(opt_val1475)
-            self.dedent()
-            self.write(")")
-
-    def pretty_csv_locator_paths(self, msg: Sequence[str]):
-        flat1480 = self._try_flat(msg, self.pretty_csv_locator_paths)
+        flat1480 = self._try_flat(msg, self.pretty_csvlocator)
         if flat1480 is not None:
             assert flat1480 is not None
             self.write(flat1480)
             return None
         else:
-            fields1477 = msg
-            self.write("(paths")
+            _dollar_dollar = msg
+            if not len(_dollar_dollar.paths) == 0:
+                _t1862 = _dollar_dollar.paths
+            else:
+                _t1862 = None
+            if _dollar_dollar.inline_data.decode('utf-8') != "":
+                _t1863 = _dollar_dollar.inline_data.decode('utf-8')
+            else:
+                _t1863 = None
+            if _dollar_dollar.skip_missing_files:
+                _t1864 = True
+            else:
+                _t1864 = None
+            fields1472 = (_t1862, _t1863, _t1864,)
+            assert fields1472 is not None
+            unwrapped_fields1473 = fields1472
+            self.write("(csv_locator")
             self.indent_sexp()
-            if not len(fields1477) == 0:
+            field1474 = unwrapped_fields1473[0]
+            if field1474 is not None:
                 self.newline()
-                for i1479, elem1478 in enumerate(fields1477):
-                    if (i1479 > 0):
-                        self.newline()
-                    self.write(self.format_string_value(elem1478))
+                assert field1474 is not None
+                opt_val1475 = field1474
+                self.pretty_csv_locator_paths(opt_val1475)
+            field1476 = unwrapped_fields1473[1]
+            if field1476 is not None:
+                self.newline()
+                assert field1476 is not None
+                opt_val1477 = field1476
+                self.pretty_csv_locator_inline_data(opt_val1477)
+            field1478 = unwrapped_fields1473[2]
+            if field1478 is not None:
+                self.newline()
+                assert field1478 is not None
+                opt_val1479 = field1478
+                self.pretty_csv_locator_skip_missing_files(opt_val1479)
             self.dedent()
             self.write(")")
 
-    def pretty_csv_locator_inline_data(self, msg: str):
-        flat1482 = self._try_flat(msg, self.pretty_csv_locator_inline_data)
-        if flat1482 is not None:
-            assert flat1482 is not None
-            self.write(flat1482)
-            return None
-        else:
-            fields1481 = msg
-            self.write("(inline_data")
-            self.indent_sexp()
-            self.newline()
-            self.write(self.format_string_value(fields1481))
-            self.dedent()
-            self.write(")")
-
-    def pretty_csv_locator_skip_missing_files(self, msg: bool):
-        flat1484 = self._try_flat(msg, self.pretty_csv_locator_skip_missing_files)
+    def pretty_csv_locator_paths(self, msg: Sequence[str]):
+        flat1484 = self._try_flat(msg, self.pretty_csv_locator_paths)
         if flat1484 is not None:
             assert flat1484 is not None
             self.write(flat1484)
             return None
         else:
-            fields1483 = msg
+            fields1481 = msg
+            self.write("(paths")
+            self.indent_sexp()
+            if not len(fields1481) == 0:
+                self.newline()
+                for i1483, elem1482 in enumerate(fields1481):
+                    if (i1483 > 0):
+                        self.newline()
+                    self.write(self.format_string_value(elem1482))
+            self.dedent()
+            self.write(")")
+
+    def pretty_csv_locator_inline_data(self, msg: str):
+        flat1486 = self._try_flat(msg, self.pretty_csv_locator_inline_data)
+        if flat1486 is not None:
+            assert flat1486 is not None
+            self.write(flat1486)
+            return None
+        else:
+            fields1485 = msg
+            self.write("(inline_data")
+            self.indent_sexp()
+            self.newline()
+            self.write(self.format_string_value(fields1485))
+            self.dedent()
+            self.write(")")
+
+    def pretty_csv_locator_skip_missing_files(self, msg: bool):
+        flat1488 = self._try_flat(msg, self.pretty_csv_locator_skip_missing_files)
+        if flat1488 is not None:
+            assert flat1488 is not None
+            self.write(flat1488)
+            return None
+        else:
+            fields1487 = msg
             self.write("(skip_missing_files")
             self.indent_sexp()
             self.newline()
-            self.pretty_boolean_value(fields1483)
+            self.pretty_boolean_value(fields1487)
             self.dedent()
             self.write(")")
 
     def pretty_csv_config(self, msg: logic_pb2.CSVConfig):
-        flat1490 = self._try_flat(msg, self.pretty_csv_config)
-        if flat1490 is not None:
-            assert flat1490 is not None
-            self.write(flat1490)
+        flat1494 = self._try_flat(msg, self.pretty_csv_config)
+        if flat1494 is not None:
+            assert flat1494 is not None
+            self.write(flat1494)
             return None
         else:
             _dollar_dollar = msg
-            _t1857 = self.deconstruct_csv_config(_dollar_dollar)
-            _t1858 = self.deconstruct_csv_storage_integration_optional(_dollar_dollar)
-            fields1485 = (_t1857, _t1858,)
-            assert fields1485 is not None
-            unwrapped_fields1486 = fields1485
+            _t1865 = self.deconstruct_csv_config(_dollar_dollar)
+            _t1866 = self.deconstruct_csv_storage_integration_optional(_dollar_dollar)
+            fields1489 = (_t1865, _t1866,)
+            assert fields1489 is not None
+            unwrapped_fields1490 = fields1489
             self.write("(csv_config")
             self.indent_sexp()
             self.newline()
-            field1487 = unwrapped_fields1486[0]
-            self.pretty_config_dict(field1487)
-            field1488 = unwrapped_fields1486[1]
-            if field1488 is not None:
+            field1491 = unwrapped_fields1490[0]
+            self.pretty_config_dict(field1491)
+            field1492 = unwrapped_fields1490[1]
+            if field1492 is not None:
                 self.newline()
-                assert field1488 is not None
-                opt_val1489 = field1488
-                self.pretty__storage_integration(opt_val1489)
+                assert field1492 is not None
+                opt_val1493 = field1492
+                self.pretty__storage_integration(opt_val1493)
             self.dedent()
             self.write(")")
 
     def pretty__storage_integration(self, msg: Sequence[tuple[str, logic_pb2.Value]]):
-        flat1492 = self._try_flat(msg, self.pretty__storage_integration)
-        if flat1492 is not None:
-            assert flat1492 is not None
-            self.write(flat1492)
-            return None
-        else:
-            fields1491 = msg
-            self.write("(storage_integration")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_config_dict(fields1491)
-            self.dedent()
-            self.write(")")
-
-    def pretty_gnf_columns(self, msg: Sequence[logic_pb2.GNFColumn]):
-        flat1496 = self._try_flat(msg, self.pretty_gnf_columns)
+        flat1496 = self._try_flat(msg, self.pretty__storage_integration)
         if flat1496 is not None:
             assert flat1496 is not None
             self.write(flat1496)
             return None
         else:
-            fields1493 = msg
+            fields1495 = msg
+            self.write("(storage_integration")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_config_dict(fields1495)
+            self.dedent()
+            self.write(")")
+
+    def pretty_gnf_columns(self, msg: Sequence[logic_pb2.GNFColumn]):
+        flat1500 = self._try_flat(msg, self.pretty_gnf_columns)
+        if flat1500 is not None:
+            assert flat1500 is not None
+            self.write(flat1500)
+            return None
+        else:
+            fields1497 = msg
             self.write("(columns")
             self.indent_sexp()
-            if not len(fields1493) == 0:
+            if not len(fields1497) == 0:
                 self.newline()
-                for i1495, elem1494 in enumerate(fields1493):
-                    if (i1495 > 0):
+                for i1499, elem1498 in enumerate(fields1497):
+                    if (i1499 > 0):
                         self.newline()
-                    self.pretty_gnf_column(elem1494)
+                    self.pretty_gnf_column(elem1498)
             self.dedent()
             self.write(")")
 
     def pretty_gnf_column(self, msg: logic_pb2.GNFColumn):
-        flat1505 = self._try_flat(msg, self.pretty_gnf_column)
-        if flat1505 is not None:
-            assert flat1505 is not None
-            self.write(flat1505)
+        flat1509 = self._try_flat(msg, self.pretty_gnf_column)
+        if flat1509 is not None:
+            assert flat1509 is not None
+            self.write(flat1509)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("target_id"):
-                _t1859 = _dollar_dollar.target_id
+                _t1867 = _dollar_dollar.target_id
             else:
-                _t1859 = None
-            fields1497 = (_dollar_dollar.column_path, _t1859, _dollar_dollar.types,)
-            assert fields1497 is not None
-            unwrapped_fields1498 = fields1497
+                _t1867 = None
+            fields1501 = (_dollar_dollar.column_path, _t1867, _dollar_dollar.types,)
+            assert fields1501 is not None
+            unwrapped_fields1502 = fields1501
             self.write("(column")
             self.indent_sexp()
             self.newline()
-            field1499 = unwrapped_fields1498[0]
-            self.pretty_gnf_column_path(field1499)
-            field1500 = unwrapped_fields1498[1]
-            if field1500 is not None:
+            field1503 = unwrapped_fields1502[0]
+            self.pretty_gnf_column_path(field1503)
+            field1504 = unwrapped_fields1502[1]
+            if field1504 is not None:
                 self.newline()
-                assert field1500 is not None
-                opt_val1501 = field1500
-                self.pretty_relation_id(opt_val1501)
+                assert field1504 is not None
+                opt_val1505 = field1504
+                self.pretty_relation_id(opt_val1505)
             self.newline()
             self.write("[")
-            field1502 = unwrapped_fields1498[2]
-            for i1504, elem1503 in enumerate(field1502):
-                if (i1504 > 0):
+            field1506 = unwrapped_fields1502[2]
+            for i1508, elem1507 in enumerate(field1506):
+                if (i1508 > 0):
                     self.newline()
-                self.pretty_type(elem1503)
+                self.pretty_type(elem1507)
             self.write("]")
             self.dedent()
             self.write(")")
 
     def pretty_gnf_column_path(self, msg: Sequence[str]):
-        flat1512 = self._try_flat(msg, self.pretty_gnf_column_path)
-        if flat1512 is not None:
-            assert flat1512 is not None
-            self.write(flat1512)
+        flat1516 = self._try_flat(msg, self.pretty_gnf_column_path)
+        if flat1516 is not None:
+            assert flat1516 is not None
+            self.write(flat1516)
             return None
         else:
             _dollar_dollar = msg
             if len(_dollar_dollar) == 1:
-                _t1860 = _dollar_dollar[0]
+                _t1868 = _dollar_dollar[0]
             else:
-                _t1860 = None
-            deconstruct_result1510 = _t1860
-            if deconstruct_result1510 is not None:
-                assert deconstruct_result1510 is not None
-                unwrapped1511 = deconstruct_result1510
-                self.write(self.format_string_value(unwrapped1511))
+                _t1868 = None
+            deconstruct_result1514 = _t1868
+            if deconstruct_result1514 is not None:
+                assert deconstruct_result1514 is not None
+                unwrapped1515 = deconstruct_result1514
+                self.write(self.format_string_value(unwrapped1515))
             else:
                 _dollar_dollar = msg
                 if len(_dollar_dollar) != 1:
-                    _t1861 = _dollar_dollar
+                    _t1869 = _dollar_dollar
                 else:
-                    _t1861 = None
-                deconstruct_result1506 = _t1861
-                if deconstruct_result1506 is not None:
-                    assert deconstruct_result1506 is not None
-                    unwrapped1507 = deconstruct_result1506
+                    _t1869 = None
+                deconstruct_result1510 = _t1869
+                if deconstruct_result1510 is not None:
+                    assert deconstruct_result1510 is not None
+                    unwrapped1511 = deconstruct_result1510
                     self.write("[")
                     self.indent()
-                    for i1509, elem1508 in enumerate(unwrapped1507):
-                        if (i1509 > 0):
+                    for i1513, elem1512 in enumerate(unwrapped1511):
+                        if (i1513 > 0):
                             self.newline()
-                        self.write(self.format_string_value(elem1508))
+                        self.write(self.format_string_value(elem1512))
                     self.dedent()
                     self.write("]")
                 else:
                     raise ParseError("No matching rule for gnf_column_path")
 
     def pretty_target_relations(self, msg: logic_pb2.TargetRelations):
-        flat1519 = self._try_flat(msg, self.pretty_target_relations)
-        if flat1519 is not None:
-            assert flat1519 is not None
-            self.write(flat1519)
+        flat1523 = self._try_flat(msg, self.pretty_target_relations)
+        if flat1523 is not None:
+            assert flat1523 is not None
+            self.write(flat1523)
             return None
         else:
             _dollar_dollar = msg
-            _t1862 = self.deconstruct_relation_keys(_dollar_dollar)
-            _t1863 = self.deconstruct_load_errors_optional(_dollar_dollar)
-            fields1513 = (_t1862, _dollar_dollar, _t1863,)
-            assert fields1513 is not None
-            unwrapped_fields1514 = fields1513
+            _t1870 = self.deconstruct_relation_keys(_dollar_dollar)
+            _t1871 = self.deconstruct_load_errors_optional(_dollar_dollar)
+            fields1517 = (_t1870, _dollar_dollar, _t1871,)
+            assert fields1517 is not None
+            unwrapped_fields1518 = fields1517
             self.write("(relations")
             self.indent_sexp()
             self.newline()
-            field1515 = unwrapped_fields1514[0]
-            self.pretty_relation_keys(field1515)
+            field1519 = unwrapped_fields1518[0]
+            self.pretty_relation_keys(field1519)
             self.newline()
-            field1516 = unwrapped_fields1514[1]
-            self.pretty_relation_body(field1516)
-            field1517 = unwrapped_fields1514[2]
-            if field1517 is not None:
+            field1520 = unwrapped_fields1518[1]
+            self.pretty_relation_body(field1520)
+            field1521 = unwrapped_fields1518[2]
+            if field1521 is not None:
                 self.newline()
-                assert field1517 is not None
-                opt_val1518 = field1517
-                self.pretty_load_errors(opt_val1518)
+                assert field1521 is not None
+                opt_val1522 = field1521
+                self.pretty_load_errors(opt_val1522)
             self.dedent()
             self.write(")")
 
     def pretty_relation_keys(self, msg: tuple[Sequence[logic_pb2.NamedColumn], bool]):
-        flat1526 = self._try_flat(msg, self.pretty_relation_keys)
-        if flat1526 is not None:
-            assert flat1526 is not None
-            self.write(flat1526)
+        flat1530 = self._try_flat(msg, self.pretty_relation_keys)
+        if flat1530 is not None:
+            assert flat1530 is not None
+            self.write(flat1530)
             return None
         else:
             _dollar_dollar = msg
             if not _dollar_dollar[1]:
-                _t1864 = _dollar_dollar[0]
+                _t1872 = _dollar_dollar[0]
             else:
-                _t1864 = None
-            deconstruct_result1522 = _t1864
-            if deconstruct_result1522 is not None:
-                assert deconstruct_result1522 is not None
-                unwrapped1523 = deconstruct_result1522
+                _t1872 = None
+            deconstruct_result1526 = _t1872
+            if deconstruct_result1526 is not None:
+                assert deconstruct_result1526 is not None
+                unwrapped1527 = deconstruct_result1526
                 self.write("(keys")
                 self.indent_sexp()
-                if not len(unwrapped1523) == 0:
+                if not len(unwrapped1527) == 0:
                     self.newline()
-                    for i1525, elem1524 in enumerate(unwrapped1523):
-                        if (i1525 > 0):
+                    for i1529, elem1528 in enumerate(unwrapped1527):
+                        if (i1529 > 0):
                             self.newline()
-                        self.pretty_named_column(elem1524)
+                        self.pretty_named_column(elem1528)
                 self.dedent()
                 self.write(")")
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar[1]:
-                    _t1865 = ()
+                    _t1873 = ()
                 else:
-                    _t1865 = None
-                deconstruct_result1520 = _t1865
-                if deconstruct_result1520 is not None:
-                    assert deconstruct_result1520 is not None
-                    unwrapped1521 = deconstruct_result1520
+                    _t1873 = None
+                deconstruct_result1524 = _t1873
+                if deconstruct_result1524 is not None:
+                    assert deconstruct_result1524 is not None
+                    unwrapped1525 = deconstruct_result1524
                     self.write("(keys")
                     self.newline()
                     self.write("synthetic)")
@@ -3735,129 +3735,110 @@ class PrettyPrinter:
                     raise ParseError("No matching rule for relation_keys")
 
     def pretty_named_column(self, msg: logic_pb2.NamedColumn):
-        flat1531 = self._try_flat(msg, self.pretty_named_column)
-        if flat1531 is not None:
-            assert flat1531 is not None
-            self.write(flat1531)
+        flat1535 = self._try_flat(msg, self.pretty_named_column)
+        if flat1535 is not None:
+            assert flat1535 is not None
+            self.write(flat1535)
             return None
         else:
             _dollar_dollar = msg
-            fields1527 = (_dollar_dollar.name, _dollar_dollar.type,)
-            assert fields1527 is not None
-            unwrapped_fields1528 = fields1527
+            fields1531 = (_dollar_dollar.name, _dollar_dollar.type,)
+            assert fields1531 is not None
+            unwrapped_fields1532 = fields1531
             self.write("(column")
             self.indent_sexp()
             self.newline()
-            field1529 = unwrapped_fields1528[0]
-            self.write(self.format_string_value(field1529))
+            field1533 = unwrapped_fields1532[0]
+            self.write(self.format_string_value(field1533))
             self.newline()
-            field1530 = unwrapped_fields1528[1]
-            self.pretty_type(field1530)
+            field1534 = unwrapped_fields1532[1]
+            self.pretty_type(field1534)
             self.dedent()
             self.write(")")
 
     def pretty_relation_body(self, msg: logic_pb2.TargetRelations):
-        flat1538 = self._try_flat(msg, self.pretty_relation_body)
-        if flat1538 is not None:
-            assert flat1538 is not None
-            self.write(flat1538)
-            return None
-        else:
-            _dollar_dollar = msg
-            if _dollar_dollar.HasField("plain"):
-                _t1866 = _dollar_dollar.plain.targets
-            else:
-                _t1866 = None
-            deconstruct_result1536 = _t1866
-            if deconstruct_result1536 is not None:
-                assert deconstruct_result1536 is not None
-                unwrapped1537 = deconstruct_result1536
-                self.pretty_non_cdc_relations(unwrapped1537)
-            else:
-                _dollar_dollar = msg
-                if _dollar_dollar.HasField("cdc"):
-                    _t1867 = (_dollar_dollar.cdc.inserts, _dollar_dollar.cdc.deletes,)
-                else:
-                    _t1867 = None
-                deconstruct_result1532 = _t1867
-                if deconstruct_result1532 is not None:
-                    assert deconstruct_result1532 is not None
-                    unwrapped1533 = deconstruct_result1532
-                    field1534 = unwrapped1533[0]
-                    self.pretty_cdc_inserts(field1534)
-                    self.write(" ")
-                    field1535 = unwrapped1533[1]
-                    self.pretty_cdc_deletes(field1535)
-                else:
-                    raise ParseError("No matching rule for relation_body")
-
-    def pretty_non_cdc_relations(self, msg: Sequence[logic_pb2.TargetRelation]):
-        flat1542 = self._try_flat(msg, self.pretty_non_cdc_relations)
+        flat1542 = self._try_flat(msg, self.pretty_relation_body)
         if flat1542 is not None:
             assert flat1542 is not None
             self.write(flat1542)
             return None
         else:
-            fields1539 = msg
-            for i1541, elem1540 in enumerate(fields1539):
-                if (i1541 > 0):
-                    self.newline()
-                self.pretty_target_relation(elem1540)
+            _dollar_dollar = msg
+            if _dollar_dollar.HasField("plain"):
+                _t1874 = _dollar_dollar.plain.targets
+            else:
+                _t1874 = None
+            deconstruct_result1540 = _t1874
+            if deconstruct_result1540 is not None:
+                assert deconstruct_result1540 is not None
+                unwrapped1541 = deconstruct_result1540
+                self.pretty_non_cdc_relations(unwrapped1541)
+            else:
+                _dollar_dollar = msg
+                if _dollar_dollar.HasField("cdc"):
+                    _t1875 = (_dollar_dollar.cdc.inserts, _dollar_dollar.cdc.deletes,)
+                else:
+                    _t1875 = None
+                deconstruct_result1536 = _t1875
+                if deconstruct_result1536 is not None:
+                    assert deconstruct_result1536 is not None
+                    unwrapped1537 = deconstruct_result1536
+                    field1538 = unwrapped1537[0]
+                    self.pretty_cdc_inserts(field1538)
+                    self.write(" ")
+                    field1539 = unwrapped1537[1]
+                    self.pretty_cdc_deletes(field1539)
+                else:
+                    raise ParseError("No matching rule for relation_body")
 
-    def pretty_target_relation(self, msg: logic_pb2.TargetRelation):
-        flat1549 = self._try_flat(msg, self.pretty_target_relation)
-        if flat1549 is not None:
-            assert flat1549 is not None
-            self.write(flat1549)
+    def pretty_non_cdc_relations(self, msg: Sequence[logic_pb2.TargetRelation]):
+        flat1546 = self._try_flat(msg, self.pretty_non_cdc_relations)
+        if flat1546 is not None:
+            assert flat1546 is not None
+            self.write(flat1546)
             return None
         else:
-            _dollar_dollar = msg
-            fields1543 = (_dollar_dollar.target_id, _dollar_dollar.values,)
-            assert fields1543 is not None
-            unwrapped_fields1544 = fields1543
-            self.write("(relation")
-            self.indent_sexp()
-            self.newline()
-            field1545 = unwrapped_fields1544[0]
-            self.pretty_relation_id(field1545)
-            field1546 = unwrapped_fields1544[1]
-            if not len(field1546) == 0:
-                self.newline()
-                for i1548, elem1547 in enumerate(field1546):
-                    if (i1548 > 0):
-                        self.newline()
-                    self.pretty_named_column(elem1547)
-            self.dedent()
-            self.write(")")
+            fields1543 = msg
+            for i1545, elem1544 in enumerate(fields1543):
+                if (i1545 > 0):
+                    self.newline()
+                self.pretty_target_relation(elem1544)
 
-    def pretty_cdc_inserts(self, msg: Sequence[logic_pb2.TargetRelation]):
-        flat1553 = self._try_flat(msg, self.pretty_cdc_inserts)
+    def pretty_target_relation(self, msg: logic_pb2.TargetRelation):
+        flat1553 = self._try_flat(msg, self.pretty_target_relation)
         if flat1553 is not None:
             assert flat1553 is not None
             self.write(flat1553)
             return None
         else:
-            fields1550 = msg
-            self.write("(inserts")
+            _dollar_dollar = msg
+            fields1547 = (_dollar_dollar.target_id, _dollar_dollar.values,)
+            assert fields1547 is not None
+            unwrapped_fields1548 = fields1547
+            self.write("(relation")
             self.indent_sexp()
-            if not len(fields1550) == 0:
+            self.newline()
+            field1549 = unwrapped_fields1548[0]
+            self.pretty_relation_id(field1549)
+            field1550 = unwrapped_fields1548[1]
+            if not len(field1550) == 0:
                 self.newline()
-                for i1552, elem1551 in enumerate(fields1550):
+                for i1552, elem1551 in enumerate(field1550):
                     if (i1552 > 0):
                         self.newline()
-                    self.pretty_target_relation(elem1551)
+                    self.pretty_named_column(elem1551)
             self.dedent()
             self.write(")")
 
-    def pretty_cdc_deletes(self, msg: Sequence[logic_pb2.TargetRelation]):
-        flat1557 = self._try_flat(msg, self.pretty_cdc_deletes)
+    def pretty_cdc_inserts(self, msg: Sequence[logic_pb2.TargetRelation]):
+        flat1557 = self._try_flat(msg, self.pretty_cdc_inserts)
         if flat1557 is not None:
             assert flat1557 is not None
             self.write(flat1557)
             return None
         else:
             fields1554 = msg
-            self.write("(deletes")
+            self.write("(inserts")
             self.indent_sexp()
             if not len(fields1554) == 0:
                 self.newline()
@@ -3868,901 +3849,945 @@ class PrettyPrinter:
             self.dedent()
             self.write(")")
 
-    def pretty_load_errors(self, msg: logic_pb2.RelationId):
-        flat1559 = self._try_flat(msg, self.pretty_load_errors)
-        if flat1559 is not None:
-            assert flat1559 is not None
-            self.write(flat1559)
-            return None
-        else:
-            fields1558 = msg
-            self.write("(load_errors")
-            self.indent_sexp()
-            self.newline()
-            self.pretty_relation_id(fields1558)
-            self.dedent()
-            self.write(")")
-
-    def pretty_csv_asof(self, msg: str):
-        flat1561 = self._try_flat(msg, self.pretty_csv_asof)
+    def pretty_cdc_deletes(self, msg: Sequence[logic_pb2.TargetRelation]):
+        flat1561 = self._try_flat(msg, self.pretty_cdc_deletes)
         if flat1561 is not None:
             assert flat1561 is not None
             self.write(flat1561)
             return None
         else:
-            fields1560 = msg
+            fields1558 = msg
+            self.write("(deletes")
+            self.indent_sexp()
+            if not len(fields1558) == 0:
+                self.newline()
+                for i1560, elem1559 in enumerate(fields1558):
+                    if (i1560 > 0):
+                        self.newline()
+                    self.pretty_target_relation(elem1559)
+            self.dedent()
+            self.write(")")
+
+    def pretty_load_errors(self, msg: logic_pb2.RelationId):
+        flat1563 = self._try_flat(msg, self.pretty_load_errors)
+        if flat1563 is not None:
+            assert flat1563 is not None
+            self.write(flat1563)
+            return None
+        else:
+            fields1562 = msg
+            self.write("(load_errors")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_relation_id(fields1562)
+            self.dedent()
+            self.write(")")
+
+    def pretty_csv_asof(self, msg: str):
+        flat1565 = self._try_flat(msg, self.pretty_csv_asof)
+        if flat1565 is not None:
+            assert flat1565 is not None
+            self.write(flat1565)
+            return None
+        else:
+            fields1564 = msg
             self.write("(asof")
             self.indent_sexp()
             self.newline()
-            self.write(self.format_string_value(fields1560))
+            self.write(self.format_string_value(fields1564))
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_data(self, msg: logic_pb2.IcebergData):
-        flat1575 = self._try_flat(msg, self.pretty_iceberg_data)
-        if flat1575 is not None:
-            assert flat1575 is not None
-            self.write(flat1575)
+        flat1579 = self._try_flat(msg, self.pretty_iceberg_data)
+        if flat1579 is not None:
+            assert flat1579 is not None
+            self.write(flat1579)
             return None
         else:
             _dollar_dollar = msg
-            _t1868 = self.deconstruct_iceberg_data_columns_optional(_dollar_dollar)
-            _t1869 = self.deconstruct_iceberg_data_relations_optional(_dollar_dollar)
-            _t1870 = self.deconstruct_iceberg_data_from_snapshot_optional(_dollar_dollar)
-            _t1871 = self.deconstruct_iceberg_data_to_snapshot_optional(_dollar_dollar)
-            fields1562 = (_dollar_dollar.locator, _dollar_dollar.config, _t1868, _t1869, _t1870, _t1871, _dollar_dollar.returns_delta,)
-            assert fields1562 is not None
-            unwrapped_fields1563 = fields1562
+            _t1876 = self.deconstruct_iceberg_data_columns_optional(_dollar_dollar)
+            _t1877 = self.deconstruct_iceberg_data_relations_optional(_dollar_dollar)
+            _t1878 = self.deconstruct_iceberg_data_from_snapshot_optional(_dollar_dollar)
+            _t1879 = self.deconstruct_iceberg_data_to_snapshot_optional(_dollar_dollar)
+            fields1566 = (_dollar_dollar.locator, _dollar_dollar.config, _t1876, _t1877, _t1878, _t1879, _dollar_dollar.returns_delta,)
+            assert fields1566 is not None
+            unwrapped_fields1567 = fields1566
             self.write("(iceberg_data")
             self.indent_sexp()
             self.newline()
-            field1564 = unwrapped_fields1563[0]
-            self.pretty_iceberg_locator(field1564)
+            field1568 = unwrapped_fields1567[0]
+            self.pretty_iceberg_locator(field1568)
             self.newline()
-            field1565 = unwrapped_fields1563[1]
-            self.pretty_iceberg_catalog_config(field1565)
-            field1566 = unwrapped_fields1563[2]
-            if field1566 is not None:
-                self.newline()
-                assert field1566 is not None
-                opt_val1567 = field1566
-                self.pretty_gnf_columns(opt_val1567)
-            field1568 = unwrapped_fields1563[3]
-            if field1568 is not None:
-                self.newline()
-                assert field1568 is not None
-                opt_val1569 = field1568
-                self.pretty_target_relations(opt_val1569)
-            field1570 = unwrapped_fields1563[4]
+            field1569 = unwrapped_fields1567[1]
+            self.pretty_iceberg_catalog_config(field1569)
+            field1570 = unwrapped_fields1567[2]
             if field1570 is not None:
                 self.newline()
                 assert field1570 is not None
                 opt_val1571 = field1570
-                self.pretty_iceberg_from_snapshot(opt_val1571)
-            field1572 = unwrapped_fields1563[5]
+                self.pretty_gnf_columns(opt_val1571)
+            field1572 = unwrapped_fields1567[3]
             if field1572 is not None:
                 self.newline()
                 assert field1572 is not None
                 opt_val1573 = field1572
-                self.pretty_iceberg_to_snapshot(opt_val1573)
+                self.pretty_target_relations(opt_val1573)
+            field1574 = unwrapped_fields1567[4]
+            if field1574 is not None:
+                self.newline()
+                assert field1574 is not None
+                opt_val1575 = field1574
+                self.pretty_iceberg_from_snapshot(opt_val1575)
+            field1576 = unwrapped_fields1567[5]
+            if field1576 is not None:
+                self.newline()
+                assert field1576 is not None
+                opt_val1577 = field1576
+                self.pretty_iceberg_to_snapshot(opt_val1577)
             self.newline()
-            field1574 = unwrapped_fields1563[6]
-            self.pretty_boolean_value(field1574)
+            field1578 = unwrapped_fields1567[6]
+            self.pretty_boolean_value(field1578)
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_locator(self, msg: logic_pb2.IcebergLocator):
-        flat1581 = self._try_flat(msg, self.pretty_iceberg_locator)
-        if flat1581 is not None:
-            assert flat1581 is not None
-            self.write(flat1581)
+        flat1585 = self._try_flat(msg, self.pretty_iceberg_locator)
+        if flat1585 is not None:
+            assert flat1585 is not None
+            self.write(flat1585)
             return None
         else:
             _dollar_dollar = msg
-            fields1576 = (_dollar_dollar.table_name, _dollar_dollar.namespace, _dollar_dollar.warehouse,)
-            assert fields1576 is not None
-            unwrapped_fields1577 = fields1576
+            fields1580 = (_dollar_dollar.table_name, _dollar_dollar.namespace, _dollar_dollar.warehouse,)
+            assert fields1580 is not None
+            unwrapped_fields1581 = fields1580
             self.write("(iceberg_locator")
             self.indent_sexp()
             self.newline()
-            field1578 = unwrapped_fields1577[0]
-            self.pretty_iceberg_locator_table_name(field1578)
+            field1582 = unwrapped_fields1581[0]
+            self.pretty_iceberg_locator_table_name(field1582)
             self.newline()
-            field1579 = unwrapped_fields1577[1]
-            self.pretty_iceberg_locator_namespace(field1579)
+            field1583 = unwrapped_fields1581[1]
+            self.pretty_iceberg_locator_namespace(field1583)
             self.newline()
-            field1580 = unwrapped_fields1577[2]
-            self.pretty_iceberg_locator_warehouse(field1580)
+            field1584 = unwrapped_fields1581[2]
+            self.pretty_iceberg_locator_warehouse(field1584)
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_locator_table_name(self, msg: str):
-        flat1583 = self._try_flat(msg, self.pretty_iceberg_locator_table_name)
-        if flat1583 is not None:
-            assert flat1583 is not None
-            self.write(flat1583)
-            return None
-        else:
-            fields1582 = msg
-            self.write("(table_name")
-            self.indent_sexp()
-            self.newline()
-            self.write(self.format_string_value(fields1582))
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_locator_namespace(self, msg: Sequence[str]):
-        flat1587 = self._try_flat(msg, self.pretty_iceberg_locator_namespace)
+        flat1587 = self._try_flat(msg, self.pretty_iceberg_locator_table_name)
         if flat1587 is not None:
             assert flat1587 is not None
             self.write(flat1587)
             return None
         else:
-            fields1584 = msg
+            fields1586 = msg
+            self.write("(table_name")
+            self.indent_sexp()
+            self.newline()
+            self.write(self.format_string_value(fields1586))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_locator_namespace(self, msg: Sequence[str]):
+        flat1591 = self._try_flat(msg, self.pretty_iceberg_locator_namespace)
+        if flat1591 is not None:
+            assert flat1591 is not None
+            self.write(flat1591)
+            return None
+        else:
+            fields1588 = msg
             self.write("(namespace")
             self.indent_sexp()
-            if not len(fields1584) == 0:
+            if not len(fields1588) == 0:
                 self.newline()
-                for i1586, elem1585 in enumerate(fields1584):
-                    if (i1586 > 0):
+                for i1590, elem1589 in enumerate(fields1588):
+                    if (i1590 > 0):
                         self.newline()
-                    self.write(self.format_string_value(elem1585))
+                    self.write(self.format_string_value(elem1589))
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_locator_warehouse(self, msg: str):
-        flat1589 = self._try_flat(msg, self.pretty_iceberg_locator_warehouse)
-        if flat1589 is not None:
-            assert flat1589 is not None
-            self.write(flat1589)
+        flat1593 = self._try_flat(msg, self.pretty_iceberg_locator_warehouse)
+        if flat1593 is not None:
+            assert flat1593 is not None
+            self.write(flat1593)
             return None
         else:
-            fields1588 = msg
+            fields1592 = msg
             self.write("(warehouse")
             self.indent_sexp()
             self.newline()
-            self.write(self.format_string_value(fields1588))
+            self.write(self.format_string_value(fields1592))
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_catalog_config(self, msg: logic_pb2.IcebergCatalogConfig):
-        flat1597 = self._try_flat(msg, self.pretty_iceberg_catalog_config)
-        if flat1597 is not None:
-            assert flat1597 is not None
-            self.write(flat1597)
-            return None
-        else:
-            _dollar_dollar = msg
-            _t1872 = self.deconstruct_iceberg_catalog_config_scope_optional(_dollar_dollar)
-            fields1590 = (_dollar_dollar.catalog_uri, _t1872, sorted(_dollar_dollar.properties.items()), sorted(_dollar_dollar.auth_properties.items()),)
-            assert fields1590 is not None
-            unwrapped_fields1591 = fields1590
-            self.write("(iceberg_catalog_config")
-            self.indent_sexp()
-            self.newline()
-            field1592 = unwrapped_fields1591[0]
-            self.pretty_iceberg_catalog_uri(field1592)
-            field1593 = unwrapped_fields1591[1]
-            if field1593 is not None:
-                self.newline()
-                assert field1593 is not None
-                opt_val1594 = field1593
-                self.pretty_iceberg_catalog_config_scope(opt_val1594)
-            self.newline()
-            field1595 = unwrapped_fields1591[2]
-            self.pretty_iceberg_properties(field1595)
-            self.newline()
-            field1596 = unwrapped_fields1591[3]
-            self.pretty_iceberg_auth_properties(field1596)
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_catalog_uri(self, msg: str):
-        flat1599 = self._try_flat(msg, self.pretty_iceberg_catalog_uri)
-        if flat1599 is not None:
-            assert flat1599 is not None
-            self.write(flat1599)
-            return None
-        else:
-            fields1598 = msg
-            self.write("(catalog_uri")
-            self.indent_sexp()
-            self.newline()
-            self.write(self.format_string_value(fields1598))
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_catalog_config_scope(self, msg: str):
-        flat1601 = self._try_flat(msg, self.pretty_iceberg_catalog_config_scope)
+        flat1601 = self._try_flat(msg, self.pretty_iceberg_catalog_config)
         if flat1601 is not None:
             assert flat1601 is not None
             self.write(flat1601)
             return None
         else:
-            fields1600 = msg
-            self.write("(scope")
+            _dollar_dollar = msg
+            _t1880 = self.deconstruct_iceberg_catalog_config_scope_optional(_dollar_dollar)
+            fields1594 = (_dollar_dollar.catalog_uri, _t1880, sorted(_dollar_dollar.properties.items()), sorted(_dollar_dollar.auth_properties.items()),)
+            assert fields1594 is not None
+            unwrapped_fields1595 = fields1594
+            self.write("(iceberg_catalog_config")
             self.indent_sexp()
             self.newline()
-            self.write(self.format_string_value(fields1600))
+            field1596 = unwrapped_fields1595[0]
+            self.pretty_iceberg_catalog_uri(field1596)
+            field1597 = unwrapped_fields1595[1]
+            if field1597 is not None:
+                self.newline()
+                assert field1597 is not None
+                opt_val1598 = field1597
+                self.pretty_iceberg_catalog_config_scope(opt_val1598)
+            self.newline()
+            field1599 = unwrapped_fields1595[2]
+            self.pretty_iceberg_properties(field1599)
+            self.newline()
+            field1600 = unwrapped_fields1595[3]
+            self.pretty_iceberg_auth_properties(field1600)
             self.dedent()
             self.write(")")
 
-    def pretty_iceberg_properties(self, msg: Sequence[tuple[str, str]]):
-        flat1605 = self._try_flat(msg, self.pretty_iceberg_properties)
+    def pretty_iceberg_catalog_uri(self, msg: str):
+        flat1603 = self._try_flat(msg, self.pretty_iceberg_catalog_uri)
+        if flat1603 is not None:
+            assert flat1603 is not None
+            self.write(flat1603)
+            return None
+        else:
+            fields1602 = msg
+            self.write("(catalog_uri")
+            self.indent_sexp()
+            self.newline()
+            self.write(self.format_string_value(fields1602))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_catalog_config_scope(self, msg: str):
+        flat1605 = self._try_flat(msg, self.pretty_iceberg_catalog_config_scope)
         if flat1605 is not None:
             assert flat1605 is not None
             self.write(flat1605)
             return None
         else:
-            fields1602 = msg
+            fields1604 = msg
+            self.write("(scope")
+            self.indent_sexp()
+            self.newline()
+            self.write(self.format_string_value(fields1604))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_properties(self, msg: Sequence[tuple[str, str]]):
+        flat1609 = self._try_flat(msg, self.pretty_iceberg_properties)
+        if flat1609 is not None:
+            assert flat1609 is not None
+            self.write(flat1609)
+            return None
+        else:
+            fields1606 = msg
             self.write("(properties")
             self.indent_sexp()
-            if not len(fields1602) == 0:
+            if not len(fields1606) == 0:
                 self.newline()
-                for i1604, elem1603 in enumerate(fields1602):
-                    if (i1604 > 0):
+                for i1608, elem1607 in enumerate(fields1606):
+                    if (i1608 > 0):
                         self.newline()
-                    self.pretty_iceberg_property_entry(elem1603)
+                    self.pretty_iceberg_property_entry(elem1607)
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_property_entry(self, msg: tuple[str, str]):
-        flat1610 = self._try_flat(msg, self.pretty_iceberg_property_entry)
-        if flat1610 is not None:
-            assert flat1610 is not None
-            self.write(flat1610)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1606 = (_dollar_dollar[0], _dollar_dollar[1],)
-            assert fields1606 is not None
-            unwrapped_fields1607 = fields1606
-            self.write("(prop")
-            self.indent_sexp()
-            self.newline()
-            field1608 = unwrapped_fields1607[0]
-            self.write(self.format_string_value(field1608))
-            self.newline()
-            field1609 = unwrapped_fields1607[1]
-            self.write(self.format_string_value(field1609))
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_auth_properties(self, msg: Sequence[tuple[str, str]]):
-        flat1614 = self._try_flat(msg, self.pretty_iceberg_auth_properties)
+        flat1614 = self._try_flat(msg, self.pretty_iceberg_property_entry)
         if flat1614 is not None:
             assert flat1614 is not None
             self.write(flat1614)
             return None
         else:
-            fields1611 = msg
+            _dollar_dollar = msg
+            fields1610 = (_dollar_dollar[0], _dollar_dollar[1],)
+            assert fields1610 is not None
+            unwrapped_fields1611 = fields1610
+            self.write("(prop")
+            self.indent_sexp()
+            self.newline()
+            field1612 = unwrapped_fields1611[0]
+            self.write(self.format_string_value(field1612))
+            self.newline()
+            field1613 = unwrapped_fields1611[1]
+            self.write(self.format_string_value(field1613))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_auth_properties(self, msg: Sequence[tuple[str, str]]):
+        flat1618 = self._try_flat(msg, self.pretty_iceberg_auth_properties)
+        if flat1618 is not None:
+            assert flat1618 is not None
+            self.write(flat1618)
+            return None
+        else:
+            fields1615 = msg
             self.write("(auth_properties")
             self.indent_sexp()
-            if not len(fields1611) == 0:
+            if not len(fields1615) == 0:
                 self.newline()
-                for i1613, elem1612 in enumerate(fields1611):
-                    if (i1613 > 0):
+                for i1617, elem1616 in enumerate(fields1615):
+                    if (i1617 > 0):
                         self.newline()
-                    self.pretty_iceberg_masked_property_entry(elem1612)
+                    self.pretty_iceberg_masked_property_entry(elem1616)
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_masked_property_entry(self, msg: tuple[str, str]):
-        flat1619 = self._try_flat(msg, self.pretty_iceberg_masked_property_entry)
-        if flat1619 is not None:
-            assert flat1619 is not None
-            self.write(flat1619)
-            return None
-        else:
-            _dollar_dollar = msg
-            _t1873 = self.mask_secret_value(_dollar_dollar)
-            fields1615 = (_dollar_dollar[0], _t1873,)
-            assert fields1615 is not None
-            unwrapped_fields1616 = fields1615
-            self.write("(prop")
-            self.indent_sexp()
-            self.newline()
-            field1617 = unwrapped_fields1616[0]
-            self.write(self.format_string_value(field1617))
-            self.newline()
-            field1618 = unwrapped_fields1616[1]
-            self.write(self.format_string_value(field1618))
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_from_snapshot(self, msg: str):
-        flat1621 = self._try_flat(msg, self.pretty_iceberg_from_snapshot)
-        if flat1621 is not None:
-            assert flat1621 is not None
-            self.write(flat1621)
-            return None
-        else:
-            fields1620 = msg
-            self.write("(from_snapshot")
-            self.indent_sexp()
-            self.newline()
-            self.write(self.format_string_value(fields1620))
-            self.dedent()
-            self.write(")")
-
-    def pretty_iceberg_to_snapshot(self, msg: str):
-        flat1623 = self._try_flat(msg, self.pretty_iceberg_to_snapshot)
+        flat1623 = self._try_flat(msg, self.pretty_iceberg_masked_property_entry)
         if flat1623 is not None:
             assert flat1623 is not None
             self.write(flat1623)
             return None
         else:
-            fields1622 = msg
+            _dollar_dollar = msg
+            _t1881 = self.mask_secret_value(_dollar_dollar)
+            fields1619 = (_dollar_dollar[0], _t1881,)
+            assert fields1619 is not None
+            unwrapped_fields1620 = fields1619
+            self.write("(prop")
+            self.indent_sexp()
+            self.newline()
+            field1621 = unwrapped_fields1620[0]
+            self.write(self.format_string_value(field1621))
+            self.newline()
+            field1622 = unwrapped_fields1620[1]
+            self.write(self.format_string_value(field1622))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_from_snapshot(self, msg: str):
+        flat1625 = self._try_flat(msg, self.pretty_iceberg_from_snapshot)
+        if flat1625 is not None:
+            assert flat1625 is not None
+            self.write(flat1625)
+            return None
+        else:
+            fields1624 = msg
+            self.write("(from_snapshot")
+            self.indent_sexp()
+            self.newline()
+            self.write(self.format_string_value(fields1624))
+            self.dedent()
+            self.write(")")
+
+    def pretty_iceberg_to_snapshot(self, msg: str):
+        flat1627 = self._try_flat(msg, self.pretty_iceberg_to_snapshot)
+        if flat1627 is not None:
+            assert flat1627 is not None
+            self.write(flat1627)
+            return None
+        else:
+            fields1626 = msg
             self.write("(to_snapshot")
             self.indent_sexp()
             self.newline()
-            self.write(self.format_string_value(fields1622))
+            self.write(self.format_string_value(fields1626))
             self.dedent()
             self.write(")")
 
     def pretty_undefine(self, msg: transactions_pb2.Undefine):
-        flat1626 = self._try_flat(msg, self.pretty_undefine)
-        if flat1626 is not None:
-            assert flat1626 is not None
-            self.write(flat1626)
+        flat1630 = self._try_flat(msg, self.pretty_undefine)
+        if flat1630 is not None:
+            assert flat1630 is not None
+            self.write(flat1630)
             return None
         else:
             _dollar_dollar = msg
-            fields1624 = _dollar_dollar.fragment_id
-            assert fields1624 is not None
-            unwrapped_fields1625 = fields1624
+            fields1628 = _dollar_dollar.fragment_id
+            assert fields1628 is not None
+            unwrapped_fields1629 = fields1628
             self.write("(undefine")
             self.indent_sexp()
             self.newline()
-            self.pretty_fragment_id(unwrapped_fields1625)
+            self.pretty_fragment_id(unwrapped_fields1629)
             self.dedent()
             self.write(")")
 
     def pretty_context(self, msg: transactions_pb2.Context):
-        flat1631 = self._try_flat(msg, self.pretty_context)
-        if flat1631 is not None:
-            assert flat1631 is not None
-            self.write(flat1631)
+        flat1635 = self._try_flat(msg, self.pretty_context)
+        if flat1635 is not None:
+            assert flat1635 is not None
+            self.write(flat1635)
             return None
         else:
             _dollar_dollar = msg
-            fields1627 = _dollar_dollar.relations
-            assert fields1627 is not None
-            unwrapped_fields1628 = fields1627
+            fields1631 = _dollar_dollar.relations
+            assert fields1631 is not None
+            unwrapped_fields1632 = fields1631
             self.write("(context")
             self.indent_sexp()
-            if not len(unwrapped_fields1628) == 0:
+            if not len(unwrapped_fields1632) == 0:
                 self.newline()
-                for i1630, elem1629 in enumerate(unwrapped_fields1628):
-                    if (i1630 > 0):
+                for i1634, elem1633 in enumerate(unwrapped_fields1632):
+                    if (i1634 > 0):
                         self.newline()
-                    self.pretty_relation_id(elem1629)
+                    self.pretty_relation_id(elem1633)
             self.dedent()
             self.write(")")
 
     def pretty_snapshot(self, msg: transactions_pb2.Snapshot):
-        flat1638 = self._try_flat(msg, self.pretty_snapshot)
-        if flat1638 is not None:
-            assert flat1638 is not None
-            self.write(flat1638)
+        flat1642 = self._try_flat(msg, self.pretty_snapshot)
+        if flat1642 is not None:
+            assert flat1642 is not None
+            self.write(flat1642)
             return None
         else:
             _dollar_dollar = msg
-            fields1632 = (_dollar_dollar.prefix, _dollar_dollar.mappings,)
-            assert fields1632 is not None
-            unwrapped_fields1633 = fields1632
+            fields1636 = (_dollar_dollar.prefix, _dollar_dollar.mappings,)
+            assert fields1636 is not None
+            unwrapped_fields1637 = fields1636
             self.write("(snapshot")
             self.indent_sexp()
             self.newline()
-            field1634 = unwrapped_fields1633[0]
-            self.pretty_edb_path(field1634)
-            field1635 = unwrapped_fields1633[1]
-            if not len(field1635) == 0:
+            field1638 = unwrapped_fields1637[0]
+            self.pretty_edb_path(field1638)
+            field1639 = unwrapped_fields1637[1]
+            if not len(field1639) == 0:
                 self.newline()
-                for i1637, elem1636 in enumerate(field1635):
-                    if (i1637 > 0):
+                for i1641, elem1640 in enumerate(field1639):
+                    if (i1641 > 0):
                         self.newline()
-                    self.pretty_snapshot_mapping(elem1636)
+                    self.pretty_snapshot_mapping(elem1640)
             self.dedent()
             self.write(")")
 
     def pretty_snapshot_mapping(self, msg: transactions_pb2.SnapshotMapping):
-        flat1643 = self._try_flat(msg, self.pretty_snapshot_mapping)
-        if flat1643 is not None:
-            assert flat1643 is not None
-            self.write(flat1643)
-            return None
-        else:
-            _dollar_dollar = msg
-            fields1639 = (_dollar_dollar.destination_path, _dollar_dollar.source_relation,)
-            assert fields1639 is not None
-            unwrapped_fields1640 = fields1639
-            field1641 = unwrapped_fields1640[0]
-            self.pretty_edb_path(field1641)
-            self.write(" ")
-            field1642 = unwrapped_fields1640[1]
-            self.pretty_relation_id(field1642)
-
-    def pretty_epoch_reads(self, msg: Sequence[transactions_pb2.Read]):
-        flat1647 = self._try_flat(msg, self.pretty_epoch_reads)
+        flat1647 = self._try_flat(msg, self.pretty_snapshot_mapping)
         if flat1647 is not None:
             assert flat1647 is not None
             self.write(flat1647)
             return None
         else:
-            fields1644 = msg
+            _dollar_dollar = msg
+            fields1643 = (_dollar_dollar.destination_path, _dollar_dollar.source_relation,)
+            assert fields1643 is not None
+            unwrapped_fields1644 = fields1643
+            field1645 = unwrapped_fields1644[0]
+            self.pretty_edb_path(field1645)
+            self.write(" ")
+            field1646 = unwrapped_fields1644[1]
+            self.pretty_relation_id(field1646)
+
+    def pretty_epoch_reads(self, msg: Sequence[transactions_pb2.Read]):
+        flat1651 = self._try_flat(msg, self.pretty_epoch_reads)
+        if flat1651 is not None:
+            assert flat1651 is not None
+            self.write(flat1651)
+            return None
+        else:
+            fields1648 = msg
             self.write("(reads")
             self.indent_sexp()
-            if not len(fields1644) == 0:
+            if not len(fields1648) == 0:
                 self.newline()
-                for i1646, elem1645 in enumerate(fields1644):
-                    if (i1646 > 0):
+                for i1650, elem1649 in enumerate(fields1648):
+                    if (i1650 > 0):
                         self.newline()
-                    self.pretty_read(elem1645)
+                    self.pretty_read(elem1649)
             self.dedent()
             self.write(")")
 
     def pretty_read(self, msg: transactions_pb2.Read):
-        flat1658 = self._try_flat(msg, self.pretty_read)
-        if flat1658 is not None:
-            assert flat1658 is not None
-            self.write(flat1658)
+        flat1662 = self._try_flat(msg, self.pretty_read)
+        if flat1662 is not None:
+            assert flat1662 is not None
+            self.write(flat1662)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("demand"):
-                _t1874 = _dollar_dollar.demand
+                _t1882 = _dollar_dollar.demand
             else:
-                _t1874 = None
-            deconstruct_result1656 = _t1874
-            if deconstruct_result1656 is not None:
-                assert deconstruct_result1656 is not None
-                unwrapped1657 = deconstruct_result1656
-                self.pretty_demand(unwrapped1657)
+                _t1882 = None
+            deconstruct_result1660 = _t1882
+            if deconstruct_result1660 is not None:
+                assert deconstruct_result1660 is not None
+                unwrapped1661 = deconstruct_result1660
+                self.pretty_demand(unwrapped1661)
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("output"):
-                    _t1875 = _dollar_dollar.output
+                    _t1883 = _dollar_dollar.output
                 else:
-                    _t1875 = None
-                deconstruct_result1654 = _t1875
-                if deconstruct_result1654 is not None:
-                    assert deconstruct_result1654 is not None
-                    unwrapped1655 = deconstruct_result1654
-                    self.pretty_output(unwrapped1655)
+                    _t1883 = None
+                deconstruct_result1658 = _t1883
+                if deconstruct_result1658 is not None:
+                    assert deconstruct_result1658 is not None
+                    unwrapped1659 = deconstruct_result1658
+                    self.pretty_output(unwrapped1659)
                 else:
                     _dollar_dollar = msg
                     if _dollar_dollar.HasField("what_if"):
-                        _t1876 = _dollar_dollar.what_if
+                        _t1884 = _dollar_dollar.what_if
                     else:
-                        _t1876 = None
-                    deconstruct_result1652 = _t1876
-                    if deconstruct_result1652 is not None:
-                        assert deconstruct_result1652 is not None
-                        unwrapped1653 = deconstruct_result1652
-                        self.pretty_what_if(unwrapped1653)
+                        _t1884 = None
+                    deconstruct_result1656 = _t1884
+                    if deconstruct_result1656 is not None:
+                        assert deconstruct_result1656 is not None
+                        unwrapped1657 = deconstruct_result1656
+                        self.pretty_what_if(unwrapped1657)
                     else:
                         _dollar_dollar = msg
                         if _dollar_dollar.HasField("abort"):
-                            _t1877 = _dollar_dollar.abort
+                            _t1885 = _dollar_dollar.abort
                         else:
-                            _t1877 = None
-                        deconstruct_result1650 = _t1877
-                        if deconstruct_result1650 is not None:
-                            assert deconstruct_result1650 is not None
-                            unwrapped1651 = deconstruct_result1650
-                            self.pretty_abort(unwrapped1651)
+                            _t1885 = None
+                        deconstruct_result1654 = _t1885
+                        if deconstruct_result1654 is not None:
+                            assert deconstruct_result1654 is not None
+                            unwrapped1655 = deconstruct_result1654
+                            self.pretty_abort(unwrapped1655)
                         else:
                             _dollar_dollar = msg
                             if _dollar_dollar.HasField("export"):
-                                _t1878 = _dollar_dollar.export
+                                _t1886 = _dollar_dollar.export
                             else:
-                                _t1878 = None
-                            deconstruct_result1648 = _t1878
-                            if deconstruct_result1648 is not None:
-                                assert deconstruct_result1648 is not None
-                                unwrapped1649 = deconstruct_result1648
-                                self.pretty_export(unwrapped1649)
+                                _t1886 = None
+                            deconstruct_result1652 = _t1886
+                            if deconstruct_result1652 is not None:
+                                assert deconstruct_result1652 is not None
+                                unwrapped1653 = deconstruct_result1652
+                                self.pretty_export(unwrapped1653)
                             else:
                                 raise ParseError("No matching rule for read")
 
     def pretty_demand(self, msg: transactions_pb2.Demand):
-        flat1661 = self._try_flat(msg, self.pretty_demand)
-        if flat1661 is not None:
-            assert flat1661 is not None
-            self.write(flat1661)
+        flat1665 = self._try_flat(msg, self.pretty_demand)
+        if flat1665 is not None:
+            assert flat1665 is not None
+            self.write(flat1665)
             return None
         else:
             _dollar_dollar = msg
-            fields1659 = _dollar_dollar.relation_id
-            assert fields1659 is not None
-            unwrapped_fields1660 = fields1659
+            fields1663 = _dollar_dollar.relation_id
+            assert fields1663 is not None
+            unwrapped_fields1664 = fields1663
             self.write("(demand")
             self.indent_sexp()
             self.newline()
-            self.pretty_relation_id(unwrapped_fields1660)
+            self.pretty_relation_id(unwrapped_fields1664)
             self.dedent()
             self.write(")")
 
     def pretty_output(self, msg: transactions_pb2.Output):
-        flat1666 = self._try_flat(msg, self.pretty_output)
-        if flat1666 is not None:
-            assert flat1666 is not None
-            self.write(flat1666)
+        flat1670 = self._try_flat(msg, self.pretty_output)
+        if flat1670 is not None:
+            assert flat1670 is not None
+            self.write(flat1670)
             return None
         else:
             _dollar_dollar = msg
-            fields1662 = (_dollar_dollar.name, _dollar_dollar.relation_id,)
-            assert fields1662 is not None
-            unwrapped_fields1663 = fields1662
+            fields1666 = (_dollar_dollar.name, _dollar_dollar.relation_id,)
+            assert fields1666 is not None
+            unwrapped_fields1667 = fields1666
             self.write("(output")
             self.indent_sexp()
             self.newline()
-            field1664 = unwrapped_fields1663[0]
-            self.pretty_name(field1664)
+            field1668 = unwrapped_fields1667[0]
+            self.pretty_name(field1668)
             self.newline()
-            field1665 = unwrapped_fields1663[1]
-            self.pretty_relation_id(field1665)
+            field1669 = unwrapped_fields1667[1]
+            self.pretty_relation_id(field1669)
             self.dedent()
             self.write(")")
 
     def pretty_what_if(self, msg: transactions_pb2.WhatIf):
-        flat1671 = self._try_flat(msg, self.pretty_what_if)
-        if flat1671 is not None:
-            assert flat1671 is not None
-            self.write(flat1671)
+        flat1675 = self._try_flat(msg, self.pretty_what_if)
+        if flat1675 is not None:
+            assert flat1675 is not None
+            self.write(flat1675)
             return None
         else:
             _dollar_dollar = msg
-            fields1667 = (_dollar_dollar.branch, _dollar_dollar.epoch,)
-            assert fields1667 is not None
-            unwrapped_fields1668 = fields1667
+            fields1671 = (_dollar_dollar.branch, _dollar_dollar.epoch,)
+            assert fields1671 is not None
+            unwrapped_fields1672 = fields1671
             self.write("(what_if")
             self.indent_sexp()
             self.newline()
-            field1669 = unwrapped_fields1668[0]
-            self.pretty_name(field1669)
+            field1673 = unwrapped_fields1672[0]
+            self.pretty_name(field1673)
             self.newline()
-            field1670 = unwrapped_fields1668[1]
-            self.pretty_epoch(field1670)
+            field1674 = unwrapped_fields1672[1]
+            self.pretty_epoch(field1674)
             self.dedent()
             self.write(")")
 
     def pretty_abort(self, msg: transactions_pb2.Abort):
-        flat1677 = self._try_flat(msg, self.pretty_abort)
-        if flat1677 is not None:
-            assert flat1677 is not None
-            self.write(flat1677)
+        flat1681 = self._try_flat(msg, self.pretty_abort)
+        if flat1681 is not None:
+            assert flat1681 is not None
+            self.write(flat1681)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.name != "abort":
-                _t1879 = _dollar_dollar.name
+                _t1887 = _dollar_dollar.name
             else:
-                _t1879 = None
-            fields1672 = (_t1879, _dollar_dollar.relation_id,)
-            assert fields1672 is not None
-            unwrapped_fields1673 = fields1672
+                _t1887 = None
+            fields1676 = (_t1887, _dollar_dollar.relation_id,)
+            assert fields1676 is not None
+            unwrapped_fields1677 = fields1676
             self.write("(abort")
             self.indent_sexp()
-            field1674 = unwrapped_fields1673[0]
-            if field1674 is not None:
+            field1678 = unwrapped_fields1677[0]
+            if field1678 is not None:
                 self.newline()
-                assert field1674 is not None
-                opt_val1675 = field1674
-                self.pretty_name(opt_val1675)
+                assert field1678 is not None
+                opt_val1679 = field1678
+                self.pretty_name(opt_val1679)
             self.newline()
-            field1676 = unwrapped_fields1673[1]
-            self.pretty_relation_id(field1676)
+            field1680 = unwrapped_fields1677[1]
+            self.pretty_relation_id(field1680)
             self.dedent()
             self.write(")")
 
     def pretty_export(self, msg: transactions_pb2.Export):
-        flat1682 = self._try_flat(msg, self.pretty_export)
-        if flat1682 is not None:
-            assert flat1682 is not None
-            self.write(flat1682)
+        flat1686 = self._try_flat(msg, self.pretty_export)
+        if flat1686 is not None:
+            assert flat1686 is not None
+            self.write(flat1686)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("csv_config"):
-                _t1880 = _dollar_dollar.csv_config
+                _t1888 = _dollar_dollar.csv_config
             else:
-                _t1880 = None
-            deconstruct_result1680 = _t1880
-            if deconstruct_result1680 is not None:
-                assert deconstruct_result1680 is not None
-                unwrapped1681 = deconstruct_result1680
+                _t1888 = None
+            deconstruct_result1684 = _t1888
+            if deconstruct_result1684 is not None:
+                assert deconstruct_result1684 is not None
+                unwrapped1685 = deconstruct_result1684
                 self.write("(export")
                 self.indent_sexp()
                 self.newline()
-                self.pretty_export_csv_config(unwrapped1681)
+                self.pretty_export_csv_config(unwrapped1685)
                 self.dedent()
                 self.write(")")
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("iceberg_config"):
-                    _t1881 = _dollar_dollar.iceberg_config
+                    _t1889 = _dollar_dollar.iceberg_config
                 else:
-                    _t1881 = None
-                deconstruct_result1678 = _t1881
-                if deconstruct_result1678 is not None:
-                    assert deconstruct_result1678 is not None
-                    unwrapped1679 = deconstruct_result1678
+                    _t1889 = None
+                deconstruct_result1682 = _t1889
+                if deconstruct_result1682 is not None:
+                    assert deconstruct_result1682 is not None
+                    unwrapped1683 = deconstruct_result1682
                     self.write("(export_iceberg")
                     self.indent_sexp()
                     self.newline()
-                    self.pretty_export_iceberg_config(unwrapped1679)
+                    self.pretty_export_iceberg_config(unwrapped1683)
                     self.dedent()
                     self.write(")")
                 else:
                     raise ParseError("No matching rule for export")
 
     def pretty_export_csv_config(self, msg: transactions_pb2.ExportCSVConfig):
-        flat1693 = self._try_flat(msg, self.pretty_export_csv_config)
-        if flat1693 is not None:
-            assert flat1693 is not None
-            self.write(flat1693)
+        flat1699 = self._try_flat(msg, self.pretty_export_csv_config)
+        if flat1699 is not None:
+            assert flat1699 is not None
+            self.write(flat1699)
             return None
         else:
             _dollar_dollar = msg
             if len(_dollar_dollar.data_columns) == 0:
-                _t1883 = self.deconstruct_export_csv_output_location(_dollar_dollar)
-                _t1882 = (_t1883, _dollar_dollar.csv_source, _dollar_dollar.csv_config,)
+                _t1891 = self.deconstruct_export_csv_output_location(_dollar_dollar)
+                if _dollar_dollar.exact_path:
+                    _t1892 = True
+                else:
+                    _t1892 = None
+                _t1890 = (_t1891, _t1892, _dollar_dollar.csv_source, _dollar_dollar.csv_config,)
             else:
-                _t1882 = None
-            deconstruct_result1688 = _t1882
-            if deconstruct_result1688 is not None:
-                assert deconstruct_result1688 is not None
-                unwrapped1689 = deconstruct_result1688
+                _t1890 = None
+            deconstruct_result1692 = _t1890
+            if deconstruct_result1692 is not None:
+                assert deconstruct_result1692 is not None
+                unwrapped1693 = deconstruct_result1692
                 self.write("(export_csv_config_v2")
                 self.indent_sexp()
                 self.newline()
-                field1690 = unwrapped1689[0]
-                self.pretty_export_csv_output_location(field1690)
+                field1694 = unwrapped1693[0]
+                self.pretty_export_csv_output_location(field1694)
+                field1695 = unwrapped1693[1]
+                if field1695 is not None:
+                    self.newline()
+                    assert field1695 is not None
+                    opt_val1696 = field1695
+                    self.pretty_export_csv_exact_path(opt_val1696)
                 self.newline()
-                field1691 = unwrapped1689[1]
-                self.pretty_export_csv_source(field1691)
+                field1697 = unwrapped1693[2]
+                self.pretty_export_csv_source(field1697)
                 self.newline()
-                field1692 = unwrapped1689[2]
-                self.pretty_csv_config(field1692)
+                field1698 = unwrapped1693[3]
+                self.pretty_csv_config(field1698)
                 self.dedent()
                 self.write(")")
             else:
                 _dollar_dollar = msg
                 if len(_dollar_dollar.data_columns) != 0:
-                    _t1885 = self.deconstruct_export_csv_config(_dollar_dollar)
-                    _t1884 = (_dollar_dollar.path, _dollar_dollar.data_columns, _t1885,)
+                    _t1894 = self.deconstruct_export_csv_config(_dollar_dollar)
+                    _t1893 = (_dollar_dollar.path, _dollar_dollar.data_columns, _t1894,)
                 else:
-                    _t1884 = None
-                deconstruct_result1683 = _t1884
-                if deconstruct_result1683 is not None:
-                    assert deconstruct_result1683 is not None
-                    unwrapped1684 = deconstruct_result1683
+                    _t1893 = None
+                deconstruct_result1687 = _t1893
+                if deconstruct_result1687 is not None:
+                    assert deconstruct_result1687 is not None
+                    unwrapped1688 = deconstruct_result1687
                     self.write("(export_csv_config")
                     self.indent_sexp()
                     self.newline()
-                    field1685 = unwrapped1684[0]
-                    self.pretty_export_csv_path(field1685)
+                    field1689 = unwrapped1688[0]
+                    self.pretty_export_csv_path(field1689)
                     self.newline()
-                    field1686 = unwrapped1684[1]
-                    self.pretty_export_csv_columns_list(field1686)
+                    field1690 = unwrapped1688[1]
+                    self.pretty_export_csv_columns_list(field1690)
                     self.newline()
-                    field1687 = unwrapped1684[2]
-                    self.pretty_config_dict(field1687)
+                    field1691 = unwrapped1688[2]
+                    self.pretty_config_dict(field1691)
                     self.dedent()
                     self.write(")")
                 else:
                     raise ParseError("No matching rule for export_csv_config")
 
     def pretty_export_csv_output_location(self, msg: tuple[str, str]):
-        flat1698 = self._try_flat(msg, self.pretty_export_csv_output_location)
-        if flat1698 is not None:
-            assert flat1698 is not None
-            self.write(flat1698)
+        flat1704 = self._try_flat(msg, self.pretty_export_csv_output_location)
+        if flat1704 is not None:
+            assert flat1704 is not None
+            self.write(flat1704)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar[0] != "":
-                _t1886 = _dollar_dollar[0]
+                _t1895 = _dollar_dollar[0]
             else:
-                _t1886 = None
-            deconstruct_result1696 = _t1886
-            if deconstruct_result1696 is not None:
-                assert deconstruct_result1696 is not None
-                unwrapped1697 = deconstruct_result1696
+                _t1895 = None
+            deconstruct_result1702 = _t1895
+            if deconstruct_result1702 is not None:
+                assert deconstruct_result1702 is not None
+                unwrapped1703 = deconstruct_result1702
                 self.write("(path")
                 self.indent_sexp()
                 self.newline()
-                self.write(self.format_string_value(unwrapped1697))
+                self.write(self.format_string_value(unwrapped1703))
                 self.dedent()
                 self.write(")")
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar[1] != "":
-                    _t1887 = _dollar_dollar[1]
+                    _t1896 = _dollar_dollar[1]
                 else:
-                    _t1887 = None
-                deconstruct_result1694 = _t1887
-                if deconstruct_result1694 is not None:
-                    assert deconstruct_result1694 is not None
-                    unwrapped1695 = deconstruct_result1694
+                    _t1896 = None
+                deconstruct_result1700 = _t1896
+                if deconstruct_result1700 is not None:
+                    assert deconstruct_result1700 is not None
+                    unwrapped1701 = deconstruct_result1700
                     self.write("(transaction_output_name")
                     self.indent_sexp()
                     self.newline()
-                    self.pretty_name(unwrapped1695)
+                    self.pretty_name(unwrapped1701)
                     self.dedent()
                     self.write(")")
                 else:
                     raise ParseError("No matching rule for export_csv_output_location")
 
+    def pretty_export_csv_exact_path(self, msg: bool):
+        flat1706 = self._try_flat(msg, self.pretty_export_csv_exact_path)
+        if flat1706 is not None:
+            assert flat1706 is not None
+            self.write(flat1706)
+            return None
+        else:
+            fields1705 = msg
+            self.write("(exact_path")
+            self.indent_sexp()
+            self.newline()
+            self.pretty_boolean_value(fields1705)
+            self.dedent()
+            self.write(")")
+
     def pretty_export_csv_source(self, msg: transactions_pb2.ExportCSVSource):
-        flat1705 = self._try_flat(msg, self.pretty_export_csv_source)
-        if flat1705 is not None:
-            assert flat1705 is not None
-            self.write(flat1705)
+        flat1713 = self._try_flat(msg, self.pretty_export_csv_source)
+        if flat1713 is not None:
+            assert flat1713 is not None
+            self.write(flat1713)
             return None
         else:
             _dollar_dollar = msg
             if _dollar_dollar.HasField("gnf_columns"):
-                _t1888 = _dollar_dollar.gnf_columns.columns
+                _t1897 = _dollar_dollar.gnf_columns.columns
             else:
-                _t1888 = None
-            deconstruct_result1701 = _t1888
-            if deconstruct_result1701 is not None:
-                assert deconstruct_result1701 is not None
-                unwrapped1702 = deconstruct_result1701
+                _t1897 = None
+            deconstruct_result1709 = _t1897
+            if deconstruct_result1709 is not None:
+                assert deconstruct_result1709 is not None
+                unwrapped1710 = deconstruct_result1709
                 self.write("(gnf_columns")
                 self.indent_sexp()
-                if not len(unwrapped1702) == 0:
+                if not len(unwrapped1710) == 0:
                     self.newline()
-                    for i1704, elem1703 in enumerate(unwrapped1702):
-                        if (i1704 > 0):
+                    for i1712, elem1711 in enumerate(unwrapped1710):
+                        if (i1712 > 0):
                             self.newline()
-                        self.pretty_export_csv_column(elem1703)
+                        self.pretty_export_csv_column(elem1711)
                 self.dedent()
                 self.write(")")
             else:
                 _dollar_dollar = msg
                 if _dollar_dollar.HasField("table_def"):
-                    _t1889 = _dollar_dollar.table_def
+                    _t1898 = _dollar_dollar.table_def
                 else:
-                    _t1889 = None
-                deconstruct_result1699 = _t1889
-                if deconstruct_result1699 is not None:
-                    assert deconstruct_result1699 is not None
-                    unwrapped1700 = deconstruct_result1699
+                    _t1898 = None
+                deconstruct_result1707 = _t1898
+                if deconstruct_result1707 is not None:
+                    assert deconstruct_result1707 is not None
+                    unwrapped1708 = deconstruct_result1707
                     self.write("(table_def")
                     self.indent_sexp()
                     self.newline()
-                    self.pretty_relation_id(unwrapped1700)
+                    self.pretty_relation_id(unwrapped1708)
                     self.dedent()
                     self.write(")")
                 else:
                     raise ParseError("No matching rule for export_csv_source")
 
     def pretty_export_csv_column(self, msg: transactions_pb2.ExportCSVColumn):
-        flat1710 = self._try_flat(msg, self.pretty_export_csv_column)
-        if flat1710 is not None:
-            assert flat1710 is not None
-            self.write(flat1710)
+        flat1718 = self._try_flat(msg, self.pretty_export_csv_column)
+        if flat1718 is not None:
+            assert flat1718 is not None
+            self.write(flat1718)
             return None
         else:
             _dollar_dollar = msg
-            fields1706 = (_dollar_dollar.column_name, _dollar_dollar.column_data,)
-            assert fields1706 is not None
-            unwrapped_fields1707 = fields1706
+            fields1714 = (_dollar_dollar.column_name, _dollar_dollar.column_data,)
+            assert fields1714 is not None
+            unwrapped_fields1715 = fields1714
             self.write("(column")
             self.indent_sexp()
             self.newline()
-            field1708 = unwrapped_fields1707[0]
-            self.write(self.format_string_value(field1708))
+            field1716 = unwrapped_fields1715[0]
+            self.write(self.format_string_value(field1716))
             self.newline()
-            field1709 = unwrapped_fields1707[1]
-            self.pretty_relation_id(field1709)
+            field1717 = unwrapped_fields1715[1]
+            self.pretty_relation_id(field1717)
             self.dedent()
             self.write(")")
 
     def pretty_export_csv_path(self, msg: str):
-        flat1712 = self._try_flat(msg, self.pretty_export_csv_path)
-        if flat1712 is not None:
-            assert flat1712 is not None
-            self.write(flat1712)
+        flat1720 = self._try_flat(msg, self.pretty_export_csv_path)
+        if flat1720 is not None:
+            assert flat1720 is not None
+            self.write(flat1720)
             return None
         else:
-            fields1711 = msg
+            fields1719 = msg
             self.write("(path")
             self.indent_sexp()
             self.newline()
-            self.write(self.format_string_value(fields1711))
+            self.write(self.format_string_value(fields1719))
             self.dedent()
             self.write(")")
 
     def pretty_export_csv_columns_list(self, msg: Sequence[transactions_pb2.ExportCSVColumn]):
-        flat1716 = self._try_flat(msg, self.pretty_export_csv_columns_list)
-        if flat1716 is not None:
-            assert flat1716 is not None
-            self.write(flat1716)
+        flat1724 = self._try_flat(msg, self.pretty_export_csv_columns_list)
+        if flat1724 is not None:
+            assert flat1724 is not None
+            self.write(flat1724)
             return None
         else:
-            fields1713 = msg
+            fields1721 = msg
             self.write("(columns")
             self.indent_sexp()
-            if not len(fields1713) == 0:
+            if not len(fields1721) == 0:
                 self.newline()
-                for i1715, elem1714 in enumerate(fields1713):
-                    if (i1715 > 0):
+                for i1723, elem1722 in enumerate(fields1721):
+                    if (i1723 > 0):
                         self.newline()
-                    self.pretty_export_csv_column(elem1714)
+                    self.pretty_export_csv_column(elem1722)
             self.dedent()
             self.write(")")
 
     def pretty_export_iceberg_config(self, msg: transactions_pb2.ExportIcebergConfig):
-        flat1725 = self._try_flat(msg, self.pretty_export_iceberg_config)
-        if flat1725 is not None:
-            assert flat1725 is not None
-            self.write(flat1725)
+        flat1733 = self._try_flat(msg, self.pretty_export_iceberg_config)
+        if flat1733 is not None:
+            assert flat1733 is not None
+            self.write(flat1733)
             return None
         else:
             _dollar_dollar = msg
-            _t1890 = self.deconstruct_export_iceberg_config_optional(_dollar_dollar)
-            fields1717 = (_dollar_dollar.locator, _dollar_dollar.config, _dollar_dollar.table_def, sorted(_dollar_dollar.table_properties.items()), _t1890,)
-            assert fields1717 is not None
-            unwrapped_fields1718 = fields1717
+            _t1899 = self.deconstruct_export_iceberg_config_optional(_dollar_dollar)
+            fields1725 = (_dollar_dollar.locator, _dollar_dollar.config, _dollar_dollar.table_def, sorted(_dollar_dollar.table_properties.items()), _t1899,)
+            assert fields1725 is not None
+            unwrapped_fields1726 = fields1725
             self.write("(export_iceberg_config")
             self.indent_sexp()
             self.newline()
-            field1719 = unwrapped_fields1718[0]
-            self.pretty_iceberg_locator(field1719)
+            field1727 = unwrapped_fields1726[0]
+            self.pretty_iceberg_locator(field1727)
             self.newline()
-            field1720 = unwrapped_fields1718[1]
-            self.pretty_iceberg_catalog_config(field1720)
+            field1728 = unwrapped_fields1726[1]
+            self.pretty_iceberg_catalog_config(field1728)
             self.newline()
-            field1721 = unwrapped_fields1718[2]
-            self.pretty_export_iceberg_table_def(field1721)
+            field1729 = unwrapped_fields1726[2]
+            self.pretty_export_iceberg_table_def(field1729)
             self.newline()
-            field1722 = unwrapped_fields1718[3]
-            self.pretty_iceberg_table_properties(field1722)
-            field1723 = unwrapped_fields1718[4]
-            if field1723 is not None:
+            field1730 = unwrapped_fields1726[3]
+            self.pretty_iceberg_table_properties(field1730)
+            field1731 = unwrapped_fields1726[4]
+            if field1731 is not None:
                 self.newline()
-                assert field1723 is not None
-                opt_val1724 = field1723
-                self.pretty_config_dict(opt_val1724)
+                assert field1731 is not None
+                opt_val1732 = field1731
+                self.pretty_config_dict(opt_val1732)
             self.dedent()
             self.write(")")
 
     def pretty_export_iceberg_table_def(self, msg: logic_pb2.RelationId):
-        flat1727 = self._try_flat(msg, self.pretty_export_iceberg_table_def)
-        if flat1727 is not None:
-            assert flat1727 is not None
-            self.write(flat1727)
+        flat1735 = self._try_flat(msg, self.pretty_export_iceberg_table_def)
+        if flat1735 is not None:
+            assert flat1735 is not None
+            self.write(flat1735)
             return None
         else:
-            fields1726 = msg
+            fields1734 = msg
             self.write("(table_def")
             self.indent_sexp()
             self.newline()
-            self.pretty_relation_id(fields1726)
+            self.pretty_relation_id(fields1734)
             self.dedent()
             self.write(")")
 
     def pretty_iceberg_table_properties(self, msg: Sequence[tuple[str, str]]):
-        flat1731 = self._try_flat(msg, self.pretty_iceberg_table_properties)
-        if flat1731 is not None:
-            assert flat1731 is not None
-            self.write(flat1731)
+        flat1739 = self._try_flat(msg, self.pretty_iceberg_table_properties)
+        if flat1739 is not None:
+            assert flat1739 is not None
+            self.write(flat1739)
             return None
         else:
-            fields1728 = msg
+            fields1736 = msg
             self.write("(table_properties")
             self.indent_sexp()
-            if not len(fields1728) == 0:
+            if not len(fields1736) == 0:
                 self.newline()
-                for i1730, elem1729 in enumerate(fields1728):
-                    if (i1730 > 0):
+                for i1738, elem1737 in enumerate(fields1736):
+                    if (i1738 > 0):
                         self.newline()
-                    self.pretty_iceberg_property_entry(elem1729)
+                    self.pretty_iceberg_property_entry(elem1737)
             self.dedent()
             self.write(")")
 
@@ -4775,8 +4800,8 @@ class PrettyPrinter:
         for _idx, _rid in enumerate(msg.ids):
             self.newline()
             self.write("(")
-            _t1947 = logic_pb2.UInt128Value(low=_rid.id_low, high=_rid.id_high)
-            self.pprint_dispatch(_t1947)
+            _t1956 = logic_pb2.UInt128Value(low=_rid.id_low, high=_rid.id_high)
+            self.pprint_dispatch(_t1956)
             self.write(" ")
             self.write(self.format_string_value(msg.orig_names[_idx]))
             self.write(")")

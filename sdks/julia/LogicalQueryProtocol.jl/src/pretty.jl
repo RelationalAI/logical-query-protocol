@@ -384,7 +384,7 @@ function deconstruct_load_errors_optional(pp::PrettyPrinter, msg::Proto.TargetRe
     if _has_proto_field(msg, Symbol("load_errors"))
         return msg.load_errors
     else
-        _t1935 = nothing
+        _t1944 = nothing
     end
     return nothing
 end
@@ -393,7 +393,7 @@ function deconstruct_csv_data_columns_optional(pp::PrettyPrinter, msg::Proto.CSV
     if _has_proto_field(msg, Symbol("relations"))
         return nothing
     else
-        _t1936 = nothing
+        _t1945 = nothing
     end
     return msg.columns
 end
@@ -402,7 +402,7 @@ function deconstruct_csv_data_relations_optional(pp::PrettyPrinter, msg::Proto.C
     if _has_proto_field(msg, Symbol("relations"))
         return msg.relations
     else
-        _t1937 = nothing
+        _t1946 = nothing
     end
     return nothing
 end
@@ -412,53 +412,53 @@ function deconstruct_export_csv_output_location(pp::PrettyPrinter, msg::Proto.Ex
 end
 
 function _make_value_int32(pp::PrettyPrinter, v::Int32)::Proto.Value
-    _t1938 = Proto.Value(value=OneOf(:int32_value, v))
-    return _t1938
+    _t1947 = Proto.Value(value=OneOf(:int32_value, v))
+    return _t1947
 end
 
 function _make_value_int64(pp::PrettyPrinter, v::Int64)::Proto.Value
-    _t1939 = Proto.Value(value=OneOf(:int_value, v))
-    return _t1939
+    _t1948 = Proto.Value(value=OneOf(:int_value, v))
+    return _t1948
 end
 
 function _make_value_float64(pp::PrettyPrinter, v::Float64)::Proto.Value
-    _t1940 = Proto.Value(value=OneOf(:float_value, v))
-    return _t1940
+    _t1949 = Proto.Value(value=OneOf(:float_value, v))
+    return _t1949
 end
 
 function _make_value_string(pp::PrettyPrinter, v::String)::Proto.Value
-    _t1941 = Proto.Value(value=OneOf(:string_value, v))
-    return _t1941
+    _t1950 = Proto.Value(value=OneOf(:string_value, v))
+    return _t1950
 end
 
 function _make_value_boolean(pp::PrettyPrinter, v::Bool)::Proto.Value
-    _t1942 = Proto.Value(value=OneOf(:boolean_value, v))
-    return _t1942
+    _t1951 = Proto.Value(value=OneOf(:boolean_value, v))
+    return _t1951
 end
 
 function _make_value_uint128(pp::PrettyPrinter, v::Proto.UInt128Value)::Proto.Value
-    _t1943 = Proto.Value(value=OneOf(:uint128_value, v))
-    return _t1943
+    _t1952 = Proto.Value(value=OneOf(:uint128_value, v))
+    return _t1952
 end
 
 function deconstruct_configure(pp::PrettyPrinter, msg::Proto.Configure)::Vector{Tuple{String, Proto.Value}}
     result = Tuple{String, Proto.Value}[]
     if msg.ivm_config.level == Proto.MaintenanceLevel.MAINTENANCE_LEVEL_AUTO
-        _t1944 = _make_value_string(pp, "auto")
-        push!(result, ("ivm.maintenance_level", _t1944,))
+        _t1953 = _make_value_string(pp, "auto")
+        push!(result, ("ivm.maintenance_level", _t1953,))
     else
         if msg.ivm_config.level == Proto.MaintenanceLevel.MAINTENANCE_LEVEL_ALL
-            _t1945 = _make_value_string(pp, "all")
-            push!(result, ("ivm.maintenance_level", _t1945,))
+            _t1954 = _make_value_string(pp, "all")
+            push!(result, ("ivm.maintenance_level", _t1954,))
         else
             if msg.ivm_config.level == Proto.MaintenanceLevel.MAINTENANCE_LEVEL_OFF
-                _t1946 = _make_value_string(pp, "off")
-                push!(result, ("ivm.maintenance_level", _t1946,))
+                _t1955 = _make_value_string(pp, "off")
+                push!(result, ("ivm.maintenance_level", _t1955,))
             end
         end
     end
-    _t1947 = _make_value_int64(pp, msg.semantics_version)
-    push!(result, ("semantics_version", _t1947,))
+    _t1956 = _make_value_int64(pp, msg.semantics_version)
+    push!(result, ("semantics_version", _t1956,))
     for pair in sort([(k, v) for (k, v) in msg.configuration_values])
         push!(result, pair)
     end
@@ -467,37 +467,37 @@ end
 
 function deconstruct_csv_config(pp::PrettyPrinter, msg::Proto.CSVConfig)::Vector{Tuple{String, Proto.Value}}
     result = Tuple{String, Proto.Value}[]
-    _t1948 = _make_value_int32(pp, msg.header_row)
-    push!(result, ("csv_header_row", _t1948,))
-    _t1949 = _make_value_int64(pp, msg.skip)
-    push!(result, ("csv_skip", _t1949,))
+    _t1957 = _make_value_int32(pp, msg.header_row)
+    push!(result, ("csv_header_row", _t1957,))
+    _t1958 = _make_value_int64(pp, msg.skip)
+    push!(result, ("csv_skip", _t1958,))
     if msg.new_line != ""
-        _t1950 = _make_value_string(pp, msg.new_line)
-        push!(result, ("csv_new_line", _t1950,))
+        _t1959 = _make_value_string(pp, msg.new_line)
+        push!(result, ("csv_new_line", _t1959,))
     end
-    _t1951 = _make_value_string(pp, msg.delimiter)
-    push!(result, ("csv_delimiter", _t1951,))
-    _t1952 = _make_value_string(pp, msg.quotechar)
-    push!(result, ("csv_quotechar", _t1952,))
-    _t1953 = _make_value_string(pp, msg.escapechar)
-    push!(result, ("csv_escapechar", _t1953,))
+    _t1960 = _make_value_string(pp, msg.delimiter)
+    push!(result, ("csv_delimiter", _t1960,))
+    _t1961 = _make_value_string(pp, msg.quotechar)
+    push!(result, ("csv_quotechar", _t1961,))
+    _t1962 = _make_value_string(pp, msg.escapechar)
+    push!(result, ("csv_escapechar", _t1962,))
     if msg.comment != ""
-        _t1954 = _make_value_string(pp, msg.comment)
-        push!(result, ("csv_comment", _t1954,))
+        _t1963 = _make_value_string(pp, msg.comment)
+        push!(result, ("csv_comment", _t1963,))
     end
     for missing_string in msg.missing_strings
-        _t1955 = _make_value_string(pp, missing_string)
-        push!(result, ("csv_missing_strings", _t1955,))
+        _t1964 = _make_value_string(pp, missing_string)
+        push!(result, ("csv_missing_strings", _t1964,))
     end
-    _t1956 = _make_value_string(pp, msg.decimal_separator)
-    push!(result, ("csv_decimal_separator", _t1956,))
-    _t1957 = _make_value_string(pp, msg.encoding)
-    push!(result, ("csv_encoding", _t1957,))
-    _t1958 = _make_value_string(pp, msg.compression)
-    push!(result, ("csv_compression", _t1958,))
+    _t1965 = _make_value_string(pp, msg.decimal_separator)
+    push!(result, ("csv_decimal_separator", _t1965,))
+    _t1966 = _make_value_string(pp, msg.encoding)
+    push!(result, ("csv_encoding", _t1966,))
+    _t1967 = _make_value_string(pp, msg.compression)
+    push!(result, ("csv_compression", _t1967,))
     if msg.partition_size_mb != 0
-        _t1959 = _make_value_int64(pp, msg.partition_size_mb)
-        push!(result, ("csv_partition_size_mb", _t1959,))
+        _t1968 = _make_value_int64(pp, msg.partition_size_mb)
+        push!(result, ("csv_partition_size_mb", _t1968,))
     end
     return sort(result)
 end
@@ -506,91 +506,91 @@ function deconstruct_csv_storage_integration_optional(pp::PrettyPrinter, msg::Pr
     if !_has_proto_field(msg, Symbol("storage_integration"))
         return nothing
     else
-        _t1960 = nothing
+        _t1969 = nothing
     end
     si = msg.storage_integration
     result = Tuple{String, Proto.Value}[]
     if si.provider != ""
-        _t1961 = _make_value_string(pp, si.provider)
-        push!(result, ("provider", _t1961,))
+        _t1970 = _make_value_string(pp, si.provider)
+        push!(result, ("provider", _t1970,))
     end
     if si.azure_sas_token != ""
-        _t1962 = _make_value_string(pp, "***")
-        push!(result, ("azure_sas_token", _t1962,))
+        _t1971 = _make_value_string(pp, "***")
+        push!(result, ("azure_sas_token", _t1971,))
     end
     if si.s3_region != ""
-        _t1963 = _make_value_string(pp, si.s3_region)
-        push!(result, ("s3_region", _t1963,))
+        _t1972 = _make_value_string(pp, si.s3_region)
+        push!(result, ("s3_region", _t1972,))
     end
     if si.s3_access_key_id != ""
-        _t1964 = _make_value_string(pp, "***")
-        push!(result, ("s3_access_key_id", _t1964,))
+        _t1973 = _make_value_string(pp, "***")
+        push!(result, ("s3_access_key_id", _t1973,))
     end
     if si.s3_secret_access_key != ""
-        _t1965 = _make_value_string(pp, "***")
-        push!(result, ("s3_secret_access_key", _t1965,))
+        _t1974 = _make_value_string(pp, "***")
+        push!(result, ("s3_secret_access_key", _t1974,))
     end
     return sort(result)
 end
 
 function deconstruct_betree_info_config(pp::PrettyPrinter, msg::Proto.BeTreeInfo)::Vector{Tuple{String, Proto.Value}}
     result = Tuple{String, Proto.Value}[]
-    _t1966 = _make_value_float64(pp, msg.storage_config.epsilon)
-    push!(result, ("betree_config_epsilon", _t1966,))
-    _t1967 = _make_value_int64(pp, msg.storage_config.max_pivots)
-    push!(result, ("betree_config_max_pivots", _t1967,))
-    _t1968 = _make_value_int64(pp, msg.storage_config.max_deltas)
-    push!(result, ("betree_config_max_deltas", _t1968,))
-    _t1969 = _make_value_int64(pp, msg.storage_config.max_leaf)
-    push!(result, ("betree_config_max_leaf", _t1969,))
+    _t1975 = _make_value_float64(pp, msg.storage_config.epsilon)
+    push!(result, ("betree_config_epsilon", _t1975,))
+    _t1976 = _make_value_int64(pp, msg.storage_config.max_pivots)
+    push!(result, ("betree_config_max_pivots", _t1976,))
+    _t1977 = _make_value_int64(pp, msg.storage_config.max_deltas)
+    push!(result, ("betree_config_max_deltas", _t1977,))
+    _t1978 = _make_value_int64(pp, msg.storage_config.max_leaf)
+    push!(result, ("betree_config_max_leaf", _t1978,))
     if _has_proto_field(msg.relation_locator, Symbol("root_pageid"))
         if !isnothing(_get_oneof_field(msg.relation_locator, :root_pageid))
-            _t1970 = _make_value_uint128(pp, _get_oneof_field(msg.relation_locator, :root_pageid))
-            push!(result, ("betree_locator_root_pageid", _t1970,))
+            _t1979 = _make_value_uint128(pp, _get_oneof_field(msg.relation_locator, :root_pageid))
+            push!(result, ("betree_locator_root_pageid", _t1979,))
         end
     end
     if _has_proto_field(msg.relation_locator, Symbol("inline_data"))
         if !isnothing(_get_oneof_field(msg.relation_locator, :inline_data))
-            _t1971 = _make_value_string(pp, String(copy(_get_oneof_field(msg.relation_locator, :inline_data))))
-            push!(result, ("betree_locator_inline_data", _t1971,))
+            _t1980 = _make_value_string(pp, String(copy(_get_oneof_field(msg.relation_locator, :inline_data))))
+            push!(result, ("betree_locator_inline_data", _t1980,))
         end
     end
-    _t1972 = _make_value_int64(pp, msg.relation_locator.element_count)
-    push!(result, ("betree_locator_element_count", _t1972,))
-    _t1973 = _make_value_int64(pp, msg.relation_locator.tree_height)
-    push!(result, ("betree_locator_tree_height", _t1973,))
+    _t1981 = _make_value_int64(pp, msg.relation_locator.element_count)
+    push!(result, ("betree_locator_element_count", _t1981,))
+    _t1982 = _make_value_int64(pp, msg.relation_locator.tree_height)
+    push!(result, ("betree_locator_tree_height", _t1982,))
     return sort(result)
 end
 
 function deconstruct_export_csv_config(pp::PrettyPrinter, msg::Proto.ExportCSVConfig)::Vector{Tuple{String, Proto.Value}}
     result = Tuple{String, Proto.Value}[]
     if !isnothing(msg.partition_size)
-        _t1974 = _make_value_int64(pp, msg.partition_size)
-        push!(result, ("partition_size", _t1974,))
+        _t1983 = _make_value_int64(pp, msg.partition_size)
+        push!(result, ("partition_size", _t1983,))
     end
     if !isnothing(msg.compression)
-        _t1975 = _make_value_string(pp, msg.compression)
-        push!(result, ("compression", _t1975,))
+        _t1984 = _make_value_string(pp, msg.compression)
+        push!(result, ("compression", _t1984,))
     end
     if !isnothing(msg.syntax_header_row)
-        _t1976 = _make_value_boolean(pp, msg.syntax_header_row)
-        push!(result, ("syntax_header_row", _t1976,))
+        _t1985 = _make_value_boolean(pp, msg.syntax_header_row)
+        push!(result, ("syntax_header_row", _t1985,))
     end
     if !isnothing(msg.syntax_missing_string)
-        _t1977 = _make_value_string(pp, msg.syntax_missing_string)
-        push!(result, ("syntax_missing_string", _t1977,))
+        _t1986 = _make_value_string(pp, msg.syntax_missing_string)
+        push!(result, ("syntax_missing_string", _t1986,))
     end
     if !isnothing(msg.syntax_delim)
-        _t1978 = _make_value_string(pp, msg.syntax_delim)
-        push!(result, ("syntax_delim", _t1978,))
+        _t1987 = _make_value_string(pp, msg.syntax_delim)
+        push!(result, ("syntax_delim", _t1987,))
     end
     if !isnothing(msg.syntax_quotechar)
-        _t1979 = _make_value_string(pp, msg.syntax_quotechar)
-        push!(result, ("syntax_quotechar", _t1979,))
+        _t1988 = _make_value_string(pp, msg.syntax_quotechar)
+        push!(result, ("syntax_quotechar", _t1988,))
     end
     if !isnothing(msg.syntax_escapechar)
-        _t1980 = _make_value_string(pp, msg.syntax_escapechar)
-        push!(result, ("syntax_escapechar", _t1980,))
+        _t1989 = _make_value_string(pp, msg.syntax_escapechar)
+        push!(result, ("syntax_escapechar", _t1989,))
     end
     return sort(result)
 end
@@ -603,7 +603,7 @@ function deconstruct_iceberg_catalog_config_scope_optional(pp::PrettyPrinter, ms
     if msg.scope != ""
         return msg.scope
     else
-        _t1981 = nothing
+        _t1990 = nothing
     end
     return nothing
 end
@@ -612,7 +612,7 @@ function deconstruct_iceberg_data_columns_optional(pp::PrettyPrinter, msg::Proto
     if _has_proto_field(msg, Symbol("relations"))
         return nothing
     else
-        _t1982 = nothing
+        _t1991 = nothing
     end
     return msg.columns
 end
@@ -621,7 +621,7 @@ function deconstruct_iceberg_data_relations_optional(pp::PrettyPrinter, msg::Pro
     if _has_proto_field(msg, Symbol("relations"))
         return msg.relations
     else
-        _t1983 = nothing
+        _t1992 = nothing
     end
     return nothing
 end
@@ -630,7 +630,7 @@ function deconstruct_iceberg_data_from_snapshot_optional(pp::PrettyPrinter, msg:
     if msg.from_snapshot != ""
         return msg.from_snapshot
     else
-        _t1984 = nothing
+        _t1993 = nothing
     end
     return nothing
 end
@@ -639,7 +639,7 @@ function deconstruct_iceberg_data_to_snapshot_optional(pp::PrettyPrinter, msg::P
     if msg.to_snapshot != ""
         return msg.to_snapshot
     else
-        _t1985 = nothing
+        _t1994 = nothing
     end
     return nothing
 end
@@ -647,21 +647,21 @@ end
 function deconstruct_export_iceberg_config_optional(pp::PrettyPrinter, msg::Proto.ExportIcebergConfig)::Union{Nothing, Vector{Tuple{String, Proto.Value}}}
     result = Tuple{String, Proto.Value}[]
     if msg.prefix != ""
-        _t1986 = _make_value_string(pp, msg.prefix)
-        push!(result, ("prefix", _t1986,))
+        _t1995 = _make_value_string(pp, msg.prefix)
+        push!(result, ("prefix", _t1995,))
     end
     if msg.target_file_size_bytes != 0
-        _t1987 = _make_value_int64(pp, msg.target_file_size_bytes)
-        push!(result, ("target_file_size_bytes", _t1987,))
+        _t1996 = _make_value_int64(pp, msg.target_file_size_bytes)
+        push!(result, ("target_file_size_bytes", _t1996,))
     end
     if msg.compression != ""
-        _t1988 = _make_value_string(pp, msg.compression)
-        push!(result, ("compression", _t1988,))
+        _t1997 = _make_value_string(pp, msg.compression)
+        push!(result, ("compression", _t1997,))
     end
     if length(result) == 0
         return nothing
     else
-        _t1989 = nothing
+        _t1998 = nothing
     end
     return sort(result)
 end
@@ -676,7 +676,7 @@ function deconstruct_relation_id_uint128(pp::PrettyPrinter, msg::Proto.RelationI
     if isnothing(name)
         return relation_id_to_uint128(pp, msg)
     else
-        _t1990 = nothing
+        _t1999 = nothing
     end
     return nothing
 end
@@ -695,47 +695,47 @@ end
 # --- Pretty-print functions ---
 
 function pretty_transaction(pp::PrettyPrinter, msg::Proto.Transaction)
-    flat875 = try_flat(pp, msg, pretty_transaction)
-    if !isnothing(flat875)
-        write(pp, flat875)
+    flat879 = try_flat(pp, msg, pretty_transaction)
+    if !isnothing(flat879)
+        write(pp, flat879)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("configure"))
-            _t1732 = _dollar_dollar.configure
+            _t1740 = _dollar_dollar.configure
         else
-            _t1732 = nothing
+            _t1740 = nothing
         end
         if _has_proto_field(_dollar_dollar, Symbol("sync"))
-            _t1733 = _dollar_dollar.sync
+            _t1741 = _dollar_dollar.sync
         else
-            _t1733 = nothing
+            _t1741 = nothing
         end
-        fields866 = (_t1732, _t1733, _dollar_dollar.epochs,)
-        unwrapped_fields867 = fields866
+        fields870 = (_t1740, _t1741, _dollar_dollar.epochs,)
+        unwrapped_fields871 = fields870
         write(pp, "(transaction")
         indent_sexp!(pp)
-        field868 = unwrapped_fields867[1]
-        if !isnothing(field868)
+        field872 = unwrapped_fields871[1]
+        if !isnothing(field872)
             newline(pp)
-            opt_val869 = field868
-            pretty_configure(pp, opt_val869)
+            opt_val873 = field872
+            pretty_configure(pp, opt_val873)
         end
-        field870 = unwrapped_fields867[2]
-        if !isnothing(field870)
+        field874 = unwrapped_fields871[2]
+        if !isnothing(field874)
             newline(pp)
-            opt_val871 = field870
-            pretty_sync(pp, opt_val871)
+            opt_val875 = field874
+            pretty_sync(pp, opt_val875)
         end
-        field872 = unwrapped_fields867[3]
-        if !isempty(field872)
+        field876 = unwrapped_fields871[3]
+        if !isempty(field876)
             newline(pp)
-            for (i1734, elem873) in enumerate(field872)
-                i874 = i1734 - 1
-                if (i874 > 0)
+            for (i1742, elem877) in enumerate(field876)
+                i878 = i1742 - 1
+                if (i878 > 0)
                     newline(pp)
                 end
-                pretty_epoch(pp, elem873)
+                pretty_epoch(pp, elem877)
             end
         end
         dedent!(pp)
@@ -745,19 +745,19 @@ function pretty_transaction(pp::PrettyPrinter, msg::Proto.Transaction)
 end
 
 function pretty_configure(pp::PrettyPrinter, msg::Proto.Configure)
-    flat878 = try_flat(pp, msg, pretty_configure)
-    if !isnothing(flat878)
-        write(pp, flat878)
+    flat882 = try_flat(pp, msg, pretty_configure)
+    if !isnothing(flat882)
+        write(pp, flat882)
         return nothing
     else
         _dollar_dollar = msg
-        _t1735 = deconstruct_configure(pp, _dollar_dollar)
-        fields876 = _t1735
-        unwrapped_fields877 = fields876
+        _t1743 = deconstruct_configure(pp, _dollar_dollar)
+        fields880 = _t1743
+        unwrapped_fields881 = fields880
         write(pp, "(configure")
         indent_sexp!(pp)
         newline(pp)
-        pretty_config_dict(pp, unwrapped_fields877)
+        pretty_config_dict(pp, unwrapped_fields881)
         dedent!(pp)
         write(pp, ")")
     end
@@ -765,22 +765,22 @@ function pretty_configure(pp::PrettyPrinter, msg::Proto.Configure)
 end
 
 function pretty_config_dict(pp::PrettyPrinter, msg::Vector{Tuple{String, Proto.Value}})
-    flat882 = try_flat(pp, msg, pretty_config_dict)
-    if !isnothing(flat882)
-        write(pp, flat882)
+    flat886 = try_flat(pp, msg, pretty_config_dict)
+    if !isnothing(flat886)
+        write(pp, flat886)
         return nothing
     else
-        fields879 = msg
+        fields883 = msg
         write(pp, "{")
         indent!(pp)
-        if !isempty(fields879)
+        if !isempty(fields883)
             newline(pp)
-            for (i1736, elem880) in enumerate(fields879)
-                i881 = i1736 - 1
-                if (i881 > 0)
+            for (i1744, elem884) in enumerate(fields883)
+                i885 = i1744 - 1
+                if (i885 > 0)
                     newline(pp)
                 end
-                pretty_config_key_value(pp, elem880)
+                pretty_config_key_value(pp, elem884)
             end
         end
         dedent!(pp)
@@ -790,163 +790,163 @@ function pretty_config_dict(pp::PrettyPrinter, msg::Vector{Tuple{String, Proto.V
 end
 
 function pretty_config_key_value(pp::PrettyPrinter, msg::Tuple{String, Proto.Value})
-    flat887 = try_flat(pp, msg, pretty_config_key_value)
-    if !isnothing(flat887)
-        write(pp, flat887)
+    flat891 = try_flat(pp, msg, pretty_config_key_value)
+    if !isnothing(flat891)
+        write(pp, flat891)
         return nothing
     else
         _dollar_dollar = msg
-        fields883 = (_dollar_dollar[1], _dollar_dollar[2],)
-        unwrapped_fields884 = fields883
+        fields887 = (_dollar_dollar[1], _dollar_dollar[2],)
+        unwrapped_fields888 = fields887
         write(pp, ":")
-        field885 = unwrapped_fields884[1]
-        write(pp, field885)
+        field889 = unwrapped_fields888[1]
+        write(pp, field889)
         write(pp, " ")
-        field886 = unwrapped_fields884[2]
-        pretty_raw_value(pp, field886)
+        field890 = unwrapped_fields888[2]
+        pretty_raw_value(pp, field890)
     end
     return nothing
 end
 
 function pretty_raw_value(pp::PrettyPrinter, msg::Proto.Value)
-    flat913 = try_flat(pp, msg, pretty_raw_value)
-    if !isnothing(flat913)
-        write(pp, flat913)
+    flat917 = try_flat(pp, msg, pretty_raw_value)
+    if !isnothing(flat917)
+        write(pp, flat917)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("date_value"))
-            _t1737 = _get_oneof_field(_dollar_dollar, :date_value)
+            _t1745 = _get_oneof_field(_dollar_dollar, :date_value)
         else
-            _t1737 = nothing
+            _t1745 = nothing
         end
-        deconstruct_result911 = _t1737
-        if !isnothing(deconstruct_result911)
-            unwrapped912 = deconstruct_result911
-            pretty_raw_date(pp, unwrapped912)
+        deconstruct_result915 = _t1745
+        if !isnothing(deconstruct_result915)
+            unwrapped916 = deconstruct_result915
+            pretty_raw_date(pp, unwrapped916)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("datetime_value"))
-                _t1738 = _get_oneof_field(_dollar_dollar, :datetime_value)
+                _t1746 = _get_oneof_field(_dollar_dollar, :datetime_value)
             else
-                _t1738 = nothing
+                _t1746 = nothing
             end
-            deconstruct_result909 = _t1738
-            if !isnothing(deconstruct_result909)
-                unwrapped910 = deconstruct_result909
-                pretty_raw_datetime(pp, unwrapped910)
+            deconstruct_result913 = _t1746
+            if !isnothing(deconstruct_result913)
+                unwrapped914 = deconstruct_result913
+                pretty_raw_datetime(pp, unwrapped914)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("string_value"))
-                    _t1739 = _get_oneof_field(_dollar_dollar, :string_value)
+                    _t1747 = _get_oneof_field(_dollar_dollar, :string_value)
                 else
-                    _t1739 = nothing
+                    _t1747 = nothing
                 end
-                deconstruct_result907 = _t1739
-                if !isnothing(deconstruct_result907)
-                    unwrapped908 = deconstruct_result907
-                    write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped908))
+                deconstruct_result911 = _t1747
+                if !isnothing(deconstruct_result911)
+                    unwrapped912 = deconstruct_result911
+                    write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped912))
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("int32_value"))
-                        _t1740 = _get_oneof_field(_dollar_dollar, :int32_value)
+                        _t1748 = _get_oneof_field(_dollar_dollar, :int32_value)
                     else
-                        _t1740 = nothing
+                        _t1748 = nothing
                     end
-                    deconstruct_result905 = _t1740
-                    if !isnothing(deconstruct_result905)
-                        unwrapped906 = deconstruct_result905
-                        write(pp, (string(Int64(unwrapped906)) * "i32"))
+                    deconstruct_result909 = _t1748
+                    if !isnothing(deconstruct_result909)
+                        unwrapped910 = deconstruct_result909
+                        write(pp, (string(Int64(unwrapped910)) * "i32"))
                     else
                         _dollar_dollar = msg
                         if _has_proto_field(_dollar_dollar, Symbol("int_value"))
-                            _t1741 = _get_oneof_field(_dollar_dollar, :int_value)
+                            _t1749 = _get_oneof_field(_dollar_dollar, :int_value)
                         else
-                            _t1741 = nothing
+                            _t1749 = nothing
                         end
-                        deconstruct_result903 = _t1741
-                        if !isnothing(deconstruct_result903)
-                            unwrapped904 = deconstruct_result903
-                            write(pp, string(unwrapped904))
+                        deconstruct_result907 = _t1749
+                        if !isnothing(deconstruct_result907)
+                            unwrapped908 = deconstruct_result907
+                            write(pp, string(unwrapped908))
                         else
                             _dollar_dollar = msg
                             if _has_proto_field(_dollar_dollar, Symbol("float32_value"))
-                                _t1742 = _get_oneof_field(_dollar_dollar, :float32_value)
+                                _t1750 = _get_oneof_field(_dollar_dollar, :float32_value)
                             else
-                                _t1742 = nothing
+                                _t1750 = nothing
                             end
-                            deconstruct_result901 = _t1742
-                            if !isnothing(deconstruct_result901)
-                                unwrapped902 = deconstruct_result901
-                                write(pp, format_float32_literal(unwrapped902))
+                            deconstruct_result905 = _t1750
+                            if !isnothing(deconstruct_result905)
+                                unwrapped906 = deconstruct_result905
+                                write(pp, format_float32_literal(unwrapped906))
                             else
                                 _dollar_dollar = msg
                                 if _has_proto_field(_dollar_dollar, Symbol("float_value"))
-                                    _t1743 = _get_oneof_field(_dollar_dollar, :float_value)
+                                    _t1751 = _get_oneof_field(_dollar_dollar, :float_value)
                                 else
-                                    _t1743 = nothing
+                                    _t1751 = nothing
                                 end
-                                deconstruct_result899 = _t1743
-                                if !isnothing(deconstruct_result899)
-                                    unwrapped900 = deconstruct_result899
-                                    write(pp, lowercase(string(unwrapped900)))
+                                deconstruct_result903 = _t1751
+                                if !isnothing(deconstruct_result903)
+                                    unwrapped904 = deconstruct_result903
+                                    write(pp, lowercase(string(unwrapped904)))
                                 else
                                     _dollar_dollar = msg
                                     if _has_proto_field(_dollar_dollar, Symbol("uint32_value"))
-                                        _t1744 = _get_oneof_field(_dollar_dollar, :uint32_value)
+                                        _t1752 = _get_oneof_field(_dollar_dollar, :uint32_value)
                                     else
-                                        _t1744 = nothing
+                                        _t1752 = nothing
                                     end
-                                    deconstruct_result897 = _t1744
-                                    if !isnothing(deconstruct_result897)
-                                        unwrapped898 = deconstruct_result897
-                                        write(pp, (string(Int64(unwrapped898)) * "u32"))
+                                    deconstruct_result901 = _t1752
+                                    if !isnothing(deconstruct_result901)
+                                        unwrapped902 = deconstruct_result901
+                                        write(pp, (string(Int64(unwrapped902)) * "u32"))
                                     else
                                         _dollar_dollar = msg
                                         if _has_proto_field(_dollar_dollar, Symbol("uint128_value"))
-                                            _t1745 = _get_oneof_field(_dollar_dollar, :uint128_value)
+                                            _t1753 = _get_oneof_field(_dollar_dollar, :uint128_value)
                                         else
-                                            _t1745 = nothing
+                                            _t1753 = nothing
                                         end
-                                        deconstruct_result895 = _t1745
-                                        if !isnothing(deconstruct_result895)
-                                            unwrapped896 = deconstruct_result895
-                                            write(pp, format_uint128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped896))
+                                        deconstruct_result899 = _t1753
+                                        if !isnothing(deconstruct_result899)
+                                            unwrapped900 = deconstruct_result899
+                                            write(pp, format_uint128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped900))
                                         else
                                             _dollar_dollar = msg
                                             if _has_proto_field(_dollar_dollar, Symbol("int128_value"))
-                                                _t1746 = _get_oneof_field(_dollar_dollar, :int128_value)
+                                                _t1754 = _get_oneof_field(_dollar_dollar, :int128_value)
                                             else
-                                                _t1746 = nothing
+                                                _t1754 = nothing
                                             end
-                                            deconstruct_result893 = _t1746
-                                            if !isnothing(deconstruct_result893)
-                                                unwrapped894 = deconstruct_result893
-                                                write(pp, format_int128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped894))
+                                            deconstruct_result897 = _t1754
+                                            if !isnothing(deconstruct_result897)
+                                                unwrapped898 = deconstruct_result897
+                                                write(pp, format_int128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped898))
                                             else
                                                 _dollar_dollar = msg
                                                 if _has_proto_field(_dollar_dollar, Symbol("decimal_value"))
-                                                    _t1747 = _get_oneof_field(_dollar_dollar, :decimal_value)
+                                                    _t1755 = _get_oneof_field(_dollar_dollar, :decimal_value)
                                                 else
-                                                    _t1747 = nothing
+                                                    _t1755 = nothing
                                                 end
-                                                deconstruct_result891 = _t1747
-                                                if !isnothing(deconstruct_result891)
-                                                    unwrapped892 = deconstruct_result891
-                                                    write(pp, format_decimal(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped892))
+                                                deconstruct_result895 = _t1755
+                                                if !isnothing(deconstruct_result895)
+                                                    unwrapped896 = deconstruct_result895
+                                                    write(pp, format_decimal(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped896))
                                                 else
                                                     _dollar_dollar = msg
                                                     if _has_proto_field(_dollar_dollar, Symbol("boolean_value"))
-                                                        _t1748 = _get_oneof_field(_dollar_dollar, :boolean_value)
+                                                        _t1756 = _get_oneof_field(_dollar_dollar, :boolean_value)
                                                     else
-                                                        _t1748 = nothing
+                                                        _t1756 = nothing
                                                     end
-                                                    deconstruct_result889 = _t1748
-                                                    if !isnothing(deconstruct_result889)
-                                                        unwrapped890 = deconstruct_result889
-                                                        pretty_boolean_value(pp, unwrapped890)
+                                                    deconstruct_result893 = _t1756
+                                                    if !isnothing(deconstruct_result893)
+                                                        unwrapped894 = deconstruct_result893
+                                                        pretty_boolean_value(pp, unwrapped894)
                                                     else
-                                                        fields888 = msg
+                                                        fields892 = msg
                                                         write(pp, "missing")
                                                     end
                                                 end
@@ -965,25 +965,25 @@ function pretty_raw_value(pp::PrettyPrinter, msg::Proto.Value)
 end
 
 function pretty_raw_date(pp::PrettyPrinter, msg::Proto.DateValue)
-    flat919 = try_flat(pp, msg, pretty_raw_date)
-    if !isnothing(flat919)
-        write(pp, flat919)
+    flat923 = try_flat(pp, msg, pretty_raw_date)
+    if !isnothing(flat923)
+        write(pp, flat923)
         return nothing
     else
         _dollar_dollar = msg
-        fields914 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day),)
-        unwrapped_fields915 = fields914
+        fields918 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day),)
+        unwrapped_fields919 = fields918
         write(pp, "(date")
         indent_sexp!(pp)
         newline(pp)
-        field916 = unwrapped_fields915[1]
-        write(pp, string(field916))
+        field920 = unwrapped_fields919[1]
+        write(pp, string(field920))
         newline(pp)
-        field917 = unwrapped_fields915[2]
-        write(pp, string(field917))
+        field921 = unwrapped_fields919[2]
+        write(pp, string(field921))
         newline(pp)
-        field918 = unwrapped_fields915[3]
-        write(pp, string(field918))
+        field922 = unwrapped_fields919[3]
+        write(pp, string(field922))
         dedent!(pp)
         write(pp, ")")
     end
@@ -991,39 +991,39 @@ function pretty_raw_date(pp::PrettyPrinter, msg::Proto.DateValue)
 end
 
 function pretty_raw_datetime(pp::PrettyPrinter, msg::Proto.DateTimeValue)
-    flat930 = try_flat(pp, msg, pretty_raw_datetime)
-    if !isnothing(flat930)
-        write(pp, flat930)
+    flat934 = try_flat(pp, msg, pretty_raw_datetime)
+    if !isnothing(flat934)
+        write(pp, flat934)
         return nothing
     else
         _dollar_dollar = msg
-        fields920 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day), Int64(_dollar_dollar.hour), Int64(_dollar_dollar.minute), Int64(_dollar_dollar.second), Int64(_dollar_dollar.microsecond),)
-        unwrapped_fields921 = fields920
+        fields924 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day), Int64(_dollar_dollar.hour), Int64(_dollar_dollar.minute), Int64(_dollar_dollar.second), Int64(_dollar_dollar.microsecond),)
+        unwrapped_fields925 = fields924
         write(pp, "(datetime")
         indent_sexp!(pp)
         newline(pp)
-        field922 = unwrapped_fields921[1]
-        write(pp, string(field922))
-        newline(pp)
-        field923 = unwrapped_fields921[2]
-        write(pp, string(field923))
-        newline(pp)
-        field924 = unwrapped_fields921[3]
-        write(pp, string(field924))
-        newline(pp)
-        field925 = unwrapped_fields921[4]
-        write(pp, string(field925))
-        newline(pp)
-        field926 = unwrapped_fields921[5]
+        field926 = unwrapped_fields925[1]
         write(pp, string(field926))
         newline(pp)
-        field927 = unwrapped_fields921[6]
+        field927 = unwrapped_fields925[2]
         write(pp, string(field927))
-        field928 = unwrapped_fields921[7]
-        if !isnothing(field928)
+        newline(pp)
+        field928 = unwrapped_fields925[3]
+        write(pp, string(field928))
+        newline(pp)
+        field929 = unwrapped_fields925[4]
+        write(pp, string(field929))
+        newline(pp)
+        field930 = unwrapped_fields925[5]
+        write(pp, string(field930))
+        newline(pp)
+        field931 = unwrapped_fields925[6]
+        write(pp, string(field931))
+        field932 = unwrapped_fields925[7]
+        if !isnothing(field932)
             newline(pp)
-            opt_val929 = field928
-            write(pp, string(opt_val929))
+            opt_val933 = field932
+            write(pp, string(opt_val933))
         end
         dedent!(pp)
         write(pp, ")")
@@ -1034,24 +1034,24 @@ end
 function pretty_boolean_value(pp::PrettyPrinter, msg::Bool)
     _dollar_dollar = msg
     if _dollar_dollar
-        _t1749 = ()
+        _t1757 = ()
     else
-        _t1749 = nothing
+        _t1757 = nothing
     end
-    deconstruct_result933 = _t1749
-    if !isnothing(deconstruct_result933)
-        unwrapped934 = deconstruct_result933
+    deconstruct_result937 = _t1757
+    if !isnothing(deconstruct_result937)
+        unwrapped938 = deconstruct_result937
         write(pp, "true")
     else
         _dollar_dollar = msg
         if !_dollar_dollar
-            _t1750 = ()
+            _t1758 = ()
         else
-            _t1750 = nothing
+            _t1758 = nothing
         end
-        deconstruct_result931 = _t1750
-        if !isnothing(deconstruct_result931)
-            unwrapped932 = deconstruct_result931
+        deconstruct_result935 = _t1758
+        if !isnothing(deconstruct_result935)
+            unwrapped936 = deconstruct_result935
             write(pp, "false")
         else
             throw(ParseError("No matching rule for boolean_value"))
@@ -1061,24 +1061,24 @@ function pretty_boolean_value(pp::PrettyPrinter, msg::Bool)
 end
 
 function pretty_sync(pp::PrettyPrinter, msg::Proto.Sync)
-    flat939 = try_flat(pp, msg, pretty_sync)
-    if !isnothing(flat939)
-        write(pp, flat939)
+    flat943 = try_flat(pp, msg, pretty_sync)
+    if !isnothing(flat943)
+        write(pp, flat943)
         return nothing
     else
         _dollar_dollar = msg
-        fields935 = _dollar_dollar.fragments
-        unwrapped_fields936 = fields935
+        fields939 = _dollar_dollar.fragments
+        unwrapped_fields940 = fields939
         write(pp, "(sync")
         indent_sexp!(pp)
-        if !isempty(unwrapped_fields936)
+        if !isempty(unwrapped_fields940)
             newline(pp)
-            for (i1751, elem937) in enumerate(unwrapped_fields936)
-                i938 = i1751 - 1
-                if (i938 > 0)
+            for (i1759, elem941) in enumerate(unwrapped_fields940)
+                i942 = i1759 - 1
+                if (i942 > 0)
                     newline(pp)
                 end
-                pretty_fragment_id(pp, elem937)
+                pretty_fragment_id(pp, elem941)
             end
         end
         dedent!(pp)
@@ -1088,52 +1088,52 @@ function pretty_sync(pp::PrettyPrinter, msg::Proto.Sync)
 end
 
 function pretty_fragment_id(pp::PrettyPrinter, msg::Proto.FragmentId)
-    flat942 = try_flat(pp, msg, pretty_fragment_id)
-    if !isnothing(flat942)
-        write(pp, flat942)
+    flat946 = try_flat(pp, msg, pretty_fragment_id)
+    if !isnothing(flat946)
+        write(pp, flat946)
         return nothing
     else
         _dollar_dollar = msg
-        fields940 = fragment_id_to_string(pp, _dollar_dollar)
-        unwrapped_fields941 = fields940
+        fields944 = fragment_id_to_string(pp, _dollar_dollar)
+        unwrapped_fields945 = fields944
         write(pp, ":")
-        write(pp, unwrapped_fields941)
+        write(pp, unwrapped_fields945)
     end
     return nothing
 end
 
 function pretty_epoch(pp::PrettyPrinter, msg::Proto.Epoch)
-    flat949 = try_flat(pp, msg, pretty_epoch)
-    if !isnothing(flat949)
-        write(pp, flat949)
+    flat953 = try_flat(pp, msg, pretty_epoch)
+    if !isnothing(flat953)
+        write(pp, flat953)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.writes)
-            _t1752 = _dollar_dollar.writes
+            _t1760 = _dollar_dollar.writes
         else
-            _t1752 = nothing
+            _t1760 = nothing
         end
         if !isempty(_dollar_dollar.reads)
-            _t1753 = _dollar_dollar.reads
+            _t1761 = _dollar_dollar.reads
         else
-            _t1753 = nothing
+            _t1761 = nothing
         end
-        fields943 = (_t1752, _t1753,)
-        unwrapped_fields944 = fields943
+        fields947 = (_t1760, _t1761,)
+        unwrapped_fields948 = fields947
         write(pp, "(epoch")
         indent_sexp!(pp)
-        field945 = unwrapped_fields944[1]
-        if !isnothing(field945)
+        field949 = unwrapped_fields948[1]
+        if !isnothing(field949)
             newline(pp)
-            opt_val946 = field945
-            pretty_epoch_writes(pp, opt_val946)
+            opt_val950 = field949
+            pretty_epoch_writes(pp, opt_val950)
         end
-        field947 = unwrapped_fields944[2]
-        if !isnothing(field947)
+        field951 = unwrapped_fields948[2]
+        if !isnothing(field951)
             newline(pp)
-            opt_val948 = field947
-            pretty_epoch_reads(pp, opt_val948)
+            opt_val952 = field951
+            pretty_epoch_reads(pp, opt_val952)
         end
         dedent!(pp)
         write(pp, ")")
@@ -1142,22 +1142,22 @@ function pretty_epoch(pp::PrettyPrinter, msg::Proto.Epoch)
 end
 
 function pretty_epoch_writes(pp::PrettyPrinter, msg::Vector{Proto.Write})
-    flat953 = try_flat(pp, msg, pretty_epoch_writes)
-    if !isnothing(flat953)
-        write(pp, flat953)
+    flat957 = try_flat(pp, msg, pretty_epoch_writes)
+    if !isnothing(flat957)
+        write(pp, flat957)
         return nothing
     else
-        fields950 = msg
+        fields954 = msg
         write(pp, "(writes")
         indent_sexp!(pp)
-        if !isempty(fields950)
+        if !isempty(fields954)
             newline(pp)
-            for (i1754, elem951) in enumerate(fields950)
-                i952 = i1754 - 1
-                if (i952 > 0)
+            for (i1762, elem955) in enumerate(fields954)
+                i956 = i1762 - 1
+                if (i956 > 0)
                     newline(pp)
                 end
-                pretty_write(pp, elem951)
+                pretty_write(pp, elem955)
             end
         end
         dedent!(pp)
@@ -1167,54 +1167,54 @@ function pretty_epoch_writes(pp::PrettyPrinter, msg::Vector{Proto.Write})
 end
 
 function pretty_write(pp::PrettyPrinter, msg::Proto.Write)
-    flat962 = try_flat(pp, msg, pretty_write)
-    if !isnothing(flat962)
-        write(pp, flat962)
+    flat966 = try_flat(pp, msg, pretty_write)
+    if !isnothing(flat966)
+        write(pp, flat966)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("define"))
-            _t1755 = _get_oneof_field(_dollar_dollar, :define)
+            _t1763 = _get_oneof_field(_dollar_dollar, :define)
         else
-            _t1755 = nothing
+            _t1763 = nothing
         end
-        deconstruct_result960 = _t1755
-        if !isnothing(deconstruct_result960)
-            unwrapped961 = deconstruct_result960
-            pretty_define(pp, unwrapped961)
+        deconstruct_result964 = _t1763
+        if !isnothing(deconstruct_result964)
+            unwrapped965 = deconstruct_result964
+            pretty_define(pp, unwrapped965)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("undefine"))
-                _t1756 = _get_oneof_field(_dollar_dollar, :undefine)
+                _t1764 = _get_oneof_field(_dollar_dollar, :undefine)
             else
-                _t1756 = nothing
+                _t1764 = nothing
             end
-            deconstruct_result958 = _t1756
-            if !isnothing(deconstruct_result958)
-                unwrapped959 = deconstruct_result958
-                pretty_undefine(pp, unwrapped959)
+            deconstruct_result962 = _t1764
+            if !isnothing(deconstruct_result962)
+                unwrapped963 = deconstruct_result962
+                pretty_undefine(pp, unwrapped963)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("context"))
-                    _t1757 = _get_oneof_field(_dollar_dollar, :context)
+                    _t1765 = _get_oneof_field(_dollar_dollar, :context)
                 else
-                    _t1757 = nothing
+                    _t1765 = nothing
                 end
-                deconstruct_result956 = _t1757
-                if !isnothing(deconstruct_result956)
-                    unwrapped957 = deconstruct_result956
-                    pretty_context(pp, unwrapped957)
+                deconstruct_result960 = _t1765
+                if !isnothing(deconstruct_result960)
+                    unwrapped961 = deconstruct_result960
+                    pretty_context(pp, unwrapped961)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("snapshot"))
-                        _t1758 = _get_oneof_field(_dollar_dollar, :snapshot)
+                        _t1766 = _get_oneof_field(_dollar_dollar, :snapshot)
                     else
-                        _t1758 = nothing
+                        _t1766 = nothing
                     end
-                    deconstruct_result954 = _t1758
-                    if !isnothing(deconstruct_result954)
-                        unwrapped955 = deconstruct_result954
-                        pretty_snapshot(pp, unwrapped955)
+                    deconstruct_result958 = _t1766
+                    if !isnothing(deconstruct_result958)
+                        unwrapped959 = deconstruct_result958
+                        pretty_snapshot(pp, unwrapped959)
                     else
                         throw(ParseError("No matching rule for write"))
                     end
@@ -1226,18 +1226,18 @@ function pretty_write(pp::PrettyPrinter, msg::Proto.Write)
 end
 
 function pretty_define(pp::PrettyPrinter, msg::Proto.Define)
-    flat965 = try_flat(pp, msg, pretty_define)
-    if !isnothing(flat965)
-        write(pp, flat965)
+    flat969 = try_flat(pp, msg, pretty_define)
+    if !isnothing(flat969)
+        write(pp, flat969)
         return nothing
     else
         _dollar_dollar = msg
-        fields963 = _dollar_dollar.fragment
-        unwrapped_fields964 = fields963
+        fields967 = _dollar_dollar.fragment
+        unwrapped_fields968 = fields967
         write(pp, "(define")
         indent_sexp!(pp)
         newline(pp)
-        pretty_fragment(pp, unwrapped_fields964)
+        pretty_fragment(pp, unwrapped_fields968)
         dedent!(pp)
         write(pp, ")")
     end
@@ -1245,29 +1245,29 @@ function pretty_define(pp::PrettyPrinter, msg::Proto.Define)
 end
 
 function pretty_fragment(pp::PrettyPrinter, msg::Proto.Fragment)
-    flat972 = try_flat(pp, msg, pretty_fragment)
-    if !isnothing(flat972)
-        write(pp, flat972)
+    flat976 = try_flat(pp, msg, pretty_fragment)
+    if !isnothing(flat976)
+        write(pp, flat976)
         return nothing
     else
         _dollar_dollar = msg
         start_pretty_fragment(pp, _dollar_dollar)
-        fields966 = (_dollar_dollar.id, _dollar_dollar.declarations,)
-        unwrapped_fields967 = fields966
+        fields970 = (_dollar_dollar.id, _dollar_dollar.declarations,)
+        unwrapped_fields971 = fields970
         write(pp, "(fragment")
         indent_sexp!(pp)
         newline(pp)
-        field968 = unwrapped_fields967[1]
-        pretty_new_fragment_id(pp, field968)
-        field969 = unwrapped_fields967[2]
-        if !isempty(field969)
+        field972 = unwrapped_fields971[1]
+        pretty_new_fragment_id(pp, field972)
+        field973 = unwrapped_fields971[2]
+        if !isempty(field973)
             newline(pp)
-            for (i1759, elem970) in enumerate(field969)
-                i971 = i1759 - 1
-                if (i971 > 0)
+            for (i1767, elem974) in enumerate(field973)
+                i975 = i1767 - 1
+                if (i975 > 0)
                     newline(pp)
                 end
-                pretty_declaration(pp, elem970)
+                pretty_declaration(pp, elem974)
             end
         end
         dedent!(pp)
@@ -1277,66 +1277,66 @@ function pretty_fragment(pp::PrettyPrinter, msg::Proto.Fragment)
 end
 
 function pretty_new_fragment_id(pp::PrettyPrinter, msg::Proto.FragmentId)
-    flat974 = try_flat(pp, msg, pretty_new_fragment_id)
-    if !isnothing(flat974)
-        write(pp, flat974)
+    flat978 = try_flat(pp, msg, pretty_new_fragment_id)
+    if !isnothing(flat978)
+        write(pp, flat978)
         return nothing
     else
-        fields973 = msg
-        pretty_fragment_id(pp, fields973)
+        fields977 = msg
+        pretty_fragment_id(pp, fields977)
     end
     return nothing
 end
 
 function pretty_declaration(pp::PrettyPrinter, msg::Proto.Declaration)
-    flat983 = try_flat(pp, msg, pretty_declaration)
-    if !isnothing(flat983)
-        write(pp, flat983)
+    flat987 = try_flat(pp, msg, pretty_declaration)
+    if !isnothing(flat987)
+        write(pp, flat987)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("def"))
-            _t1760 = _get_oneof_field(_dollar_dollar, :def)
+            _t1768 = _get_oneof_field(_dollar_dollar, :def)
         else
-            _t1760 = nothing
+            _t1768 = nothing
         end
-        deconstruct_result981 = _t1760
-        if !isnothing(deconstruct_result981)
-            unwrapped982 = deconstruct_result981
-            pretty_def(pp, unwrapped982)
+        deconstruct_result985 = _t1768
+        if !isnothing(deconstruct_result985)
+            unwrapped986 = deconstruct_result985
+            pretty_def(pp, unwrapped986)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("algorithm"))
-                _t1761 = _get_oneof_field(_dollar_dollar, :algorithm)
+                _t1769 = _get_oneof_field(_dollar_dollar, :algorithm)
             else
-                _t1761 = nothing
+                _t1769 = nothing
             end
-            deconstruct_result979 = _t1761
-            if !isnothing(deconstruct_result979)
-                unwrapped980 = deconstruct_result979
-                pretty_algorithm(pp, unwrapped980)
+            deconstruct_result983 = _t1769
+            if !isnothing(deconstruct_result983)
+                unwrapped984 = deconstruct_result983
+                pretty_algorithm(pp, unwrapped984)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("constraint"))
-                    _t1762 = _get_oneof_field(_dollar_dollar, :constraint)
+                    _t1770 = _get_oneof_field(_dollar_dollar, :constraint)
                 else
-                    _t1762 = nothing
+                    _t1770 = nothing
                 end
-                deconstruct_result977 = _t1762
-                if !isnothing(deconstruct_result977)
-                    unwrapped978 = deconstruct_result977
-                    pretty_constraint(pp, unwrapped978)
+                deconstruct_result981 = _t1770
+                if !isnothing(deconstruct_result981)
+                    unwrapped982 = deconstruct_result981
+                    pretty_constraint(pp, unwrapped982)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("data"))
-                        _t1763 = _get_oneof_field(_dollar_dollar, :data)
+                        _t1771 = _get_oneof_field(_dollar_dollar, :data)
                     else
-                        _t1763 = nothing
+                        _t1771 = nothing
                     end
-                    deconstruct_result975 = _t1763
-                    if !isnothing(deconstruct_result975)
-                        unwrapped976 = deconstruct_result975
-                        pretty_data(pp, unwrapped976)
+                    deconstruct_result979 = _t1771
+                    if !isnothing(deconstruct_result979)
+                        unwrapped980 = deconstruct_result979
+                        pretty_data(pp, unwrapped980)
                     else
                         throw(ParseError("No matching rule for declaration"))
                     end
@@ -1348,32 +1348,32 @@ function pretty_declaration(pp::PrettyPrinter, msg::Proto.Declaration)
 end
 
 function pretty_def(pp::PrettyPrinter, msg::Proto.Def)
-    flat990 = try_flat(pp, msg, pretty_def)
-    if !isnothing(flat990)
-        write(pp, flat990)
+    flat994 = try_flat(pp, msg, pretty_def)
+    if !isnothing(flat994)
+        write(pp, flat994)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1764 = _dollar_dollar.attrs
+            _t1772 = _dollar_dollar.attrs
         else
-            _t1764 = nothing
+            _t1772 = nothing
         end
-        fields984 = (_dollar_dollar.name, _dollar_dollar.body, _t1764,)
-        unwrapped_fields985 = fields984
+        fields988 = (_dollar_dollar.name, _dollar_dollar.body, _t1772,)
+        unwrapped_fields989 = fields988
         write(pp, "(def")
         indent_sexp!(pp)
         newline(pp)
-        field986 = unwrapped_fields985[1]
-        pretty_relation_id(pp, field986)
+        field990 = unwrapped_fields989[1]
+        pretty_relation_id(pp, field990)
         newline(pp)
-        field987 = unwrapped_fields985[2]
-        pretty_abstraction(pp, field987)
-        field988 = unwrapped_fields985[3]
-        if !isnothing(field988)
+        field991 = unwrapped_fields989[2]
+        pretty_abstraction(pp, field991)
+        field992 = unwrapped_fields989[3]
+        if !isnothing(field992)
             newline(pp)
-            opt_val989 = field988
-            pretty_attrs(pp, opt_val989)
+            opt_val993 = field992
+            pretty_attrs(pp, opt_val993)
         end
         dedent!(pp)
         write(pp, ")")
@@ -1382,30 +1382,30 @@ function pretty_def(pp::PrettyPrinter, msg::Proto.Def)
 end
 
 function pretty_relation_id(pp::PrettyPrinter, msg::Proto.RelationId)
-    flat995 = try_flat(pp, msg, pretty_relation_id)
-    if !isnothing(flat995)
-        write(pp, flat995)
+    flat999 = try_flat(pp, msg, pretty_relation_id)
+    if !isnothing(flat999)
+        write(pp, flat999)
         return nothing
     else
         _dollar_dollar = msg
         if !isnothing(relation_id_to_string(pp, _dollar_dollar))
-            _t1766 = deconstruct_relation_id_string(pp, _dollar_dollar)
-            _t1765 = _t1766
+            _t1774 = deconstruct_relation_id_string(pp, _dollar_dollar)
+            _t1773 = _t1774
         else
-            _t1765 = nothing
+            _t1773 = nothing
         end
-        deconstruct_result993 = _t1765
-        if !isnothing(deconstruct_result993)
-            unwrapped994 = deconstruct_result993
+        deconstruct_result997 = _t1773
+        if !isnothing(deconstruct_result997)
+            unwrapped998 = deconstruct_result997
             write(pp, ":")
-            write(pp, unwrapped994)
+            write(pp, unwrapped998)
         else
             _dollar_dollar = msg
-            _t1767 = deconstruct_relation_id_uint128(pp, _dollar_dollar)
-            deconstruct_result991 = _t1767
-            if !isnothing(deconstruct_result991)
-                unwrapped992 = deconstruct_result991
-                write(pp, format_uint128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped992))
+            _t1775 = deconstruct_relation_id_uint128(pp, _dollar_dollar)
+            deconstruct_result995 = _t1775
+            if !isnothing(deconstruct_result995)
+                unwrapped996 = deconstruct_result995
+                write(pp, format_uint128(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped996))
             else
                 throw(ParseError("No matching rule for relation_id"))
             end
@@ -1415,22 +1415,22 @@ function pretty_relation_id(pp::PrettyPrinter, msg::Proto.RelationId)
 end
 
 function pretty_abstraction(pp::PrettyPrinter, msg::Proto.Abstraction)
-    flat1000 = try_flat(pp, msg, pretty_abstraction)
-    if !isnothing(flat1000)
-        write(pp, flat1000)
+    flat1004 = try_flat(pp, msg, pretty_abstraction)
+    if !isnothing(flat1004)
+        write(pp, flat1004)
         return nothing
     else
         _dollar_dollar = msg
-        _t1768 = deconstruct_bindings(pp, _dollar_dollar)
-        fields996 = (_t1768, _dollar_dollar.value,)
-        unwrapped_fields997 = fields996
+        _t1776 = deconstruct_bindings(pp, _dollar_dollar)
+        fields1000 = (_t1776, _dollar_dollar.value,)
+        unwrapped_fields1001 = fields1000
         write(pp, "(")
         indent!(pp)
-        field998 = unwrapped_fields997[1]
-        pretty_bindings(pp, field998)
+        field1002 = unwrapped_fields1001[1]
+        pretty_bindings(pp, field1002)
         newline(pp)
-        field999 = unwrapped_fields997[2]
-        pretty_formula(pp, field999)
+        field1003 = unwrapped_fields1001[2]
+        pretty_formula(pp, field1003)
         dedent!(pp)
         write(pp, ")")
     end
@@ -1438,34 +1438,34 @@ function pretty_abstraction(pp::PrettyPrinter, msg::Proto.Abstraction)
 end
 
 function pretty_bindings(pp::PrettyPrinter, msg::Tuple{Vector{Proto.Binding}, Vector{Proto.Binding}})
-    flat1008 = try_flat(pp, msg, pretty_bindings)
-    if !isnothing(flat1008)
-        write(pp, flat1008)
+    flat1012 = try_flat(pp, msg, pretty_bindings)
+    if !isnothing(flat1012)
+        write(pp, flat1012)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar[2])
-            _t1769 = _dollar_dollar[2]
+            _t1777 = _dollar_dollar[2]
         else
-            _t1769 = nothing
+            _t1777 = nothing
         end
-        fields1001 = (_dollar_dollar[1], _t1769,)
-        unwrapped_fields1002 = fields1001
+        fields1005 = (_dollar_dollar[1], _t1777,)
+        unwrapped_fields1006 = fields1005
         write(pp, "[")
         indent!(pp)
-        field1003 = unwrapped_fields1002[1]
-        for (i1770, elem1004) in enumerate(field1003)
-            i1005 = i1770 - 1
-            if (i1005 > 0)
+        field1007 = unwrapped_fields1006[1]
+        for (i1778, elem1008) in enumerate(field1007)
+            i1009 = i1778 - 1
+            if (i1009 > 0)
                 newline(pp)
             end
-            pretty_binding(pp, elem1004)
+            pretty_binding(pp, elem1008)
         end
-        field1006 = unwrapped_fields1002[2]
-        if !isnothing(field1006)
+        field1010 = unwrapped_fields1006[2]
+        if !isnothing(field1010)
             newline(pp)
-            opt_val1007 = field1006
-            pretty_value_bindings(pp, opt_val1007)
+            opt_val1011 = field1010
+            pretty_value_bindings(pp, opt_val1011)
         end
         dedent!(pp)
         write(pp, "]")
@@ -1474,193 +1474,193 @@ function pretty_bindings(pp::PrettyPrinter, msg::Tuple{Vector{Proto.Binding}, Ve
 end
 
 function pretty_binding(pp::PrettyPrinter, msg::Proto.Binding)
-    flat1013 = try_flat(pp, msg, pretty_binding)
-    if !isnothing(flat1013)
-        write(pp, flat1013)
+    flat1017 = try_flat(pp, msg, pretty_binding)
+    if !isnothing(flat1017)
+        write(pp, flat1017)
         return nothing
     else
         _dollar_dollar = msg
-        fields1009 = (_dollar_dollar.var.name, _dollar_dollar.var"#type",)
-        unwrapped_fields1010 = fields1009
-        field1011 = unwrapped_fields1010[1]
-        write(pp, field1011)
+        fields1013 = (_dollar_dollar.var.name, _dollar_dollar.var"#type",)
+        unwrapped_fields1014 = fields1013
+        field1015 = unwrapped_fields1014[1]
+        write(pp, field1015)
         write(pp, "::")
-        field1012 = unwrapped_fields1010[2]
-        pretty_type(pp, field1012)
+        field1016 = unwrapped_fields1014[2]
+        pretty_type(pp, field1016)
     end
     return nothing
 end
 
 function pretty_type(pp::PrettyPrinter, msg::Proto.var"#Type")
-    flat1044 = try_flat(pp, msg, pretty_type)
-    if !isnothing(flat1044)
-        write(pp, flat1044)
+    flat1048 = try_flat(pp, msg, pretty_type)
+    if !isnothing(flat1048)
+        write(pp, flat1048)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("unspecified_type"))
-            _t1771 = _get_oneof_field(_dollar_dollar, :unspecified_type)
+            _t1779 = _get_oneof_field(_dollar_dollar, :unspecified_type)
         else
-            _t1771 = nothing
+            _t1779 = nothing
         end
-        deconstruct_result1042 = _t1771
-        if !isnothing(deconstruct_result1042)
-            unwrapped1043 = deconstruct_result1042
-            pretty_unspecified_type(pp, unwrapped1043)
+        deconstruct_result1046 = _t1779
+        if !isnothing(deconstruct_result1046)
+            unwrapped1047 = deconstruct_result1046
+            pretty_unspecified_type(pp, unwrapped1047)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("string_type"))
-                _t1772 = _get_oneof_field(_dollar_dollar, :string_type)
+                _t1780 = _get_oneof_field(_dollar_dollar, :string_type)
             else
-                _t1772 = nothing
+                _t1780 = nothing
             end
-            deconstruct_result1040 = _t1772
-            if !isnothing(deconstruct_result1040)
-                unwrapped1041 = deconstruct_result1040
-                pretty_string_type(pp, unwrapped1041)
+            deconstruct_result1044 = _t1780
+            if !isnothing(deconstruct_result1044)
+                unwrapped1045 = deconstruct_result1044
+                pretty_string_type(pp, unwrapped1045)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("int_type"))
-                    _t1773 = _get_oneof_field(_dollar_dollar, :int_type)
+                    _t1781 = _get_oneof_field(_dollar_dollar, :int_type)
                 else
-                    _t1773 = nothing
+                    _t1781 = nothing
                 end
-                deconstruct_result1038 = _t1773
-                if !isnothing(deconstruct_result1038)
-                    unwrapped1039 = deconstruct_result1038
-                    pretty_int_type(pp, unwrapped1039)
+                deconstruct_result1042 = _t1781
+                if !isnothing(deconstruct_result1042)
+                    unwrapped1043 = deconstruct_result1042
+                    pretty_int_type(pp, unwrapped1043)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("float_type"))
-                        _t1774 = _get_oneof_field(_dollar_dollar, :float_type)
+                        _t1782 = _get_oneof_field(_dollar_dollar, :float_type)
                     else
-                        _t1774 = nothing
+                        _t1782 = nothing
                     end
-                    deconstruct_result1036 = _t1774
-                    if !isnothing(deconstruct_result1036)
-                        unwrapped1037 = deconstruct_result1036
-                        pretty_float_type(pp, unwrapped1037)
+                    deconstruct_result1040 = _t1782
+                    if !isnothing(deconstruct_result1040)
+                        unwrapped1041 = deconstruct_result1040
+                        pretty_float_type(pp, unwrapped1041)
                     else
                         _dollar_dollar = msg
                         if _has_proto_field(_dollar_dollar, Symbol("uint128_type"))
-                            _t1775 = _get_oneof_field(_dollar_dollar, :uint128_type)
+                            _t1783 = _get_oneof_field(_dollar_dollar, :uint128_type)
                         else
-                            _t1775 = nothing
+                            _t1783 = nothing
                         end
-                        deconstruct_result1034 = _t1775
-                        if !isnothing(deconstruct_result1034)
-                            unwrapped1035 = deconstruct_result1034
-                            pretty_uint128_type(pp, unwrapped1035)
+                        deconstruct_result1038 = _t1783
+                        if !isnothing(deconstruct_result1038)
+                            unwrapped1039 = deconstruct_result1038
+                            pretty_uint128_type(pp, unwrapped1039)
                         else
                             _dollar_dollar = msg
                             if _has_proto_field(_dollar_dollar, Symbol("int128_type"))
-                                _t1776 = _get_oneof_field(_dollar_dollar, :int128_type)
+                                _t1784 = _get_oneof_field(_dollar_dollar, :int128_type)
                             else
-                                _t1776 = nothing
+                                _t1784 = nothing
                             end
-                            deconstruct_result1032 = _t1776
-                            if !isnothing(deconstruct_result1032)
-                                unwrapped1033 = deconstruct_result1032
-                                pretty_int128_type(pp, unwrapped1033)
+                            deconstruct_result1036 = _t1784
+                            if !isnothing(deconstruct_result1036)
+                                unwrapped1037 = deconstruct_result1036
+                                pretty_int128_type(pp, unwrapped1037)
                             else
                                 _dollar_dollar = msg
                                 if _has_proto_field(_dollar_dollar, Symbol("date_type"))
-                                    _t1777 = _get_oneof_field(_dollar_dollar, :date_type)
+                                    _t1785 = _get_oneof_field(_dollar_dollar, :date_type)
                                 else
-                                    _t1777 = nothing
+                                    _t1785 = nothing
                                 end
-                                deconstruct_result1030 = _t1777
-                                if !isnothing(deconstruct_result1030)
-                                    unwrapped1031 = deconstruct_result1030
-                                    pretty_date_type(pp, unwrapped1031)
+                                deconstruct_result1034 = _t1785
+                                if !isnothing(deconstruct_result1034)
+                                    unwrapped1035 = deconstruct_result1034
+                                    pretty_date_type(pp, unwrapped1035)
                                 else
                                     _dollar_dollar = msg
                                     if _has_proto_field(_dollar_dollar, Symbol("datetime_type"))
-                                        _t1778 = _get_oneof_field(_dollar_dollar, :datetime_type)
+                                        _t1786 = _get_oneof_field(_dollar_dollar, :datetime_type)
                                     else
-                                        _t1778 = nothing
+                                        _t1786 = nothing
                                     end
-                                    deconstruct_result1028 = _t1778
-                                    if !isnothing(deconstruct_result1028)
-                                        unwrapped1029 = deconstruct_result1028
-                                        pretty_datetime_type(pp, unwrapped1029)
+                                    deconstruct_result1032 = _t1786
+                                    if !isnothing(deconstruct_result1032)
+                                        unwrapped1033 = deconstruct_result1032
+                                        pretty_datetime_type(pp, unwrapped1033)
                                     else
                                         _dollar_dollar = msg
                                         if _has_proto_field(_dollar_dollar, Symbol("missing_type"))
-                                            _t1779 = _get_oneof_field(_dollar_dollar, :missing_type)
+                                            _t1787 = _get_oneof_field(_dollar_dollar, :missing_type)
                                         else
-                                            _t1779 = nothing
+                                            _t1787 = nothing
                                         end
-                                        deconstruct_result1026 = _t1779
-                                        if !isnothing(deconstruct_result1026)
-                                            unwrapped1027 = deconstruct_result1026
-                                            pretty_missing_type(pp, unwrapped1027)
+                                        deconstruct_result1030 = _t1787
+                                        if !isnothing(deconstruct_result1030)
+                                            unwrapped1031 = deconstruct_result1030
+                                            pretty_missing_type(pp, unwrapped1031)
                                         else
                                             _dollar_dollar = msg
                                             if _has_proto_field(_dollar_dollar, Symbol("decimal_type"))
-                                                _t1780 = _get_oneof_field(_dollar_dollar, :decimal_type)
+                                                _t1788 = _get_oneof_field(_dollar_dollar, :decimal_type)
                                             else
-                                                _t1780 = nothing
+                                                _t1788 = nothing
                                             end
-                                            deconstruct_result1024 = _t1780
-                                            if !isnothing(deconstruct_result1024)
-                                                unwrapped1025 = deconstruct_result1024
-                                                pretty_decimal_type(pp, unwrapped1025)
+                                            deconstruct_result1028 = _t1788
+                                            if !isnothing(deconstruct_result1028)
+                                                unwrapped1029 = deconstruct_result1028
+                                                pretty_decimal_type(pp, unwrapped1029)
                                             else
                                                 _dollar_dollar = msg
                                                 if _has_proto_field(_dollar_dollar, Symbol("boolean_type"))
-                                                    _t1781 = _get_oneof_field(_dollar_dollar, :boolean_type)
+                                                    _t1789 = _get_oneof_field(_dollar_dollar, :boolean_type)
                                                 else
-                                                    _t1781 = nothing
+                                                    _t1789 = nothing
                                                 end
-                                                deconstruct_result1022 = _t1781
-                                                if !isnothing(deconstruct_result1022)
-                                                    unwrapped1023 = deconstruct_result1022
-                                                    pretty_boolean_type(pp, unwrapped1023)
+                                                deconstruct_result1026 = _t1789
+                                                if !isnothing(deconstruct_result1026)
+                                                    unwrapped1027 = deconstruct_result1026
+                                                    pretty_boolean_type(pp, unwrapped1027)
                                                 else
                                                     _dollar_dollar = msg
                                                     if _has_proto_field(_dollar_dollar, Symbol("int32_type"))
-                                                        _t1782 = _get_oneof_field(_dollar_dollar, :int32_type)
+                                                        _t1790 = _get_oneof_field(_dollar_dollar, :int32_type)
                                                     else
-                                                        _t1782 = nothing
+                                                        _t1790 = nothing
                                                     end
-                                                    deconstruct_result1020 = _t1782
-                                                    if !isnothing(deconstruct_result1020)
-                                                        unwrapped1021 = deconstruct_result1020
-                                                        pretty_int32_type(pp, unwrapped1021)
+                                                    deconstruct_result1024 = _t1790
+                                                    if !isnothing(deconstruct_result1024)
+                                                        unwrapped1025 = deconstruct_result1024
+                                                        pretty_int32_type(pp, unwrapped1025)
                                                     else
                                                         _dollar_dollar = msg
                                                         if _has_proto_field(_dollar_dollar, Symbol("float32_type"))
-                                                            _t1783 = _get_oneof_field(_dollar_dollar, :float32_type)
+                                                            _t1791 = _get_oneof_field(_dollar_dollar, :float32_type)
                                                         else
-                                                            _t1783 = nothing
+                                                            _t1791 = nothing
                                                         end
-                                                        deconstruct_result1018 = _t1783
-                                                        if !isnothing(deconstruct_result1018)
-                                                            unwrapped1019 = deconstruct_result1018
-                                                            pretty_float32_type(pp, unwrapped1019)
+                                                        deconstruct_result1022 = _t1791
+                                                        if !isnothing(deconstruct_result1022)
+                                                            unwrapped1023 = deconstruct_result1022
+                                                            pretty_float32_type(pp, unwrapped1023)
                                                         else
                                                             _dollar_dollar = msg
                                                             if _has_proto_field(_dollar_dollar, Symbol("uint32_type"))
-                                                                _t1784 = _get_oneof_field(_dollar_dollar, :uint32_type)
+                                                                _t1792 = _get_oneof_field(_dollar_dollar, :uint32_type)
                                                             else
-                                                                _t1784 = nothing
+                                                                _t1792 = nothing
                                                             end
-                                                            deconstruct_result1016 = _t1784
-                                                            if !isnothing(deconstruct_result1016)
-                                                                unwrapped1017 = deconstruct_result1016
-                                                                pretty_uint32_type(pp, unwrapped1017)
+                                                            deconstruct_result1020 = _t1792
+                                                            if !isnothing(deconstruct_result1020)
+                                                                unwrapped1021 = deconstruct_result1020
+                                                                pretty_uint32_type(pp, unwrapped1021)
                                                             else
                                                                 _dollar_dollar = msg
                                                                 if _has_proto_field(_dollar_dollar, Symbol("fixed_type"))
-                                                                    _t1785 = _get_oneof_field(_dollar_dollar, :fixed_type)
+                                                                    _t1793 = _get_oneof_field(_dollar_dollar, :fixed_type)
                                                                 else
-                                                                    _t1785 = nothing
+                                                                    _t1793 = nothing
                                                                 end
-                                                                deconstruct_result1014 = _t1785
-                                                                if !isnothing(deconstruct_result1014)
-                                                                    unwrapped1015 = deconstruct_result1014
-                                                                    pretty_fixed_type(pp, unwrapped1015)
+                                                                deconstruct_result1018 = _t1793
+                                                                if !isnothing(deconstruct_result1018)
+                                                                    unwrapped1019 = deconstruct_result1018
+                                                                    pretty_fixed_type(pp, unwrapped1019)
                                                                 else
                                                                     throw(ParseError("No matching rule for type"))
                                                                 end
@@ -1683,76 +1683,76 @@ function pretty_type(pp::PrettyPrinter, msg::Proto.var"#Type")
 end
 
 function pretty_unspecified_type(pp::PrettyPrinter, msg::Proto.UnspecifiedType)
-    fields1045 = msg
+    fields1049 = msg
     write(pp, "UNKNOWN")
     return nothing
 end
 
 function pretty_string_type(pp::PrettyPrinter, msg::Proto.StringType)
-    fields1046 = msg
+    fields1050 = msg
     write(pp, "STRING")
     return nothing
 end
 
 function pretty_int_type(pp::PrettyPrinter, msg::Proto.IntType)
-    fields1047 = msg
+    fields1051 = msg
     write(pp, "INT")
     return nothing
 end
 
 function pretty_float_type(pp::PrettyPrinter, msg::Proto.FloatType)
-    fields1048 = msg
+    fields1052 = msg
     write(pp, "FLOAT")
     return nothing
 end
 
 function pretty_uint128_type(pp::PrettyPrinter, msg::Proto.UInt128Type)
-    fields1049 = msg
+    fields1053 = msg
     write(pp, "UINT128")
     return nothing
 end
 
 function pretty_int128_type(pp::PrettyPrinter, msg::Proto.Int128Type)
-    fields1050 = msg
+    fields1054 = msg
     write(pp, "INT128")
     return nothing
 end
 
 function pretty_date_type(pp::PrettyPrinter, msg::Proto.DateType)
-    fields1051 = msg
+    fields1055 = msg
     write(pp, "DATE")
     return nothing
 end
 
 function pretty_datetime_type(pp::PrettyPrinter, msg::Proto.DateTimeType)
-    fields1052 = msg
+    fields1056 = msg
     write(pp, "DATETIME")
     return nothing
 end
 
 function pretty_missing_type(pp::PrettyPrinter, msg::Proto.MissingType)
-    fields1053 = msg
+    fields1057 = msg
     write(pp, "MISSING")
     return nothing
 end
 
 function pretty_decimal_type(pp::PrettyPrinter, msg::Proto.DecimalType)
-    flat1058 = try_flat(pp, msg, pretty_decimal_type)
-    if !isnothing(flat1058)
-        write(pp, flat1058)
+    flat1062 = try_flat(pp, msg, pretty_decimal_type)
+    if !isnothing(flat1062)
+        write(pp, flat1062)
         return nothing
     else
         _dollar_dollar = msg
-        fields1054 = (Int64(_dollar_dollar.precision), Int64(_dollar_dollar.scale),)
-        unwrapped_fields1055 = fields1054
+        fields1058 = (Int64(_dollar_dollar.precision), Int64(_dollar_dollar.scale),)
+        unwrapped_fields1059 = fields1058
         write(pp, "(DECIMAL")
         indent_sexp!(pp)
         newline(pp)
-        field1056 = unwrapped_fields1055[1]
-        write(pp, string(field1056))
+        field1060 = unwrapped_fields1059[1]
+        write(pp, string(field1060))
         newline(pp)
-        field1057 = unwrapped_fields1055[2]
-        write(pp, string(field1057))
+        field1061 = unwrapped_fields1059[2]
+        write(pp, string(field1061))
         dedent!(pp)
         write(pp, ")")
     end
@@ -1760,42 +1760,42 @@ function pretty_decimal_type(pp::PrettyPrinter, msg::Proto.DecimalType)
 end
 
 function pretty_boolean_type(pp::PrettyPrinter, msg::Proto.BooleanType)
-    fields1059 = msg
+    fields1063 = msg
     write(pp, "BOOLEAN")
     return nothing
 end
 
 function pretty_int32_type(pp::PrettyPrinter, msg::Proto.Int32Type)
-    fields1060 = msg
+    fields1064 = msg
     write(pp, "INT32")
     return nothing
 end
 
 function pretty_float32_type(pp::PrettyPrinter, msg::Proto.Float32Type)
-    fields1061 = msg
+    fields1065 = msg
     write(pp, "FLOAT32")
     return nothing
 end
 
 function pretty_uint32_type(pp::PrettyPrinter, msg::Proto.UInt32Type)
-    fields1062 = msg
+    fields1066 = msg
     write(pp, "UINT32")
     return nothing
 end
 
 function pretty_fixed_type(pp::PrettyPrinter, msg::Proto.FixedType)
-    flat1065 = try_flat(pp, msg, pretty_fixed_type)
-    if !isnothing(flat1065)
-        write(pp, flat1065)
+    flat1069 = try_flat(pp, msg, pretty_fixed_type)
+    if !isnothing(flat1069)
+        write(pp, flat1069)
         return nothing
     else
         _dollar_dollar = msg
-        fields1063 = Int64(_dollar_dollar.length)
-        unwrapped_fields1064 = fields1063
+        fields1067 = Int64(_dollar_dollar.length)
+        unwrapped_fields1068 = fields1067
         write(pp, "(FIXED")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, string(unwrapped_fields1064))
+        write(pp, string(unwrapped_fields1068))
         dedent!(pp)
         write(pp, ")")
     end
@@ -1803,21 +1803,21 @@ function pretty_fixed_type(pp::PrettyPrinter, msg::Proto.FixedType)
 end
 
 function pretty_value_bindings(pp::PrettyPrinter, msg::Vector{Proto.Binding})
-    flat1069 = try_flat(pp, msg, pretty_value_bindings)
-    if !isnothing(flat1069)
-        write(pp, flat1069)
+    flat1073 = try_flat(pp, msg, pretty_value_bindings)
+    if !isnothing(flat1073)
+        write(pp, flat1073)
         return nothing
     else
-        fields1066 = msg
+        fields1070 = msg
         write(pp, "|")
-        if !isempty(fields1066)
+        if !isempty(fields1070)
             write(pp, " ")
-            for (i1786, elem1067) in enumerate(fields1066)
-                i1068 = i1786 - 1
-                if (i1068 > 0)
+            for (i1794, elem1071) in enumerate(fields1070)
+                i1072 = i1794 - 1
+                if (i1072 > 0)
                     newline(pp)
                 end
-                pretty_binding(pp, elem1067)
+                pretty_binding(pp, elem1071)
             end
         end
     end
@@ -1825,153 +1825,153 @@ function pretty_value_bindings(pp::PrettyPrinter, msg::Vector{Proto.Binding})
 end
 
 function pretty_formula(pp::PrettyPrinter, msg::Proto.Formula)
-    flat1096 = try_flat(pp, msg, pretty_formula)
-    if !isnothing(flat1096)
-        write(pp, flat1096)
+    flat1100 = try_flat(pp, msg, pretty_formula)
+    if !isnothing(flat1100)
+        write(pp, flat1100)
         return nothing
     else
         _dollar_dollar = msg
         if (_has_proto_field(_dollar_dollar, Symbol("conjunction")) && isempty(_get_oneof_field(_dollar_dollar, :conjunction).args))
-            _t1787 = _get_oneof_field(_dollar_dollar, :conjunction)
+            _t1795 = _get_oneof_field(_dollar_dollar, :conjunction)
         else
-            _t1787 = nothing
+            _t1795 = nothing
         end
-        deconstruct_result1094 = _t1787
-        if !isnothing(deconstruct_result1094)
-            unwrapped1095 = deconstruct_result1094
-            pretty_true(pp, unwrapped1095)
+        deconstruct_result1098 = _t1795
+        if !isnothing(deconstruct_result1098)
+            unwrapped1099 = deconstruct_result1098
+            pretty_true(pp, unwrapped1099)
         else
             _dollar_dollar = msg
             if (_has_proto_field(_dollar_dollar, Symbol("disjunction")) && isempty(_get_oneof_field(_dollar_dollar, :disjunction).args))
-                _t1788 = _get_oneof_field(_dollar_dollar, :disjunction)
+                _t1796 = _get_oneof_field(_dollar_dollar, :disjunction)
             else
-                _t1788 = nothing
+                _t1796 = nothing
             end
-            deconstruct_result1092 = _t1788
-            if !isnothing(deconstruct_result1092)
-                unwrapped1093 = deconstruct_result1092
-                pretty_false(pp, unwrapped1093)
+            deconstruct_result1096 = _t1796
+            if !isnothing(deconstruct_result1096)
+                unwrapped1097 = deconstruct_result1096
+                pretty_false(pp, unwrapped1097)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("exists"))
-                    _t1789 = _get_oneof_field(_dollar_dollar, :exists)
+                    _t1797 = _get_oneof_field(_dollar_dollar, :exists)
                 else
-                    _t1789 = nothing
+                    _t1797 = nothing
                 end
-                deconstruct_result1090 = _t1789
-                if !isnothing(deconstruct_result1090)
-                    unwrapped1091 = deconstruct_result1090
-                    pretty_exists(pp, unwrapped1091)
+                deconstruct_result1094 = _t1797
+                if !isnothing(deconstruct_result1094)
+                    unwrapped1095 = deconstruct_result1094
+                    pretty_exists(pp, unwrapped1095)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("reduce"))
-                        _t1790 = _get_oneof_field(_dollar_dollar, :reduce)
+                        _t1798 = _get_oneof_field(_dollar_dollar, :reduce)
                     else
-                        _t1790 = nothing
+                        _t1798 = nothing
                     end
-                    deconstruct_result1088 = _t1790
-                    if !isnothing(deconstruct_result1088)
-                        unwrapped1089 = deconstruct_result1088
-                        pretty_reduce(pp, unwrapped1089)
+                    deconstruct_result1092 = _t1798
+                    if !isnothing(deconstruct_result1092)
+                        unwrapped1093 = deconstruct_result1092
+                        pretty_reduce(pp, unwrapped1093)
                     else
                         _dollar_dollar = msg
                         if (_has_proto_field(_dollar_dollar, Symbol("conjunction")) && !isempty(_get_oneof_field(_dollar_dollar, :conjunction).args))
-                            _t1791 = _get_oneof_field(_dollar_dollar, :conjunction)
+                            _t1799 = _get_oneof_field(_dollar_dollar, :conjunction)
                         else
-                            _t1791 = nothing
+                            _t1799 = nothing
                         end
-                        deconstruct_result1086 = _t1791
-                        if !isnothing(deconstruct_result1086)
-                            unwrapped1087 = deconstruct_result1086
-                            pretty_conjunction(pp, unwrapped1087)
+                        deconstruct_result1090 = _t1799
+                        if !isnothing(deconstruct_result1090)
+                            unwrapped1091 = deconstruct_result1090
+                            pretty_conjunction(pp, unwrapped1091)
                         else
                             _dollar_dollar = msg
                             if (_has_proto_field(_dollar_dollar, Symbol("disjunction")) && !isempty(_get_oneof_field(_dollar_dollar, :disjunction).args))
-                                _t1792 = _get_oneof_field(_dollar_dollar, :disjunction)
+                                _t1800 = _get_oneof_field(_dollar_dollar, :disjunction)
                             else
-                                _t1792 = nothing
+                                _t1800 = nothing
                             end
-                            deconstruct_result1084 = _t1792
-                            if !isnothing(deconstruct_result1084)
-                                unwrapped1085 = deconstruct_result1084
-                                pretty_disjunction(pp, unwrapped1085)
+                            deconstruct_result1088 = _t1800
+                            if !isnothing(deconstruct_result1088)
+                                unwrapped1089 = deconstruct_result1088
+                                pretty_disjunction(pp, unwrapped1089)
                             else
                                 _dollar_dollar = msg
                                 if _has_proto_field(_dollar_dollar, Symbol("not"))
-                                    _t1793 = _get_oneof_field(_dollar_dollar, :not)
+                                    _t1801 = _get_oneof_field(_dollar_dollar, :not)
                                 else
-                                    _t1793 = nothing
+                                    _t1801 = nothing
                                 end
-                                deconstruct_result1082 = _t1793
-                                if !isnothing(deconstruct_result1082)
-                                    unwrapped1083 = deconstruct_result1082
-                                    pretty_not(pp, unwrapped1083)
+                                deconstruct_result1086 = _t1801
+                                if !isnothing(deconstruct_result1086)
+                                    unwrapped1087 = deconstruct_result1086
+                                    pretty_not(pp, unwrapped1087)
                                 else
                                     _dollar_dollar = msg
                                     if _has_proto_field(_dollar_dollar, Symbol("ffi"))
-                                        _t1794 = _get_oneof_field(_dollar_dollar, :ffi)
+                                        _t1802 = _get_oneof_field(_dollar_dollar, :ffi)
                                     else
-                                        _t1794 = nothing
+                                        _t1802 = nothing
                                     end
-                                    deconstruct_result1080 = _t1794
-                                    if !isnothing(deconstruct_result1080)
-                                        unwrapped1081 = deconstruct_result1080
-                                        pretty_ffi(pp, unwrapped1081)
+                                    deconstruct_result1084 = _t1802
+                                    if !isnothing(deconstruct_result1084)
+                                        unwrapped1085 = deconstruct_result1084
+                                        pretty_ffi(pp, unwrapped1085)
                                     else
                                         _dollar_dollar = msg
                                         if _has_proto_field(_dollar_dollar, Symbol("atom"))
-                                            _t1795 = _get_oneof_field(_dollar_dollar, :atom)
+                                            _t1803 = _get_oneof_field(_dollar_dollar, :atom)
                                         else
-                                            _t1795 = nothing
+                                            _t1803 = nothing
                                         end
-                                        deconstruct_result1078 = _t1795
-                                        if !isnothing(deconstruct_result1078)
-                                            unwrapped1079 = deconstruct_result1078
-                                            pretty_atom(pp, unwrapped1079)
+                                        deconstruct_result1082 = _t1803
+                                        if !isnothing(deconstruct_result1082)
+                                            unwrapped1083 = deconstruct_result1082
+                                            pretty_atom(pp, unwrapped1083)
                                         else
                                             _dollar_dollar = msg
                                             if _has_proto_field(_dollar_dollar, Symbol("pragma"))
-                                                _t1796 = _get_oneof_field(_dollar_dollar, :pragma)
+                                                _t1804 = _get_oneof_field(_dollar_dollar, :pragma)
                                             else
-                                                _t1796 = nothing
+                                                _t1804 = nothing
                                             end
-                                            deconstruct_result1076 = _t1796
-                                            if !isnothing(deconstruct_result1076)
-                                                unwrapped1077 = deconstruct_result1076
-                                                pretty_pragma(pp, unwrapped1077)
+                                            deconstruct_result1080 = _t1804
+                                            if !isnothing(deconstruct_result1080)
+                                                unwrapped1081 = deconstruct_result1080
+                                                pretty_pragma(pp, unwrapped1081)
                                             else
                                                 _dollar_dollar = msg
                                                 if _has_proto_field(_dollar_dollar, Symbol("primitive"))
-                                                    _t1797 = _get_oneof_field(_dollar_dollar, :primitive)
+                                                    _t1805 = _get_oneof_field(_dollar_dollar, :primitive)
                                                 else
-                                                    _t1797 = nothing
+                                                    _t1805 = nothing
                                                 end
-                                                deconstruct_result1074 = _t1797
-                                                if !isnothing(deconstruct_result1074)
-                                                    unwrapped1075 = deconstruct_result1074
-                                                    pretty_primitive(pp, unwrapped1075)
+                                                deconstruct_result1078 = _t1805
+                                                if !isnothing(deconstruct_result1078)
+                                                    unwrapped1079 = deconstruct_result1078
+                                                    pretty_primitive(pp, unwrapped1079)
                                                 else
                                                     _dollar_dollar = msg
                                                     if _has_proto_field(_dollar_dollar, Symbol("rel_atom"))
-                                                        _t1798 = _get_oneof_field(_dollar_dollar, :rel_atom)
+                                                        _t1806 = _get_oneof_field(_dollar_dollar, :rel_atom)
                                                     else
-                                                        _t1798 = nothing
+                                                        _t1806 = nothing
                                                     end
-                                                    deconstruct_result1072 = _t1798
-                                                    if !isnothing(deconstruct_result1072)
-                                                        unwrapped1073 = deconstruct_result1072
-                                                        pretty_rel_atom(pp, unwrapped1073)
+                                                    deconstruct_result1076 = _t1806
+                                                    if !isnothing(deconstruct_result1076)
+                                                        unwrapped1077 = deconstruct_result1076
+                                                        pretty_rel_atom(pp, unwrapped1077)
                                                     else
                                                         _dollar_dollar = msg
                                                         if _has_proto_field(_dollar_dollar, Symbol("cast"))
-                                                            _t1799 = _get_oneof_field(_dollar_dollar, :cast)
+                                                            _t1807 = _get_oneof_field(_dollar_dollar, :cast)
                                                         else
-                                                            _t1799 = nothing
+                                                            _t1807 = nothing
                                                         end
-                                                        deconstruct_result1070 = _t1799
-                                                        if !isnothing(deconstruct_result1070)
-                                                            unwrapped1071 = deconstruct_result1070
-                                                            pretty_cast(pp, unwrapped1071)
+                                                        deconstruct_result1074 = _t1807
+                                                        if !isnothing(deconstruct_result1074)
+                                                            unwrapped1075 = deconstruct_result1074
+                                                            pretty_cast(pp, unwrapped1075)
                                                         else
                                                             throw(ParseError("No matching rule for formula"))
                                                         end
@@ -1992,35 +1992,35 @@ function pretty_formula(pp::PrettyPrinter, msg::Proto.Formula)
 end
 
 function pretty_true(pp::PrettyPrinter, msg::Proto.Conjunction)
-    fields1097 = msg
+    fields1101 = msg
     write(pp, "(true)")
     return nothing
 end
 
 function pretty_false(pp::PrettyPrinter, msg::Proto.Disjunction)
-    fields1098 = msg
+    fields1102 = msg
     write(pp, "(false)")
     return nothing
 end
 
 function pretty_exists(pp::PrettyPrinter, msg::Proto.Exists)
-    flat1103 = try_flat(pp, msg, pretty_exists)
-    if !isnothing(flat1103)
-        write(pp, flat1103)
+    flat1107 = try_flat(pp, msg, pretty_exists)
+    if !isnothing(flat1107)
+        write(pp, flat1107)
         return nothing
     else
         _dollar_dollar = msg
-        _t1800 = deconstruct_bindings(pp, _dollar_dollar.body)
-        fields1099 = (_t1800, _dollar_dollar.body.value,)
-        unwrapped_fields1100 = fields1099
+        _t1808 = deconstruct_bindings(pp, _dollar_dollar.body)
+        fields1103 = (_t1808, _dollar_dollar.body.value,)
+        unwrapped_fields1104 = fields1103
         write(pp, "(exists")
         indent_sexp!(pp)
         newline(pp)
-        field1101 = unwrapped_fields1100[1]
-        pretty_bindings(pp, field1101)
+        field1105 = unwrapped_fields1104[1]
+        pretty_bindings(pp, field1105)
         newline(pp)
-        field1102 = unwrapped_fields1100[2]
-        pretty_formula(pp, field1102)
+        field1106 = unwrapped_fields1104[2]
+        pretty_formula(pp, field1106)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2028,25 +2028,25 @@ function pretty_exists(pp::PrettyPrinter, msg::Proto.Exists)
 end
 
 function pretty_reduce(pp::PrettyPrinter, msg::Proto.Reduce)
-    flat1109 = try_flat(pp, msg, pretty_reduce)
-    if !isnothing(flat1109)
-        write(pp, flat1109)
+    flat1113 = try_flat(pp, msg, pretty_reduce)
+    if !isnothing(flat1113)
+        write(pp, flat1113)
         return nothing
     else
         _dollar_dollar = msg
-        fields1104 = (_dollar_dollar.op, _dollar_dollar.body, _dollar_dollar.terms,)
-        unwrapped_fields1105 = fields1104
+        fields1108 = (_dollar_dollar.op, _dollar_dollar.body, _dollar_dollar.terms,)
+        unwrapped_fields1109 = fields1108
         write(pp, "(reduce")
         indent_sexp!(pp)
         newline(pp)
-        field1106 = unwrapped_fields1105[1]
-        pretty_abstraction(pp, field1106)
+        field1110 = unwrapped_fields1109[1]
+        pretty_abstraction(pp, field1110)
         newline(pp)
-        field1107 = unwrapped_fields1105[2]
-        pretty_abstraction(pp, field1107)
+        field1111 = unwrapped_fields1109[2]
+        pretty_abstraction(pp, field1111)
         newline(pp)
-        field1108 = unwrapped_fields1105[3]
-        pretty_terms(pp, field1108)
+        field1112 = unwrapped_fields1109[3]
+        pretty_terms(pp, field1112)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2054,22 +2054,22 @@ function pretty_reduce(pp::PrettyPrinter, msg::Proto.Reduce)
 end
 
 function pretty_terms(pp::PrettyPrinter, msg::Vector{Proto.Term})
-    flat1113 = try_flat(pp, msg, pretty_terms)
-    if !isnothing(flat1113)
-        write(pp, flat1113)
+    flat1117 = try_flat(pp, msg, pretty_terms)
+    if !isnothing(flat1117)
+        write(pp, flat1117)
         return nothing
     else
-        fields1110 = msg
+        fields1114 = msg
         write(pp, "(terms")
         indent_sexp!(pp)
-        if !isempty(fields1110)
+        if !isempty(fields1114)
             newline(pp)
-            for (i1801, elem1111) in enumerate(fields1110)
-                i1112 = i1801 - 1
-                if (i1112 > 0)
+            for (i1809, elem1115) in enumerate(fields1114)
+                i1116 = i1809 - 1
+                if (i1116 > 0)
                     newline(pp)
                 end
-                pretty_term(pp, elem1111)
+                pretty_term(pp, elem1115)
             end
         end
         dedent!(pp)
@@ -2079,32 +2079,32 @@ function pretty_terms(pp::PrettyPrinter, msg::Vector{Proto.Term})
 end
 
 function pretty_term(pp::PrettyPrinter, msg::Proto.Term)
-    flat1118 = try_flat(pp, msg, pretty_term)
-    if !isnothing(flat1118)
-        write(pp, flat1118)
+    flat1122 = try_flat(pp, msg, pretty_term)
+    if !isnothing(flat1122)
+        write(pp, flat1122)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("var"))
-            _t1802 = _get_oneof_field(_dollar_dollar, :var)
+            _t1810 = _get_oneof_field(_dollar_dollar, :var)
         else
-            _t1802 = nothing
+            _t1810 = nothing
         end
-        deconstruct_result1116 = _t1802
-        if !isnothing(deconstruct_result1116)
-            unwrapped1117 = deconstruct_result1116
-            pretty_var(pp, unwrapped1117)
+        deconstruct_result1120 = _t1810
+        if !isnothing(deconstruct_result1120)
+            unwrapped1121 = deconstruct_result1120
+            pretty_var(pp, unwrapped1121)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("constant"))
-                _t1803 = _get_oneof_field(_dollar_dollar, :constant)
+                _t1811 = _get_oneof_field(_dollar_dollar, :constant)
             else
-                _t1803 = nothing
+                _t1811 = nothing
             end
-            deconstruct_result1114 = _t1803
-            if !isnothing(deconstruct_result1114)
-                unwrapped1115 = deconstruct_result1114
-                pretty_value(pp, unwrapped1115)
+            deconstruct_result1118 = _t1811
+            if !isnothing(deconstruct_result1118)
+                unwrapped1119 = deconstruct_result1118
+                pretty_value(pp, unwrapped1119)
             else
                 throw(ParseError("No matching rule for term"))
             end
@@ -2114,158 +2114,158 @@ function pretty_term(pp::PrettyPrinter, msg::Proto.Term)
 end
 
 function pretty_var(pp::PrettyPrinter, msg::Proto.Var)
-    flat1121 = try_flat(pp, msg, pretty_var)
-    if !isnothing(flat1121)
-        write(pp, flat1121)
+    flat1125 = try_flat(pp, msg, pretty_var)
+    if !isnothing(flat1125)
+        write(pp, flat1125)
         return nothing
     else
         _dollar_dollar = msg
-        fields1119 = _dollar_dollar.name
-        unwrapped_fields1120 = fields1119
-        write(pp, unwrapped_fields1120)
+        fields1123 = _dollar_dollar.name
+        unwrapped_fields1124 = fields1123
+        write(pp, unwrapped_fields1124)
     end
     return nothing
 end
 
 function pretty_value(pp::PrettyPrinter, msg::Proto.Value)
-    flat1147 = try_flat(pp, msg, pretty_value)
-    if !isnothing(flat1147)
-        write(pp, flat1147)
+    flat1151 = try_flat(pp, msg, pretty_value)
+    if !isnothing(flat1151)
+        write(pp, flat1151)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("date_value"))
-            _t1804 = _get_oneof_field(_dollar_dollar, :date_value)
+            _t1812 = _get_oneof_field(_dollar_dollar, :date_value)
         else
-            _t1804 = nothing
+            _t1812 = nothing
         end
-        deconstruct_result1145 = _t1804
-        if !isnothing(deconstruct_result1145)
-            unwrapped1146 = deconstruct_result1145
-            pretty_date(pp, unwrapped1146)
+        deconstruct_result1149 = _t1812
+        if !isnothing(deconstruct_result1149)
+            unwrapped1150 = deconstruct_result1149
+            pretty_date(pp, unwrapped1150)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("datetime_value"))
-                _t1805 = _get_oneof_field(_dollar_dollar, :datetime_value)
+                _t1813 = _get_oneof_field(_dollar_dollar, :datetime_value)
             else
-                _t1805 = nothing
+                _t1813 = nothing
             end
-            deconstruct_result1143 = _t1805
-            if !isnothing(deconstruct_result1143)
-                unwrapped1144 = deconstruct_result1143
-                pretty_datetime(pp, unwrapped1144)
+            deconstruct_result1147 = _t1813
+            if !isnothing(deconstruct_result1147)
+                unwrapped1148 = deconstruct_result1147
+                pretty_datetime(pp, unwrapped1148)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("string_value"))
-                    _t1806 = _get_oneof_field(_dollar_dollar, :string_value)
+                    _t1814 = _get_oneof_field(_dollar_dollar, :string_value)
                 else
-                    _t1806 = nothing
+                    _t1814 = nothing
                 end
-                deconstruct_result1141 = _t1806
-                if !isnothing(deconstruct_result1141)
-                    unwrapped1142 = deconstruct_result1141
-                    write(pp, format_string(pp, unwrapped1142))
+                deconstruct_result1145 = _t1814
+                if !isnothing(deconstruct_result1145)
+                    unwrapped1146 = deconstruct_result1145
+                    write(pp, format_string(pp, unwrapped1146))
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("int32_value"))
-                        _t1807 = _get_oneof_field(_dollar_dollar, :int32_value)
+                        _t1815 = _get_oneof_field(_dollar_dollar, :int32_value)
                     else
-                        _t1807 = nothing
+                        _t1815 = nothing
                     end
-                    deconstruct_result1139 = _t1807
-                    if !isnothing(deconstruct_result1139)
-                        unwrapped1140 = deconstruct_result1139
-                        write(pp, format_int32(pp, unwrapped1140))
+                    deconstruct_result1143 = _t1815
+                    if !isnothing(deconstruct_result1143)
+                        unwrapped1144 = deconstruct_result1143
+                        write(pp, format_int32(pp, unwrapped1144))
                     else
                         _dollar_dollar = msg
                         if _has_proto_field(_dollar_dollar, Symbol("int_value"))
-                            _t1808 = _get_oneof_field(_dollar_dollar, :int_value)
+                            _t1816 = _get_oneof_field(_dollar_dollar, :int_value)
                         else
-                            _t1808 = nothing
+                            _t1816 = nothing
                         end
-                        deconstruct_result1137 = _t1808
-                        if !isnothing(deconstruct_result1137)
-                            unwrapped1138 = deconstruct_result1137
-                            write(pp, format_int(pp, unwrapped1138))
+                        deconstruct_result1141 = _t1816
+                        if !isnothing(deconstruct_result1141)
+                            unwrapped1142 = deconstruct_result1141
+                            write(pp, format_int(pp, unwrapped1142))
                         else
                             _dollar_dollar = msg
                             if _has_proto_field(_dollar_dollar, Symbol("float32_value"))
-                                _t1809 = _get_oneof_field(_dollar_dollar, :float32_value)
+                                _t1817 = _get_oneof_field(_dollar_dollar, :float32_value)
                             else
-                                _t1809 = nothing
+                                _t1817 = nothing
                             end
-                            deconstruct_result1135 = _t1809
-                            if !isnothing(deconstruct_result1135)
-                                unwrapped1136 = deconstruct_result1135
-                                write(pp, format_float32(pp, unwrapped1136))
+                            deconstruct_result1139 = _t1817
+                            if !isnothing(deconstruct_result1139)
+                                unwrapped1140 = deconstruct_result1139
+                                write(pp, format_float32(pp, unwrapped1140))
                             else
                                 _dollar_dollar = msg
                                 if _has_proto_field(_dollar_dollar, Symbol("float_value"))
-                                    _t1810 = _get_oneof_field(_dollar_dollar, :float_value)
+                                    _t1818 = _get_oneof_field(_dollar_dollar, :float_value)
                                 else
-                                    _t1810 = nothing
+                                    _t1818 = nothing
                                 end
-                                deconstruct_result1133 = _t1810
-                                if !isnothing(deconstruct_result1133)
-                                    unwrapped1134 = deconstruct_result1133
-                                    write(pp, format_float(pp, unwrapped1134))
+                                deconstruct_result1137 = _t1818
+                                if !isnothing(deconstruct_result1137)
+                                    unwrapped1138 = deconstruct_result1137
+                                    write(pp, format_float(pp, unwrapped1138))
                                 else
                                     _dollar_dollar = msg
                                     if _has_proto_field(_dollar_dollar, Symbol("uint32_value"))
-                                        _t1811 = _get_oneof_field(_dollar_dollar, :uint32_value)
+                                        _t1819 = _get_oneof_field(_dollar_dollar, :uint32_value)
                                     else
-                                        _t1811 = nothing
+                                        _t1819 = nothing
                                     end
-                                    deconstruct_result1131 = _t1811
-                                    if !isnothing(deconstruct_result1131)
-                                        unwrapped1132 = deconstruct_result1131
-                                        write(pp, format_uint32(pp, unwrapped1132))
+                                    deconstruct_result1135 = _t1819
+                                    if !isnothing(deconstruct_result1135)
+                                        unwrapped1136 = deconstruct_result1135
+                                        write(pp, format_uint32(pp, unwrapped1136))
                                     else
                                         _dollar_dollar = msg
                                         if _has_proto_field(_dollar_dollar, Symbol("uint128_value"))
-                                            _t1812 = _get_oneof_field(_dollar_dollar, :uint128_value)
+                                            _t1820 = _get_oneof_field(_dollar_dollar, :uint128_value)
                                         else
-                                            _t1812 = nothing
+                                            _t1820 = nothing
                                         end
-                                        deconstruct_result1129 = _t1812
-                                        if !isnothing(deconstruct_result1129)
-                                            unwrapped1130 = deconstruct_result1129
-                                            write(pp, format_uint128(pp, unwrapped1130))
+                                        deconstruct_result1133 = _t1820
+                                        if !isnothing(deconstruct_result1133)
+                                            unwrapped1134 = deconstruct_result1133
+                                            write(pp, format_uint128(pp, unwrapped1134))
                                         else
                                             _dollar_dollar = msg
                                             if _has_proto_field(_dollar_dollar, Symbol("int128_value"))
-                                                _t1813 = _get_oneof_field(_dollar_dollar, :int128_value)
+                                                _t1821 = _get_oneof_field(_dollar_dollar, :int128_value)
                                             else
-                                                _t1813 = nothing
+                                                _t1821 = nothing
                                             end
-                                            deconstruct_result1127 = _t1813
-                                            if !isnothing(deconstruct_result1127)
-                                                unwrapped1128 = deconstruct_result1127
-                                                write(pp, format_int128(pp, unwrapped1128))
+                                            deconstruct_result1131 = _t1821
+                                            if !isnothing(deconstruct_result1131)
+                                                unwrapped1132 = deconstruct_result1131
+                                                write(pp, format_int128(pp, unwrapped1132))
                                             else
                                                 _dollar_dollar = msg
                                                 if _has_proto_field(_dollar_dollar, Symbol("decimal_value"))
-                                                    _t1814 = _get_oneof_field(_dollar_dollar, :decimal_value)
+                                                    _t1822 = _get_oneof_field(_dollar_dollar, :decimal_value)
                                                 else
-                                                    _t1814 = nothing
+                                                    _t1822 = nothing
                                                 end
-                                                deconstruct_result1125 = _t1814
-                                                if !isnothing(deconstruct_result1125)
-                                                    unwrapped1126 = deconstruct_result1125
-                                                    write(pp, format_decimal(pp, unwrapped1126))
+                                                deconstruct_result1129 = _t1822
+                                                if !isnothing(deconstruct_result1129)
+                                                    unwrapped1130 = deconstruct_result1129
+                                                    write(pp, format_decimal(pp, unwrapped1130))
                                                 else
                                                     _dollar_dollar = msg
                                                     if _has_proto_field(_dollar_dollar, Symbol("boolean_value"))
-                                                        _t1815 = _get_oneof_field(_dollar_dollar, :boolean_value)
+                                                        _t1823 = _get_oneof_field(_dollar_dollar, :boolean_value)
                                                     else
-                                                        _t1815 = nothing
+                                                        _t1823 = nothing
                                                     end
-                                                    deconstruct_result1123 = _t1815
-                                                    if !isnothing(deconstruct_result1123)
-                                                        unwrapped1124 = deconstruct_result1123
-                                                        pretty_boolean_value(pp, unwrapped1124)
+                                                    deconstruct_result1127 = _t1823
+                                                    if !isnothing(deconstruct_result1127)
+                                                        unwrapped1128 = deconstruct_result1127
+                                                        pretty_boolean_value(pp, unwrapped1128)
                                                     else
-                                                        fields1122 = msg
+                                                        fields1126 = msg
                                                         write(pp, "missing")
                                                     end
                                                 end
@@ -2284,25 +2284,25 @@ function pretty_value(pp::PrettyPrinter, msg::Proto.Value)
 end
 
 function pretty_date(pp::PrettyPrinter, msg::Proto.DateValue)
-    flat1153 = try_flat(pp, msg, pretty_date)
-    if !isnothing(flat1153)
-        write(pp, flat1153)
+    flat1157 = try_flat(pp, msg, pretty_date)
+    if !isnothing(flat1157)
+        write(pp, flat1157)
         return nothing
     else
         _dollar_dollar = msg
-        fields1148 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day),)
-        unwrapped_fields1149 = fields1148
+        fields1152 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day),)
+        unwrapped_fields1153 = fields1152
         write(pp, "(date")
         indent_sexp!(pp)
         newline(pp)
-        field1150 = unwrapped_fields1149[1]
-        write(pp, format_int(pp, field1150))
+        field1154 = unwrapped_fields1153[1]
+        write(pp, format_int(pp, field1154))
         newline(pp)
-        field1151 = unwrapped_fields1149[2]
-        write(pp, format_int(pp, field1151))
+        field1155 = unwrapped_fields1153[2]
+        write(pp, format_int(pp, field1155))
         newline(pp)
-        field1152 = unwrapped_fields1149[3]
-        write(pp, format_int(pp, field1152))
+        field1156 = unwrapped_fields1153[3]
+        write(pp, format_int(pp, field1156))
         dedent!(pp)
         write(pp, ")")
     end
@@ -2310,39 +2310,39 @@ function pretty_date(pp::PrettyPrinter, msg::Proto.DateValue)
 end
 
 function pretty_datetime(pp::PrettyPrinter, msg::Proto.DateTimeValue)
-    flat1164 = try_flat(pp, msg, pretty_datetime)
-    if !isnothing(flat1164)
-        write(pp, flat1164)
+    flat1168 = try_flat(pp, msg, pretty_datetime)
+    if !isnothing(flat1168)
+        write(pp, flat1168)
         return nothing
     else
         _dollar_dollar = msg
-        fields1154 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day), Int64(_dollar_dollar.hour), Int64(_dollar_dollar.minute), Int64(_dollar_dollar.second), Int64(_dollar_dollar.microsecond),)
-        unwrapped_fields1155 = fields1154
+        fields1158 = (Int64(_dollar_dollar.year), Int64(_dollar_dollar.month), Int64(_dollar_dollar.day), Int64(_dollar_dollar.hour), Int64(_dollar_dollar.minute), Int64(_dollar_dollar.second), Int64(_dollar_dollar.microsecond),)
+        unwrapped_fields1159 = fields1158
         write(pp, "(datetime")
         indent_sexp!(pp)
         newline(pp)
-        field1156 = unwrapped_fields1155[1]
-        write(pp, format_int(pp, field1156))
-        newline(pp)
-        field1157 = unwrapped_fields1155[2]
-        write(pp, format_int(pp, field1157))
-        newline(pp)
-        field1158 = unwrapped_fields1155[3]
-        write(pp, format_int(pp, field1158))
-        newline(pp)
-        field1159 = unwrapped_fields1155[4]
-        write(pp, format_int(pp, field1159))
-        newline(pp)
-        field1160 = unwrapped_fields1155[5]
+        field1160 = unwrapped_fields1159[1]
         write(pp, format_int(pp, field1160))
         newline(pp)
-        field1161 = unwrapped_fields1155[6]
+        field1161 = unwrapped_fields1159[2]
         write(pp, format_int(pp, field1161))
-        field1162 = unwrapped_fields1155[7]
-        if !isnothing(field1162)
+        newline(pp)
+        field1162 = unwrapped_fields1159[3]
+        write(pp, format_int(pp, field1162))
+        newline(pp)
+        field1163 = unwrapped_fields1159[4]
+        write(pp, format_int(pp, field1163))
+        newline(pp)
+        field1164 = unwrapped_fields1159[5]
+        write(pp, format_int(pp, field1164))
+        newline(pp)
+        field1165 = unwrapped_fields1159[6]
+        write(pp, format_int(pp, field1165))
+        field1166 = unwrapped_fields1159[7]
+        if !isnothing(field1166)
             newline(pp)
-            opt_val1163 = field1162
-            write(pp, format_int(pp, opt_val1163))
+            opt_val1167 = field1166
+            write(pp, format_int(pp, opt_val1167))
         end
         dedent!(pp)
         write(pp, ")")
@@ -2351,24 +2351,24 @@ function pretty_datetime(pp::PrettyPrinter, msg::Proto.DateTimeValue)
 end
 
 function pretty_conjunction(pp::PrettyPrinter, msg::Proto.Conjunction)
-    flat1169 = try_flat(pp, msg, pretty_conjunction)
-    if !isnothing(flat1169)
-        write(pp, flat1169)
+    flat1173 = try_flat(pp, msg, pretty_conjunction)
+    if !isnothing(flat1173)
+        write(pp, flat1173)
         return nothing
     else
         _dollar_dollar = msg
-        fields1165 = _dollar_dollar.args
-        unwrapped_fields1166 = fields1165
+        fields1169 = _dollar_dollar.args
+        unwrapped_fields1170 = fields1169
         write(pp, "(and")
         indent_sexp!(pp)
-        if !isempty(unwrapped_fields1166)
+        if !isempty(unwrapped_fields1170)
             newline(pp)
-            for (i1816, elem1167) in enumerate(unwrapped_fields1166)
-                i1168 = i1816 - 1
-                if (i1168 > 0)
+            for (i1824, elem1171) in enumerate(unwrapped_fields1170)
+                i1172 = i1824 - 1
+                if (i1172 > 0)
                     newline(pp)
                 end
-                pretty_formula(pp, elem1167)
+                pretty_formula(pp, elem1171)
             end
         end
         dedent!(pp)
@@ -2378,24 +2378,24 @@ function pretty_conjunction(pp::PrettyPrinter, msg::Proto.Conjunction)
 end
 
 function pretty_disjunction(pp::PrettyPrinter, msg::Proto.Disjunction)
-    flat1174 = try_flat(pp, msg, pretty_disjunction)
-    if !isnothing(flat1174)
-        write(pp, flat1174)
+    flat1178 = try_flat(pp, msg, pretty_disjunction)
+    if !isnothing(flat1178)
+        write(pp, flat1178)
         return nothing
     else
         _dollar_dollar = msg
-        fields1170 = _dollar_dollar.args
-        unwrapped_fields1171 = fields1170
+        fields1174 = _dollar_dollar.args
+        unwrapped_fields1175 = fields1174
         write(pp, "(or")
         indent_sexp!(pp)
-        if !isempty(unwrapped_fields1171)
+        if !isempty(unwrapped_fields1175)
             newline(pp)
-            for (i1817, elem1172) in enumerate(unwrapped_fields1171)
-                i1173 = i1817 - 1
-                if (i1173 > 0)
+            for (i1825, elem1176) in enumerate(unwrapped_fields1175)
+                i1177 = i1825 - 1
+                if (i1177 > 0)
                     newline(pp)
                 end
-                pretty_formula(pp, elem1172)
+                pretty_formula(pp, elem1176)
             end
         end
         dedent!(pp)
@@ -2405,18 +2405,18 @@ function pretty_disjunction(pp::PrettyPrinter, msg::Proto.Disjunction)
 end
 
 function pretty_not(pp::PrettyPrinter, msg::Proto.Not)
-    flat1177 = try_flat(pp, msg, pretty_not)
-    if !isnothing(flat1177)
-        write(pp, flat1177)
+    flat1181 = try_flat(pp, msg, pretty_not)
+    if !isnothing(flat1181)
+        write(pp, flat1181)
         return nothing
     else
         _dollar_dollar = msg
-        fields1175 = _dollar_dollar.arg
-        unwrapped_fields1176 = fields1175
+        fields1179 = _dollar_dollar.arg
+        unwrapped_fields1180 = fields1179
         write(pp, "(not")
         indent_sexp!(pp)
         newline(pp)
-        pretty_formula(pp, unwrapped_fields1176)
+        pretty_formula(pp, unwrapped_fields1180)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2424,25 +2424,25 @@ function pretty_not(pp::PrettyPrinter, msg::Proto.Not)
 end
 
 function pretty_ffi(pp::PrettyPrinter, msg::Proto.FFI)
-    flat1183 = try_flat(pp, msg, pretty_ffi)
-    if !isnothing(flat1183)
-        write(pp, flat1183)
+    flat1187 = try_flat(pp, msg, pretty_ffi)
+    if !isnothing(flat1187)
+        write(pp, flat1187)
         return nothing
     else
         _dollar_dollar = msg
-        fields1178 = (_dollar_dollar.name, _dollar_dollar.args, _dollar_dollar.terms,)
-        unwrapped_fields1179 = fields1178
+        fields1182 = (_dollar_dollar.name, _dollar_dollar.args, _dollar_dollar.terms,)
+        unwrapped_fields1183 = fields1182
         write(pp, "(ffi")
         indent_sexp!(pp)
         newline(pp)
-        field1180 = unwrapped_fields1179[1]
-        pretty_name(pp, field1180)
+        field1184 = unwrapped_fields1183[1]
+        pretty_name(pp, field1184)
         newline(pp)
-        field1181 = unwrapped_fields1179[2]
-        pretty_ffi_args(pp, field1181)
+        field1185 = unwrapped_fields1183[2]
+        pretty_ffi_args(pp, field1185)
         newline(pp)
-        field1182 = unwrapped_fields1179[3]
-        pretty_terms(pp, field1182)
+        field1186 = unwrapped_fields1183[3]
+        pretty_terms(pp, field1186)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2450,35 +2450,35 @@ function pretty_ffi(pp::PrettyPrinter, msg::Proto.FFI)
 end
 
 function pretty_name(pp::PrettyPrinter, msg::String)
-    flat1185 = try_flat(pp, msg, pretty_name)
-    if !isnothing(flat1185)
-        write(pp, flat1185)
+    flat1189 = try_flat(pp, msg, pretty_name)
+    if !isnothing(flat1189)
+        write(pp, flat1189)
         return nothing
     else
-        fields1184 = msg
+        fields1188 = msg
         write(pp, ":")
-        write(pp, fields1184)
+        write(pp, fields1188)
     end
     return nothing
 end
 
 function pretty_ffi_args(pp::PrettyPrinter, msg::Vector{Proto.Abstraction})
-    flat1189 = try_flat(pp, msg, pretty_ffi_args)
-    if !isnothing(flat1189)
-        write(pp, flat1189)
+    flat1193 = try_flat(pp, msg, pretty_ffi_args)
+    if !isnothing(flat1193)
+        write(pp, flat1193)
         return nothing
     else
-        fields1186 = msg
+        fields1190 = msg
         write(pp, "(args")
         indent_sexp!(pp)
-        if !isempty(fields1186)
+        if !isempty(fields1190)
             newline(pp)
-            for (i1818, elem1187) in enumerate(fields1186)
-                i1188 = i1818 - 1
-                if (i1188 > 0)
+            for (i1826, elem1191) in enumerate(fields1190)
+                i1192 = i1826 - 1
+                if (i1192 > 0)
                     newline(pp)
                 end
-                pretty_abstraction(pp, elem1187)
+                pretty_abstraction(pp, elem1191)
             end
         end
         dedent!(pp)
@@ -2488,28 +2488,28 @@ function pretty_ffi_args(pp::PrettyPrinter, msg::Vector{Proto.Abstraction})
 end
 
 function pretty_atom(pp::PrettyPrinter, msg::Proto.Atom)
-    flat1196 = try_flat(pp, msg, pretty_atom)
-    if !isnothing(flat1196)
-        write(pp, flat1196)
+    flat1200 = try_flat(pp, msg, pretty_atom)
+    if !isnothing(flat1200)
+        write(pp, flat1200)
         return nothing
     else
         _dollar_dollar = msg
-        fields1190 = (_dollar_dollar.name, _dollar_dollar.terms,)
-        unwrapped_fields1191 = fields1190
+        fields1194 = (_dollar_dollar.name, _dollar_dollar.terms,)
+        unwrapped_fields1195 = fields1194
         write(pp, "(atom")
         indent_sexp!(pp)
         newline(pp)
-        field1192 = unwrapped_fields1191[1]
-        pretty_relation_id(pp, field1192)
-        field1193 = unwrapped_fields1191[2]
-        if !isempty(field1193)
+        field1196 = unwrapped_fields1195[1]
+        pretty_relation_id(pp, field1196)
+        field1197 = unwrapped_fields1195[2]
+        if !isempty(field1197)
             newline(pp)
-            for (i1819, elem1194) in enumerate(field1193)
-                i1195 = i1819 - 1
-                if (i1195 > 0)
+            for (i1827, elem1198) in enumerate(field1197)
+                i1199 = i1827 - 1
+                if (i1199 > 0)
                     newline(pp)
                 end
-                pretty_term(pp, elem1194)
+                pretty_term(pp, elem1198)
             end
         end
         dedent!(pp)
@@ -2519,28 +2519,28 @@ function pretty_atom(pp::PrettyPrinter, msg::Proto.Atom)
 end
 
 function pretty_pragma(pp::PrettyPrinter, msg::Proto.Pragma)
-    flat1203 = try_flat(pp, msg, pretty_pragma)
-    if !isnothing(flat1203)
-        write(pp, flat1203)
+    flat1207 = try_flat(pp, msg, pretty_pragma)
+    if !isnothing(flat1207)
+        write(pp, flat1207)
         return nothing
     else
         _dollar_dollar = msg
-        fields1197 = (_dollar_dollar.name, _dollar_dollar.terms,)
-        unwrapped_fields1198 = fields1197
+        fields1201 = (_dollar_dollar.name, _dollar_dollar.terms,)
+        unwrapped_fields1202 = fields1201
         write(pp, "(pragma")
         indent_sexp!(pp)
         newline(pp)
-        field1199 = unwrapped_fields1198[1]
-        pretty_name(pp, field1199)
-        field1200 = unwrapped_fields1198[2]
-        if !isempty(field1200)
+        field1203 = unwrapped_fields1202[1]
+        pretty_name(pp, field1203)
+        field1204 = unwrapped_fields1202[2]
+        if !isempty(field1204)
             newline(pp)
-            for (i1820, elem1201) in enumerate(field1200)
-                i1202 = i1820 - 1
-                if (i1202 > 0)
+            for (i1828, elem1205) in enumerate(field1204)
+                i1206 = i1828 - 1
+                if (i1206 > 0)
                     newline(pp)
                 end
-                pretty_term(pp, elem1201)
+                pretty_term(pp, elem1205)
             end
         end
         dedent!(pp)
@@ -2550,118 +2550,118 @@ function pretty_pragma(pp::PrettyPrinter, msg::Proto.Pragma)
 end
 
 function pretty_primitive(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1219 = try_flat(pp, msg, pretty_primitive)
-    if !isnothing(flat1219)
-        write(pp, flat1219)
+    flat1223 = try_flat(pp, msg, pretty_primitive)
+    if !isnothing(flat1223)
+        write(pp, flat1223)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_eq"
-            _t1821 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1829 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1821 = nothing
+            _t1829 = nothing
         end
-        guard_result1218 = _t1821
-        if !isnothing(guard_result1218)
+        guard_result1222 = _t1829
+        if !isnothing(guard_result1222)
             pretty_eq(pp, msg)
         else
             _dollar_dollar = msg
             if _dollar_dollar.name == "rel_primitive_lt_monotype"
-                _t1822 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+                _t1830 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
             else
-                _t1822 = nothing
+                _t1830 = nothing
             end
-            guard_result1217 = _t1822
-            if !isnothing(guard_result1217)
+            guard_result1221 = _t1830
+            if !isnothing(guard_result1221)
                 pretty_lt(pp, msg)
             else
                 _dollar_dollar = msg
                 if _dollar_dollar.name == "rel_primitive_lt_eq_monotype"
-                    _t1823 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+                    _t1831 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
                 else
-                    _t1823 = nothing
+                    _t1831 = nothing
                 end
-                guard_result1216 = _t1823
-                if !isnothing(guard_result1216)
+                guard_result1220 = _t1831
+                if !isnothing(guard_result1220)
                     pretty_lt_eq(pp, msg)
                 else
                     _dollar_dollar = msg
                     if _dollar_dollar.name == "rel_primitive_gt_monotype"
-                        _t1824 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+                        _t1832 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
                     else
-                        _t1824 = nothing
+                        _t1832 = nothing
                     end
-                    guard_result1215 = _t1824
-                    if !isnothing(guard_result1215)
+                    guard_result1219 = _t1832
+                    if !isnothing(guard_result1219)
                         pretty_gt(pp, msg)
                     else
                         _dollar_dollar = msg
                         if _dollar_dollar.name == "rel_primitive_gt_eq_monotype"
-                            _t1825 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+                            _t1833 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
                         else
-                            _t1825 = nothing
+                            _t1833 = nothing
                         end
-                        guard_result1214 = _t1825
-                        if !isnothing(guard_result1214)
+                        guard_result1218 = _t1833
+                        if !isnothing(guard_result1218)
                             pretty_gt_eq(pp, msg)
                         else
                             _dollar_dollar = msg
                             if _dollar_dollar.name == "rel_primitive_add_monotype"
-                                _t1826 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+                                _t1834 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
                             else
-                                _t1826 = nothing
+                                _t1834 = nothing
                             end
-                            guard_result1213 = _t1826
-                            if !isnothing(guard_result1213)
+                            guard_result1217 = _t1834
+                            if !isnothing(guard_result1217)
                                 pretty_add(pp, msg)
                             else
                                 _dollar_dollar = msg
                                 if _dollar_dollar.name == "rel_primitive_subtract_monotype"
-                                    _t1827 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+                                    _t1835 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
                                 else
-                                    _t1827 = nothing
+                                    _t1835 = nothing
                                 end
-                                guard_result1212 = _t1827
-                                if !isnothing(guard_result1212)
+                                guard_result1216 = _t1835
+                                if !isnothing(guard_result1216)
                                     pretty_minus(pp, msg)
                                 else
                                     _dollar_dollar = msg
                                     if _dollar_dollar.name == "rel_primitive_multiply_monotype"
-                                        _t1828 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+                                        _t1836 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
                                     else
-                                        _t1828 = nothing
+                                        _t1836 = nothing
                                     end
-                                    guard_result1211 = _t1828
-                                    if !isnothing(guard_result1211)
+                                    guard_result1215 = _t1836
+                                    if !isnothing(guard_result1215)
                                         pretty_multiply(pp, msg)
                                     else
                                         _dollar_dollar = msg
                                         if _dollar_dollar.name == "rel_primitive_divide_monotype"
-                                            _t1829 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+                                            _t1837 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
                                         else
-                                            _t1829 = nothing
+                                            _t1837 = nothing
                                         end
-                                        guard_result1210 = _t1829
-                                        if !isnothing(guard_result1210)
+                                        guard_result1214 = _t1837
+                                        if !isnothing(guard_result1214)
                                             pretty_divide(pp, msg)
                                         else
                                             _dollar_dollar = msg
-                                            fields1204 = (_dollar_dollar.name, _dollar_dollar.terms,)
-                                            unwrapped_fields1205 = fields1204
+                                            fields1208 = (_dollar_dollar.name, _dollar_dollar.terms,)
+                                            unwrapped_fields1209 = fields1208
                                             write(pp, "(primitive")
                                             indent_sexp!(pp)
                                             newline(pp)
-                                            field1206 = unwrapped_fields1205[1]
-                                            pretty_name(pp, field1206)
-                                            field1207 = unwrapped_fields1205[2]
-                                            if !isempty(field1207)
+                                            field1210 = unwrapped_fields1209[1]
+                                            pretty_name(pp, field1210)
+                                            field1211 = unwrapped_fields1209[2]
+                                            if !isempty(field1211)
                                                 newline(pp)
-                                                for (i1830, elem1208) in enumerate(field1207)
-                                                    i1209 = i1830 - 1
-                                                    if (i1209 > 0)
+                                                for (i1838, elem1212) in enumerate(field1211)
+                                                    i1213 = i1838 - 1
+                                                    if (i1213 > 0)
                                                         newline(pp)
                                                     end
-                                                    pretty_rel_term(pp, elem1208)
+                                                    pretty_rel_term(pp, elem1212)
                                                 end
                                             end
                                             dedent!(pp)
@@ -2680,27 +2680,27 @@ function pretty_primitive(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_eq(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1224 = try_flat(pp, msg, pretty_eq)
-    if !isnothing(flat1224)
-        write(pp, flat1224)
+    flat1228 = try_flat(pp, msg, pretty_eq)
+    if !isnothing(flat1228)
+        write(pp, flat1228)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_eq"
-            _t1831 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1839 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1831 = nothing
+            _t1839 = nothing
         end
-        fields1220 = _t1831
-        unwrapped_fields1221 = fields1220
+        fields1224 = _t1839
+        unwrapped_fields1225 = fields1224
         write(pp, "(=")
         indent_sexp!(pp)
         newline(pp)
-        field1222 = unwrapped_fields1221[1]
-        pretty_term(pp, field1222)
+        field1226 = unwrapped_fields1225[1]
+        pretty_term(pp, field1226)
         newline(pp)
-        field1223 = unwrapped_fields1221[2]
-        pretty_term(pp, field1223)
+        field1227 = unwrapped_fields1225[2]
+        pretty_term(pp, field1227)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2708,27 +2708,27 @@ function pretty_eq(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_lt(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1229 = try_flat(pp, msg, pretty_lt)
-    if !isnothing(flat1229)
-        write(pp, flat1229)
+    flat1233 = try_flat(pp, msg, pretty_lt)
+    if !isnothing(flat1233)
+        write(pp, flat1233)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_lt_monotype"
-            _t1832 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1840 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1832 = nothing
+            _t1840 = nothing
         end
-        fields1225 = _t1832
-        unwrapped_fields1226 = fields1225
+        fields1229 = _t1840
+        unwrapped_fields1230 = fields1229
         write(pp, "(<")
         indent_sexp!(pp)
         newline(pp)
-        field1227 = unwrapped_fields1226[1]
-        pretty_term(pp, field1227)
+        field1231 = unwrapped_fields1230[1]
+        pretty_term(pp, field1231)
         newline(pp)
-        field1228 = unwrapped_fields1226[2]
-        pretty_term(pp, field1228)
+        field1232 = unwrapped_fields1230[2]
+        pretty_term(pp, field1232)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2736,27 +2736,27 @@ function pretty_lt(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_lt_eq(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1234 = try_flat(pp, msg, pretty_lt_eq)
-    if !isnothing(flat1234)
-        write(pp, flat1234)
+    flat1238 = try_flat(pp, msg, pretty_lt_eq)
+    if !isnothing(flat1238)
+        write(pp, flat1238)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_lt_eq_monotype"
-            _t1833 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1841 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1833 = nothing
+            _t1841 = nothing
         end
-        fields1230 = _t1833
-        unwrapped_fields1231 = fields1230
+        fields1234 = _t1841
+        unwrapped_fields1235 = fields1234
         write(pp, "(<=")
         indent_sexp!(pp)
         newline(pp)
-        field1232 = unwrapped_fields1231[1]
-        pretty_term(pp, field1232)
+        field1236 = unwrapped_fields1235[1]
+        pretty_term(pp, field1236)
         newline(pp)
-        field1233 = unwrapped_fields1231[2]
-        pretty_term(pp, field1233)
+        field1237 = unwrapped_fields1235[2]
+        pretty_term(pp, field1237)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2764,27 +2764,27 @@ function pretty_lt_eq(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_gt(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1239 = try_flat(pp, msg, pretty_gt)
-    if !isnothing(flat1239)
-        write(pp, flat1239)
+    flat1243 = try_flat(pp, msg, pretty_gt)
+    if !isnothing(flat1243)
+        write(pp, flat1243)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_gt_monotype"
-            _t1834 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1842 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1834 = nothing
+            _t1842 = nothing
         end
-        fields1235 = _t1834
-        unwrapped_fields1236 = fields1235
+        fields1239 = _t1842
+        unwrapped_fields1240 = fields1239
         write(pp, "(>")
         indent_sexp!(pp)
         newline(pp)
-        field1237 = unwrapped_fields1236[1]
-        pretty_term(pp, field1237)
+        field1241 = unwrapped_fields1240[1]
+        pretty_term(pp, field1241)
         newline(pp)
-        field1238 = unwrapped_fields1236[2]
-        pretty_term(pp, field1238)
+        field1242 = unwrapped_fields1240[2]
+        pretty_term(pp, field1242)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2792,27 +2792,27 @@ function pretty_gt(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_gt_eq(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1244 = try_flat(pp, msg, pretty_gt_eq)
-    if !isnothing(flat1244)
-        write(pp, flat1244)
+    flat1248 = try_flat(pp, msg, pretty_gt_eq)
+    if !isnothing(flat1248)
+        write(pp, flat1248)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_gt_eq_monotype"
-            _t1835 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
+            _t1843 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term),)
         else
-            _t1835 = nothing
+            _t1843 = nothing
         end
-        fields1240 = _t1835
-        unwrapped_fields1241 = fields1240
+        fields1244 = _t1843
+        unwrapped_fields1245 = fields1244
         write(pp, "(>=")
         indent_sexp!(pp)
         newline(pp)
-        field1242 = unwrapped_fields1241[1]
-        pretty_term(pp, field1242)
+        field1246 = unwrapped_fields1245[1]
+        pretty_term(pp, field1246)
         newline(pp)
-        field1243 = unwrapped_fields1241[2]
-        pretty_term(pp, field1243)
+        field1247 = unwrapped_fields1245[2]
+        pretty_term(pp, field1247)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2820,30 +2820,30 @@ function pretty_gt_eq(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_add(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1250 = try_flat(pp, msg, pretty_add)
-    if !isnothing(flat1250)
-        write(pp, flat1250)
+    flat1254 = try_flat(pp, msg, pretty_add)
+    if !isnothing(flat1254)
+        write(pp, flat1254)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_add_monotype"
-            _t1836 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+            _t1844 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
         else
-            _t1836 = nothing
+            _t1844 = nothing
         end
-        fields1245 = _t1836
-        unwrapped_fields1246 = fields1245
+        fields1249 = _t1844
+        unwrapped_fields1250 = fields1249
         write(pp, "(+")
         indent_sexp!(pp)
         newline(pp)
-        field1247 = unwrapped_fields1246[1]
-        pretty_term(pp, field1247)
+        field1251 = unwrapped_fields1250[1]
+        pretty_term(pp, field1251)
         newline(pp)
-        field1248 = unwrapped_fields1246[2]
-        pretty_term(pp, field1248)
+        field1252 = unwrapped_fields1250[2]
+        pretty_term(pp, field1252)
         newline(pp)
-        field1249 = unwrapped_fields1246[3]
-        pretty_term(pp, field1249)
+        field1253 = unwrapped_fields1250[3]
+        pretty_term(pp, field1253)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2851,30 +2851,30 @@ function pretty_add(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_minus(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1256 = try_flat(pp, msg, pretty_minus)
-    if !isnothing(flat1256)
-        write(pp, flat1256)
+    flat1260 = try_flat(pp, msg, pretty_minus)
+    if !isnothing(flat1260)
+        write(pp, flat1260)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_subtract_monotype"
-            _t1837 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+            _t1845 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
         else
-            _t1837 = nothing
+            _t1845 = nothing
         end
-        fields1251 = _t1837
-        unwrapped_fields1252 = fields1251
+        fields1255 = _t1845
+        unwrapped_fields1256 = fields1255
         write(pp, "(-")
         indent_sexp!(pp)
         newline(pp)
-        field1253 = unwrapped_fields1252[1]
-        pretty_term(pp, field1253)
+        field1257 = unwrapped_fields1256[1]
+        pretty_term(pp, field1257)
         newline(pp)
-        field1254 = unwrapped_fields1252[2]
-        pretty_term(pp, field1254)
+        field1258 = unwrapped_fields1256[2]
+        pretty_term(pp, field1258)
         newline(pp)
-        field1255 = unwrapped_fields1252[3]
-        pretty_term(pp, field1255)
+        field1259 = unwrapped_fields1256[3]
+        pretty_term(pp, field1259)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2882,30 +2882,30 @@ function pretty_minus(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_multiply(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1262 = try_flat(pp, msg, pretty_multiply)
-    if !isnothing(flat1262)
-        write(pp, flat1262)
+    flat1266 = try_flat(pp, msg, pretty_multiply)
+    if !isnothing(flat1266)
+        write(pp, flat1266)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_multiply_monotype"
-            _t1838 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+            _t1846 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
         else
-            _t1838 = nothing
+            _t1846 = nothing
         end
-        fields1257 = _t1838
-        unwrapped_fields1258 = fields1257
+        fields1261 = _t1846
+        unwrapped_fields1262 = fields1261
         write(pp, "(*")
         indent_sexp!(pp)
         newline(pp)
-        field1259 = unwrapped_fields1258[1]
-        pretty_term(pp, field1259)
+        field1263 = unwrapped_fields1262[1]
+        pretty_term(pp, field1263)
         newline(pp)
-        field1260 = unwrapped_fields1258[2]
-        pretty_term(pp, field1260)
+        field1264 = unwrapped_fields1262[2]
+        pretty_term(pp, field1264)
         newline(pp)
-        field1261 = unwrapped_fields1258[3]
-        pretty_term(pp, field1261)
+        field1265 = unwrapped_fields1262[3]
+        pretty_term(pp, field1265)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2913,30 +2913,30 @@ function pretty_multiply(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_divide(pp::PrettyPrinter, msg::Proto.Primitive)
-    flat1268 = try_flat(pp, msg, pretty_divide)
-    if !isnothing(flat1268)
-        write(pp, flat1268)
+    flat1272 = try_flat(pp, msg, pretty_divide)
+    if !isnothing(flat1272)
+        write(pp, flat1272)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name == "rel_primitive_divide_monotype"
-            _t1839 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
+            _t1847 = (_get_oneof_field(_dollar_dollar.terms[1], :term), _get_oneof_field(_dollar_dollar.terms[2], :term), _get_oneof_field(_dollar_dollar.terms[3], :term),)
         else
-            _t1839 = nothing
+            _t1847 = nothing
         end
-        fields1263 = _t1839
-        unwrapped_fields1264 = fields1263
+        fields1267 = _t1847
+        unwrapped_fields1268 = fields1267
         write(pp, "(/")
         indent_sexp!(pp)
         newline(pp)
-        field1265 = unwrapped_fields1264[1]
-        pretty_term(pp, field1265)
+        field1269 = unwrapped_fields1268[1]
+        pretty_term(pp, field1269)
         newline(pp)
-        field1266 = unwrapped_fields1264[2]
-        pretty_term(pp, field1266)
+        field1270 = unwrapped_fields1268[2]
+        pretty_term(pp, field1270)
         newline(pp)
-        field1267 = unwrapped_fields1264[3]
-        pretty_term(pp, field1267)
+        field1271 = unwrapped_fields1268[3]
+        pretty_term(pp, field1271)
         dedent!(pp)
         write(pp, ")")
     end
@@ -2944,32 +2944,32 @@ function pretty_divide(pp::PrettyPrinter, msg::Proto.Primitive)
 end
 
 function pretty_rel_term(pp::PrettyPrinter, msg::Proto.RelTerm)
-    flat1273 = try_flat(pp, msg, pretty_rel_term)
-    if !isnothing(flat1273)
-        write(pp, flat1273)
+    flat1277 = try_flat(pp, msg, pretty_rel_term)
+    if !isnothing(flat1277)
+        write(pp, flat1277)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("specialized_value"))
-            _t1840 = _get_oneof_field(_dollar_dollar, :specialized_value)
+            _t1848 = _get_oneof_field(_dollar_dollar, :specialized_value)
         else
-            _t1840 = nothing
+            _t1848 = nothing
         end
-        deconstruct_result1271 = _t1840
-        if !isnothing(deconstruct_result1271)
-            unwrapped1272 = deconstruct_result1271
-            pretty_specialized_value(pp, unwrapped1272)
+        deconstruct_result1275 = _t1848
+        if !isnothing(deconstruct_result1275)
+            unwrapped1276 = deconstruct_result1275
+            pretty_specialized_value(pp, unwrapped1276)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("term"))
-                _t1841 = _get_oneof_field(_dollar_dollar, :term)
+                _t1849 = _get_oneof_field(_dollar_dollar, :term)
             else
-                _t1841 = nothing
+                _t1849 = nothing
             end
-            deconstruct_result1269 = _t1841
-            if !isnothing(deconstruct_result1269)
-                unwrapped1270 = deconstruct_result1269
-                pretty_term(pp, unwrapped1270)
+            deconstruct_result1273 = _t1849
+            if !isnothing(deconstruct_result1273)
+                unwrapped1274 = deconstruct_result1273
+                pretty_term(pp, unwrapped1274)
             else
                 throw(ParseError("No matching rule for rel_term"))
             end
@@ -2979,41 +2979,41 @@ function pretty_rel_term(pp::PrettyPrinter, msg::Proto.RelTerm)
 end
 
 function pretty_specialized_value(pp::PrettyPrinter, msg::Proto.Value)
-    flat1275 = try_flat(pp, msg, pretty_specialized_value)
-    if !isnothing(flat1275)
-        write(pp, flat1275)
+    flat1279 = try_flat(pp, msg, pretty_specialized_value)
+    if !isnothing(flat1279)
+        write(pp, flat1279)
         return nothing
     else
-        fields1274 = msg
+        fields1278 = msg
         write(pp, "#")
-        pretty_raw_value(pp, fields1274)
+        pretty_raw_value(pp, fields1278)
     end
     return nothing
 end
 
 function pretty_rel_atom(pp::PrettyPrinter, msg::Proto.RelAtom)
-    flat1282 = try_flat(pp, msg, pretty_rel_atom)
-    if !isnothing(flat1282)
-        write(pp, flat1282)
+    flat1286 = try_flat(pp, msg, pretty_rel_atom)
+    if !isnothing(flat1286)
+        write(pp, flat1286)
         return nothing
     else
         _dollar_dollar = msg
-        fields1276 = (_dollar_dollar.name, _dollar_dollar.terms,)
-        unwrapped_fields1277 = fields1276
+        fields1280 = (_dollar_dollar.name, _dollar_dollar.terms,)
+        unwrapped_fields1281 = fields1280
         write(pp, "(relatom")
         indent_sexp!(pp)
         newline(pp)
-        field1278 = unwrapped_fields1277[1]
-        pretty_name(pp, field1278)
-        field1279 = unwrapped_fields1277[2]
-        if !isempty(field1279)
+        field1282 = unwrapped_fields1281[1]
+        pretty_name(pp, field1282)
+        field1283 = unwrapped_fields1281[2]
+        if !isempty(field1283)
             newline(pp)
-            for (i1842, elem1280) in enumerate(field1279)
-                i1281 = i1842 - 1
-                if (i1281 > 0)
+            for (i1850, elem1284) in enumerate(field1283)
+                i1285 = i1850 - 1
+                if (i1285 > 0)
                     newline(pp)
                 end
-                pretty_rel_term(pp, elem1280)
+                pretty_rel_term(pp, elem1284)
             end
         end
         dedent!(pp)
@@ -3023,22 +3023,22 @@ function pretty_rel_atom(pp::PrettyPrinter, msg::Proto.RelAtom)
 end
 
 function pretty_cast(pp::PrettyPrinter, msg::Proto.Cast)
-    flat1287 = try_flat(pp, msg, pretty_cast)
-    if !isnothing(flat1287)
-        write(pp, flat1287)
+    flat1291 = try_flat(pp, msg, pretty_cast)
+    if !isnothing(flat1291)
+        write(pp, flat1291)
         return nothing
     else
         _dollar_dollar = msg
-        fields1283 = (_dollar_dollar.input, _dollar_dollar.result,)
-        unwrapped_fields1284 = fields1283
+        fields1287 = (_dollar_dollar.input, _dollar_dollar.result,)
+        unwrapped_fields1288 = fields1287
         write(pp, "(cast")
         indent_sexp!(pp)
         newline(pp)
-        field1285 = unwrapped_fields1284[1]
-        pretty_term(pp, field1285)
+        field1289 = unwrapped_fields1288[1]
+        pretty_term(pp, field1289)
         newline(pp)
-        field1286 = unwrapped_fields1284[2]
-        pretty_term(pp, field1286)
+        field1290 = unwrapped_fields1288[2]
+        pretty_term(pp, field1290)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3046,22 +3046,22 @@ function pretty_cast(pp::PrettyPrinter, msg::Proto.Cast)
 end
 
 function pretty_attrs(pp::PrettyPrinter, msg::Vector{Proto.Attribute})
-    flat1291 = try_flat(pp, msg, pretty_attrs)
-    if !isnothing(flat1291)
-        write(pp, flat1291)
+    flat1295 = try_flat(pp, msg, pretty_attrs)
+    if !isnothing(flat1295)
+        write(pp, flat1295)
         return nothing
     else
-        fields1288 = msg
+        fields1292 = msg
         write(pp, "(attrs")
         indent_sexp!(pp)
-        if !isempty(fields1288)
+        if !isempty(fields1292)
             newline(pp)
-            for (i1843, elem1289) in enumerate(fields1288)
-                i1290 = i1843 - 1
-                if (i1290 > 0)
+            for (i1851, elem1293) in enumerate(fields1292)
+                i1294 = i1851 - 1
+                if (i1294 > 0)
                     newline(pp)
                 end
-                pretty_attribute(pp, elem1289)
+                pretty_attribute(pp, elem1293)
             end
         end
         dedent!(pp)
@@ -3071,28 +3071,28 @@ function pretty_attrs(pp::PrettyPrinter, msg::Vector{Proto.Attribute})
 end
 
 function pretty_attribute(pp::PrettyPrinter, msg::Proto.Attribute)
-    flat1298 = try_flat(pp, msg, pretty_attribute)
-    if !isnothing(flat1298)
-        write(pp, flat1298)
+    flat1302 = try_flat(pp, msg, pretty_attribute)
+    if !isnothing(flat1302)
+        write(pp, flat1302)
         return nothing
     else
         _dollar_dollar = msg
-        fields1292 = (_dollar_dollar.name, _dollar_dollar.args,)
-        unwrapped_fields1293 = fields1292
+        fields1296 = (_dollar_dollar.name, _dollar_dollar.args,)
+        unwrapped_fields1297 = fields1296
         write(pp, "(attribute")
         indent_sexp!(pp)
         newline(pp)
-        field1294 = unwrapped_fields1293[1]
-        pretty_name(pp, field1294)
-        field1295 = unwrapped_fields1293[2]
-        if !isempty(field1295)
+        field1298 = unwrapped_fields1297[1]
+        pretty_name(pp, field1298)
+        field1299 = unwrapped_fields1297[2]
+        if !isempty(field1299)
             newline(pp)
-            for (i1844, elem1296) in enumerate(field1295)
-                i1297 = i1844 - 1
-                if (i1297 > 0)
+            for (i1852, elem1300) in enumerate(field1299)
+                i1301 = i1852 - 1
+                if (i1301 > 0)
                     newline(pp)
                 end
-                pretty_raw_value(pp, elem1296)
+                pretty_raw_value(pp, elem1300)
             end
         end
         dedent!(pp)
@@ -3102,40 +3102,40 @@ function pretty_attribute(pp::PrettyPrinter, msg::Proto.Attribute)
 end
 
 function pretty_algorithm(pp::PrettyPrinter, msg::Proto.Algorithm)
-    flat1307 = try_flat(pp, msg, pretty_algorithm)
-    if !isnothing(flat1307)
-        write(pp, flat1307)
+    flat1311 = try_flat(pp, msg, pretty_algorithm)
+    if !isnothing(flat1311)
+        write(pp, flat1311)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1845 = _dollar_dollar.attrs
+            _t1853 = _dollar_dollar.attrs
         else
-            _t1845 = nothing
+            _t1853 = nothing
         end
-        fields1299 = (_dollar_dollar.var"#global", _dollar_dollar.body, _t1845,)
-        unwrapped_fields1300 = fields1299
+        fields1303 = (_dollar_dollar.var"#global", _dollar_dollar.body, _t1853,)
+        unwrapped_fields1304 = fields1303
         write(pp, "(algorithm")
         indent_sexp!(pp)
-        field1301 = unwrapped_fields1300[1]
-        if !isempty(field1301)
+        field1305 = unwrapped_fields1304[1]
+        if !isempty(field1305)
             newline(pp)
-            for (i1846, elem1302) in enumerate(field1301)
-                i1303 = i1846 - 1
-                if (i1303 > 0)
+            for (i1854, elem1306) in enumerate(field1305)
+                i1307 = i1854 - 1
+                if (i1307 > 0)
                     newline(pp)
                 end
-                pretty_relation_id(pp, elem1302)
+                pretty_relation_id(pp, elem1306)
             end
         end
         newline(pp)
-        field1304 = unwrapped_fields1300[2]
-        pretty_script(pp, field1304)
-        field1305 = unwrapped_fields1300[3]
-        if !isnothing(field1305)
+        field1308 = unwrapped_fields1304[2]
+        pretty_script(pp, field1308)
+        field1309 = unwrapped_fields1304[3]
+        if !isnothing(field1309)
             newline(pp)
-            opt_val1306 = field1305
-            pretty_attrs(pp, opt_val1306)
+            opt_val1310 = field1309
+            pretty_attrs(pp, opt_val1310)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3144,24 +3144,24 @@ function pretty_algorithm(pp::PrettyPrinter, msg::Proto.Algorithm)
 end
 
 function pretty_script(pp::PrettyPrinter, msg::Proto.Script)
-    flat1312 = try_flat(pp, msg, pretty_script)
-    if !isnothing(flat1312)
-        write(pp, flat1312)
+    flat1316 = try_flat(pp, msg, pretty_script)
+    if !isnothing(flat1316)
+        write(pp, flat1316)
         return nothing
     else
         _dollar_dollar = msg
-        fields1308 = _dollar_dollar.constructs
-        unwrapped_fields1309 = fields1308
+        fields1312 = _dollar_dollar.constructs
+        unwrapped_fields1313 = fields1312
         write(pp, "(script")
         indent_sexp!(pp)
-        if !isempty(unwrapped_fields1309)
+        if !isempty(unwrapped_fields1313)
             newline(pp)
-            for (i1847, elem1310) in enumerate(unwrapped_fields1309)
-                i1311 = i1847 - 1
-                if (i1311 > 0)
+            for (i1855, elem1314) in enumerate(unwrapped_fields1313)
+                i1315 = i1855 - 1
+                if (i1315 > 0)
                     newline(pp)
                 end
-                pretty_construct(pp, elem1310)
+                pretty_construct(pp, elem1314)
             end
         end
         dedent!(pp)
@@ -3171,32 +3171,32 @@ function pretty_script(pp::PrettyPrinter, msg::Proto.Script)
 end
 
 function pretty_construct(pp::PrettyPrinter, msg::Proto.Construct)
-    flat1317 = try_flat(pp, msg, pretty_construct)
-    if !isnothing(flat1317)
-        write(pp, flat1317)
+    flat1321 = try_flat(pp, msg, pretty_construct)
+    if !isnothing(flat1321)
+        write(pp, flat1321)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("loop"))
-            _t1848 = _get_oneof_field(_dollar_dollar, :loop)
+            _t1856 = _get_oneof_field(_dollar_dollar, :loop)
         else
-            _t1848 = nothing
+            _t1856 = nothing
         end
-        deconstruct_result1315 = _t1848
-        if !isnothing(deconstruct_result1315)
-            unwrapped1316 = deconstruct_result1315
-            pretty_loop(pp, unwrapped1316)
+        deconstruct_result1319 = _t1856
+        if !isnothing(deconstruct_result1319)
+            unwrapped1320 = deconstruct_result1319
+            pretty_loop(pp, unwrapped1320)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("instruction"))
-                _t1849 = _get_oneof_field(_dollar_dollar, :instruction)
+                _t1857 = _get_oneof_field(_dollar_dollar, :instruction)
             else
-                _t1849 = nothing
+                _t1857 = nothing
             end
-            deconstruct_result1313 = _t1849
-            if !isnothing(deconstruct_result1313)
-                unwrapped1314 = deconstruct_result1313
-                pretty_instruction(pp, unwrapped1314)
+            deconstruct_result1317 = _t1857
+            if !isnothing(deconstruct_result1317)
+                unwrapped1318 = deconstruct_result1317
+                pretty_instruction(pp, unwrapped1318)
             else
                 throw(ParseError("No matching rule for construct"))
             end
@@ -3206,32 +3206,32 @@ function pretty_construct(pp::PrettyPrinter, msg::Proto.Construct)
 end
 
 function pretty_loop(pp::PrettyPrinter, msg::Proto.Loop)
-    flat1324 = try_flat(pp, msg, pretty_loop)
-    if !isnothing(flat1324)
-        write(pp, flat1324)
+    flat1328 = try_flat(pp, msg, pretty_loop)
+    if !isnothing(flat1328)
+        write(pp, flat1328)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1850 = _dollar_dollar.attrs
+            _t1858 = _dollar_dollar.attrs
         else
-            _t1850 = nothing
+            _t1858 = nothing
         end
-        fields1318 = (_dollar_dollar.init, _dollar_dollar.body, _t1850,)
-        unwrapped_fields1319 = fields1318
+        fields1322 = (_dollar_dollar.init, _dollar_dollar.body, _t1858,)
+        unwrapped_fields1323 = fields1322
         write(pp, "(loop")
         indent_sexp!(pp)
         newline(pp)
-        field1320 = unwrapped_fields1319[1]
-        pretty_init(pp, field1320)
+        field1324 = unwrapped_fields1323[1]
+        pretty_init(pp, field1324)
         newline(pp)
-        field1321 = unwrapped_fields1319[2]
-        pretty_script(pp, field1321)
-        field1322 = unwrapped_fields1319[3]
-        if !isnothing(field1322)
+        field1325 = unwrapped_fields1323[2]
+        pretty_script(pp, field1325)
+        field1326 = unwrapped_fields1323[3]
+        if !isnothing(field1326)
             newline(pp)
-            opt_val1323 = field1322
-            pretty_attrs(pp, opt_val1323)
+            opt_val1327 = field1326
+            pretty_attrs(pp, opt_val1327)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3240,22 +3240,22 @@ function pretty_loop(pp::PrettyPrinter, msg::Proto.Loop)
 end
 
 function pretty_init(pp::PrettyPrinter, msg::Vector{Proto.Instruction})
-    flat1328 = try_flat(pp, msg, pretty_init)
-    if !isnothing(flat1328)
-        write(pp, flat1328)
+    flat1332 = try_flat(pp, msg, pretty_init)
+    if !isnothing(flat1332)
+        write(pp, flat1332)
         return nothing
     else
-        fields1325 = msg
+        fields1329 = msg
         write(pp, "(init")
         indent_sexp!(pp)
-        if !isempty(fields1325)
+        if !isempty(fields1329)
             newline(pp)
-            for (i1851, elem1326) in enumerate(fields1325)
-                i1327 = i1851 - 1
-                if (i1327 > 0)
+            for (i1859, elem1330) in enumerate(fields1329)
+                i1331 = i1859 - 1
+                if (i1331 > 0)
                     newline(pp)
                 end
-                pretty_instruction(pp, elem1326)
+                pretty_instruction(pp, elem1330)
             end
         end
         dedent!(pp)
@@ -3265,65 +3265,65 @@ function pretty_init(pp::PrettyPrinter, msg::Vector{Proto.Instruction})
 end
 
 function pretty_instruction(pp::PrettyPrinter, msg::Proto.Instruction)
-    flat1339 = try_flat(pp, msg, pretty_instruction)
-    if !isnothing(flat1339)
-        write(pp, flat1339)
+    flat1343 = try_flat(pp, msg, pretty_instruction)
+    if !isnothing(flat1343)
+        write(pp, flat1343)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("assign"))
-            _t1852 = _get_oneof_field(_dollar_dollar, :assign)
+            _t1860 = _get_oneof_field(_dollar_dollar, :assign)
         else
-            _t1852 = nothing
+            _t1860 = nothing
         end
-        deconstruct_result1337 = _t1852
-        if !isnothing(deconstruct_result1337)
-            unwrapped1338 = deconstruct_result1337
-            pretty_assign(pp, unwrapped1338)
+        deconstruct_result1341 = _t1860
+        if !isnothing(deconstruct_result1341)
+            unwrapped1342 = deconstruct_result1341
+            pretty_assign(pp, unwrapped1342)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("upsert"))
-                _t1853 = _get_oneof_field(_dollar_dollar, :upsert)
+                _t1861 = _get_oneof_field(_dollar_dollar, :upsert)
             else
-                _t1853 = nothing
+                _t1861 = nothing
             end
-            deconstruct_result1335 = _t1853
-            if !isnothing(deconstruct_result1335)
-                unwrapped1336 = deconstruct_result1335
-                pretty_upsert(pp, unwrapped1336)
+            deconstruct_result1339 = _t1861
+            if !isnothing(deconstruct_result1339)
+                unwrapped1340 = deconstruct_result1339
+                pretty_upsert(pp, unwrapped1340)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("#break"))
-                    _t1854 = _get_oneof_field(_dollar_dollar, :var"#break")
+                    _t1862 = _get_oneof_field(_dollar_dollar, :var"#break")
                 else
-                    _t1854 = nothing
+                    _t1862 = nothing
                 end
-                deconstruct_result1333 = _t1854
-                if !isnothing(deconstruct_result1333)
-                    unwrapped1334 = deconstruct_result1333
-                    pretty_break(pp, unwrapped1334)
+                deconstruct_result1337 = _t1862
+                if !isnothing(deconstruct_result1337)
+                    unwrapped1338 = deconstruct_result1337
+                    pretty_break(pp, unwrapped1338)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("monoid_def"))
-                        _t1855 = _get_oneof_field(_dollar_dollar, :monoid_def)
+                        _t1863 = _get_oneof_field(_dollar_dollar, :monoid_def)
                     else
-                        _t1855 = nothing
+                        _t1863 = nothing
                     end
-                    deconstruct_result1331 = _t1855
-                    if !isnothing(deconstruct_result1331)
-                        unwrapped1332 = deconstruct_result1331
-                        pretty_monoid_def(pp, unwrapped1332)
+                    deconstruct_result1335 = _t1863
+                    if !isnothing(deconstruct_result1335)
+                        unwrapped1336 = deconstruct_result1335
+                        pretty_monoid_def(pp, unwrapped1336)
                     else
                         _dollar_dollar = msg
                         if _has_proto_field(_dollar_dollar, Symbol("monus_def"))
-                            _t1856 = _get_oneof_field(_dollar_dollar, :monus_def)
+                            _t1864 = _get_oneof_field(_dollar_dollar, :monus_def)
                         else
-                            _t1856 = nothing
+                            _t1864 = nothing
                         end
-                        deconstruct_result1329 = _t1856
-                        if !isnothing(deconstruct_result1329)
-                            unwrapped1330 = deconstruct_result1329
-                            pretty_monus_def(pp, unwrapped1330)
+                        deconstruct_result1333 = _t1864
+                        if !isnothing(deconstruct_result1333)
+                            unwrapped1334 = deconstruct_result1333
+                            pretty_monus_def(pp, unwrapped1334)
                         else
                             throw(ParseError("No matching rule for instruction"))
                         end
@@ -3336,32 +3336,32 @@ function pretty_instruction(pp::PrettyPrinter, msg::Proto.Instruction)
 end
 
 function pretty_assign(pp::PrettyPrinter, msg::Proto.Assign)
-    flat1346 = try_flat(pp, msg, pretty_assign)
-    if !isnothing(flat1346)
-        write(pp, flat1346)
+    flat1350 = try_flat(pp, msg, pretty_assign)
+    if !isnothing(flat1350)
+        write(pp, flat1350)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1857 = _dollar_dollar.attrs
+            _t1865 = _dollar_dollar.attrs
         else
-            _t1857 = nothing
+            _t1865 = nothing
         end
-        fields1340 = (_dollar_dollar.name, _dollar_dollar.body, _t1857,)
-        unwrapped_fields1341 = fields1340
+        fields1344 = (_dollar_dollar.name, _dollar_dollar.body, _t1865,)
+        unwrapped_fields1345 = fields1344
         write(pp, "(assign")
         indent_sexp!(pp)
         newline(pp)
-        field1342 = unwrapped_fields1341[1]
-        pretty_relation_id(pp, field1342)
+        field1346 = unwrapped_fields1345[1]
+        pretty_relation_id(pp, field1346)
         newline(pp)
-        field1343 = unwrapped_fields1341[2]
-        pretty_abstraction(pp, field1343)
-        field1344 = unwrapped_fields1341[3]
-        if !isnothing(field1344)
+        field1347 = unwrapped_fields1345[2]
+        pretty_abstraction(pp, field1347)
+        field1348 = unwrapped_fields1345[3]
+        if !isnothing(field1348)
             newline(pp)
-            opt_val1345 = field1344
-            pretty_attrs(pp, opt_val1345)
+            opt_val1349 = field1348
+            pretty_attrs(pp, opt_val1349)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3370,32 +3370,32 @@ function pretty_assign(pp::PrettyPrinter, msg::Proto.Assign)
 end
 
 function pretty_upsert(pp::PrettyPrinter, msg::Proto.Upsert)
-    flat1353 = try_flat(pp, msg, pretty_upsert)
-    if !isnothing(flat1353)
-        write(pp, flat1353)
+    flat1357 = try_flat(pp, msg, pretty_upsert)
+    if !isnothing(flat1357)
+        write(pp, flat1357)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1858 = _dollar_dollar.attrs
+            _t1866 = _dollar_dollar.attrs
         else
-            _t1858 = nothing
+            _t1866 = nothing
         end
-        fields1347 = (_dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1858,)
-        unwrapped_fields1348 = fields1347
+        fields1351 = (_dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1866,)
+        unwrapped_fields1352 = fields1351
         write(pp, "(upsert")
         indent_sexp!(pp)
         newline(pp)
-        field1349 = unwrapped_fields1348[1]
-        pretty_relation_id(pp, field1349)
+        field1353 = unwrapped_fields1352[1]
+        pretty_relation_id(pp, field1353)
         newline(pp)
-        field1350 = unwrapped_fields1348[2]
-        pretty_abstraction_with_arity(pp, field1350)
-        field1351 = unwrapped_fields1348[3]
-        if !isnothing(field1351)
+        field1354 = unwrapped_fields1352[2]
+        pretty_abstraction_with_arity(pp, field1354)
+        field1355 = unwrapped_fields1352[3]
+        if !isnothing(field1355)
             newline(pp)
-            opt_val1352 = field1351
-            pretty_attrs(pp, opt_val1352)
+            opt_val1356 = field1355
+            pretty_attrs(pp, opt_val1356)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3404,22 +3404,22 @@ function pretty_upsert(pp::PrettyPrinter, msg::Proto.Upsert)
 end
 
 function pretty_abstraction_with_arity(pp::PrettyPrinter, msg::Tuple{Proto.Abstraction, Int64})
-    flat1358 = try_flat(pp, msg, pretty_abstraction_with_arity)
-    if !isnothing(flat1358)
-        write(pp, flat1358)
+    flat1362 = try_flat(pp, msg, pretty_abstraction_with_arity)
+    if !isnothing(flat1362)
+        write(pp, flat1362)
         return nothing
     else
         _dollar_dollar = msg
-        _t1859 = deconstruct_bindings_with_arity(pp, _dollar_dollar[1], _dollar_dollar[2])
-        fields1354 = (_t1859, _dollar_dollar[1].value,)
-        unwrapped_fields1355 = fields1354
+        _t1867 = deconstruct_bindings_with_arity(pp, _dollar_dollar[1], _dollar_dollar[2])
+        fields1358 = (_t1867, _dollar_dollar[1].value,)
+        unwrapped_fields1359 = fields1358
         write(pp, "(")
         indent!(pp)
-        field1356 = unwrapped_fields1355[1]
-        pretty_bindings(pp, field1356)
+        field1360 = unwrapped_fields1359[1]
+        pretty_bindings(pp, field1360)
         newline(pp)
-        field1357 = unwrapped_fields1355[2]
-        pretty_formula(pp, field1357)
+        field1361 = unwrapped_fields1359[2]
+        pretty_formula(pp, field1361)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3427,32 +3427,32 @@ function pretty_abstraction_with_arity(pp::PrettyPrinter, msg::Tuple{Proto.Abstr
 end
 
 function pretty_break(pp::PrettyPrinter, msg::Proto.Break)
-    flat1365 = try_flat(pp, msg, pretty_break)
-    if !isnothing(flat1365)
-        write(pp, flat1365)
+    flat1369 = try_flat(pp, msg, pretty_break)
+    if !isnothing(flat1369)
+        write(pp, flat1369)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1860 = _dollar_dollar.attrs
+            _t1868 = _dollar_dollar.attrs
         else
-            _t1860 = nothing
+            _t1868 = nothing
         end
-        fields1359 = (_dollar_dollar.name, _dollar_dollar.body, _t1860,)
-        unwrapped_fields1360 = fields1359
+        fields1363 = (_dollar_dollar.name, _dollar_dollar.body, _t1868,)
+        unwrapped_fields1364 = fields1363
         write(pp, "(break")
         indent_sexp!(pp)
         newline(pp)
-        field1361 = unwrapped_fields1360[1]
-        pretty_relation_id(pp, field1361)
+        field1365 = unwrapped_fields1364[1]
+        pretty_relation_id(pp, field1365)
         newline(pp)
-        field1362 = unwrapped_fields1360[2]
-        pretty_abstraction(pp, field1362)
-        field1363 = unwrapped_fields1360[3]
-        if !isnothing(field1363)
+        field1366 = unwrapped_fields1364[2]
+        pretty_abstraction(pp, field1366)
+        field1367 = unwrapped_fields1364[3]
+        if !isnothing(field1367)
             newline(pp)
-            opt_val1364 = field1363
-            pretty_attrs(pp, opt_val1364)
+            opt_val1368 = field1367
+            pretty_attrs(pp, opt_val1368)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3461,35 +3461,35 @@ function pretty_break(pp::PrettyPrinter, msg::Proto.Break)
 end
 
 function pretty_monoid_def(pp::PrettyPrinter, msg::Proto.MonoidDef)
-    flat1373 = try_flat(pp, msg, pretty_monoid_def)
-    if !isnothing(flat1373)
-        write(pp, flat1373)
+    flat1377 = try_flat(pp, msg, pretty_monoid_def)
+    if !isnothing(flat1377)
+        write(pp, flat1377)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1861 = _dollar_dollar.attrs
+            _t1869 = _dollar_dollar.attrs
         else
-            _t1861 = nothing
+            _t1869 = nothing
         end
-        fields1366 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1861,)
-        unwrapped_fields1367 = fields1366
+        fields1370 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1869,)
+        unwrapped_fields1371 = fields1370
         write(pp, "(monoid")
         indent_sexp!(pp)
         newline(pp)
-        field1368 = unwrapped_fields1367[1]
-        pretty_monoid(pp, field1368)
+        field1372 = unwrapped_fields1371[1]
+        pretty_monoid(pp, field1372)
         newline(pp)
-        field1369 = unwrapped_fields1367[2]
-        pretty_relation_id(pp, field1369)
+        field1373 = unwrapped_fields1371[2]
+        pretty_relation_id(pp, field1373)
         newline(pp)
-        field1370 = unwrapped_fields1367[3]
-        pretty_abstraction_with_arity(pp, field1370)
-        field1371 = unwrapped_fields1367[4]
-        if !isnothing(field1371)
+        field1374 = unwrapped_fields1371[3]
+        pretty_abstraction_with_arity(pp, field1374)
+        field1375 = unwrapped_fields1371[4]
+        if !isnothing(field1375)
             newline(pp)
-            opt_val1372 = field1371
-            pretty_attrs(pp, opt_val1372)
+            opt_val1376 = field1375
+            pretty_attrs(pp, opt_val1376)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3498,54 +3498,54 @@ function pretty_monoid_def(pp::PrettyPrinter, msg::Proto.MonoidDef)
 end
 
 function pretty_monoid(pp::PrettyPrinter, msg::Proto.Monoid)
-    flat1382 = try_flat(pp, msg, pretty_monoid)
-    if !isnothing(flat1382)
-        write(pp, flat1382)
+    flat1386 = try_flat(pp, msg, pretty_monoid)
+    if !isnothing(flat1386)
+        write(pp, flat1386)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("or_monoid"))
-            _t1862 = _get_oneof_field(_dollar_dollar, :or_monoid)
+            _t1870 = _get_oneof_field(_dollar_dollar, :or_monoid)
         else
-            _t1862 = nothing
+            _t1870 = nothing
         end
-        deconstruct_result1380 = _t1862
-        if !isnothing(deconstruct_result1380)
-            unwrapped1381 = deconstruct_result1380
-            pretty_or_monoid(pp, unwrapped1381)
+        deconstruct_result1384 = _t1870
+        if !isnothing(deconstruct_result1384)
+            unwrapped1385 = deconstruct_result1384
+            pretty_or_monoid(pp, unwrapped1385)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("min_monoid"))
-                _t1863 = _get_oneof_field(_dollar_dollar, :min_monoid)
+                _t1871 = _get_oneof_field(_dollar_dollar, :min_monoid)
             else
-                _t1863 = nothing
+                _t1871 = nothing
             end
-            deconstruct_result1378 = _t1863
-            if !isnothing(deconstruct_result1378)
-                unwrapped1379 = deconstruct_result1378
-                pretty_min_monoid(pp, unwrapped1379)
+            deconstruct_result1382 = _t1871
+            if !isnothing(deconstruct_result1382)
+                unwrapped1383 = deconstruct_result1382
+                pretty_min_monoid(pp, unwrapped1383)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("max_monoid"))
-                    _t1864 = _get_oneof_field(_dollar_dollar, :max_monoid)
+                    _t1872 = _get_oneof_field(_dollar_dollar, :max_monoid)
                 else
-                    _t1864 = nothing
+                    _t1872 = nothing
                 end
-                deconstruct_result1376 = _t1864
-                if !isnothing(deconstruct_result1376)
-                    unwrapped1377 = deconstruct_result1376
-                    pretty_max_monoid(pp, unwrapped1377)
+                deconstruct_result1380 = _t1872
+                if !isnothing(deconstruct_result1380)
+                    unwrapped1381 = deconstruct_result1380
+                    pretty_max_monoid(pp, unwrapped1381)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("sum_monoid"))
-                        _t1865 = _get_oneof_field(_dollar_dollar, :sum_monoid)
+                        _t1873 = _get_oneof_field(_dollar_dollar, :sum_monoid)
                     else
-                        _t1865 = nothing
+                        _t1873 = nothing
                     end
-                    deconstruct_result1374 = _t1865
-                    if !isnothing(deconstruct_result1374)
-                        unwrapped1375 = deconstruct_result1374
-                        pretty_sum_monoid(pp, unwrapped1375)
+                    deconstruct_result1378 = _t1873
+                    if !isnothing(deconstruct_result1378)
+                        unwrapped1379 = deconstruct_result1378
+                        pretty_sum_monoid(pp, unwrapped1379)
                     else
                         throw(ParseError("No matching rule for monoid"))
                     end
@@ -3557,24 +3557,24 @@ function pretty_monoid(pp::PrettyPrinter, msg::Proto.Monoid)
 end
 
 function pretty_or_monoid(pp::PrettyPrinter, msg::Proto.OrMonoid)
-    fields1383 = msg
+    fields1387 = msg
     write(pp, "(or)")
     return nothing
 end
 
 function pretty_min_monoid(pp::PrettyPrinter, msg::Proto.MinMonoid)
-    flat1386 = try_flat(pp, msg, pretty_min_monoid)
-    if !isnothing(flat1386)
-        write(pp, flat1386)
+    flat1390 = try_flat(pp, msg, pretty_min_monoid)
+    if !isnothing(flat1390)
+        write(pp, flat1390)
         return nothing
     else
         _dollar_dollar = msg
-        fields1384 = _dollar_dollar.var"#type"
-        unwrapped_fields1385 = fields1384
+        fields1388 = _dollar_dollar.var"#type"
+        unwrapped_fields1389 = fields1388
         write(pp, "(min")
         indent_sexp!(pp)
         newline(pp)
-        pretty_type(pp, unwrapped_fields1385)
+        pretty_type(pp, unwrapped_fields1389)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3582,18 +3582,18 @@ function pretty_min_monoid(pp::PrettyPrinter, msg::Proto.MinMonoid)
 end
 
 function pretty_max_monoid(pp::PrettyPrinter, msg::Proto.MaxMonoid)
-    flat1389 = try_flat(pp, msg, pretty_max_monoid)
-    if !isnothing(flat1389)
-        write(pp, flat1389)
+    flat1393 = try_flat(pp, msg, pretty_max_monoid)
+    if !isnothing(flat1393)
+        write(pp, flat1393)
         return nothing
     else
         _dollar_dollar = msg
-        fields1387 = _dollar_dollar.var"#type"
-        unwrapped_fields1388 = fields1387
+        fields1391 = _dollar_dollar.var"#type"
+        unwrapped_fields1392 = fields1391
         write(pp, "(max")
         indent_sexp!(pp)
         newline(pp)
-        pretty_type(pp, unwrapped_fields1388)
+        pretty_type(pp, unwrapped_fields1392)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3601,18 +3601,18 @@ function pretty_max_monoid(pp::PrettyPrinter, msg::Proto.MaxMonoid)
 end
 
 function pretty_sum_monoid(pp::PrettyPrinter, msg::Proto.SumMonoid)
-    flat1392 = try_flat(pp, msg, pretty_sum_monoid)
-    if !isnothing(flat1392)
-        write(pp, flat1392)
+    flat1396 = try_flat(pp, msg, pretty_sum_monoid)
+    if !isnothing(flat1396)
+        write(pp, flat1396)
         return nothing
     else
         _dollar_dollar = msg
-        fields1390 = _dollar_dollar.var"#type"
-        unwrapped_fields1391 = fields1390
+        fields1394 = _dollar_dollar.var"#type"
+        unwrapped_fields1395 = fields1394
         write(pp, "(sum")
         indent_sexp!(pp)
         newline(pp)
-        pretty_type(pp, unwrapped_fields1391)
+        pretty_type(pp, unwrapped_fields1395)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3620,35 +3620,35 @@ function pretty_sum_monoid(pp::PrettyPrinter, msg::Proto.SumMonoid)
 end
 
 function pretty_monus_def(pp::PrettyPrinter, msg::Proto.MonusDef)
-    flat1400 = try_flat(pp, msg, pretty_monus_def)
-    if !isnothing(flat1400)
-        write(pp, flat1400)
+    flat1404 = try_flat(pp, msg, pretty_monus_def)
+    if !isnothing(flat1404)
+        write(pp, flat1404)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.attrs)
-            _t1866 = _dollar_dollar.attrs
+            _t1874 = _dollar_dollar.attrs
         else
-            _t1866 = nothing
+            _t1874 = nothing
         end
-        fields1393 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1866,)
-        unwrapped_fields1394 = fields1393
+        fields1397 = (_dollar_dollar.monoid, _dollar_dollar.name, (_dollar_dollar.body, _dollar_dollar.value_arity,), _t1874,)
+        unwrapped_fields1398 = fields1397
         write(pp, "(monus")
         indent_sexp!(pp)
         newline(pp)
-        field1395 = unwrapped_fields1394[1]
-        pretty_monoid(pp, field1395)
+        field1399 = unwrapped_fields1398[1]
+        pretty_monoid(pp, field1399)
         newline(pp)
-        field1396 = unwrapped_fields1394[2]
-        pretty_relation_id(pp, field1396)
+        field1400 = unwrapped_fields1398[2]
+        pretty_relation_id(pp, field1400)
         newline(pp)
-        field1397 = unwrapped_fields1394[3]
-        pretty_abstraction_with_arity(pp, field1397)
-        field1398 = unwrapped_fields1394[4]
-        if !isnothing(field1398)
+        field1401 = unwrapped_fields1398[3]
+        pretty_abstraction_with_arity(pp, field1401)
+        field1402 = unwrapped_fields1398[4]
+        if !isnothing(field1402)
             newline(pp)
-            opt_val1399 = field1398
-            pretty_attrs(pp, opt_val1399)
+            opt_val1403 = field1402
+            pretty_attrs(pp, opt_val1403)
         end
         dedent!(pp)
         write(pp, ")")
@@ -3657,28 +3657,28 @@ function pretty_monus_def(pp::PrettyPrinter, msg::Proto.MonusDef)
 end
 
 function pretty_constraint(pp::PrettyPrinter, msg::Proto.Constraint)
-    flat1407 = try_flat(pp, msg, pretty_constraint)
-    if !isnothing(flat1407)
-        write(pp, flat1407)
+    flat1411 = try_flat(pp, msg, pretty_constraint)
+    if !isnothing(flat1411)
+        write(pp, flat1411)
         return nothing
     else
         _dollar_dollar = msg
-        fields1401 = (_dollar_dollar.name, _get_oneof_field(_dollar_dollar, :functional_dependency).guard, _get_oneof_field(_dollar_dollar, :functional_dependency).keys, _get_oneof_field(_dollar_dollar, :functional_dependency).values,)
-        unwrapped_fields1402 = fields1401
+        fields1405 = (_dollar_dollar.name, _get_oneof_field(_dollar_dollar, :functional_dependency).guard, _get_oneof_field(_dollar_dollar, :functional_dependency).keys, _get_oneof_field(_dollar_dollar, :functional_dependency).values,)
+        unwrapped_fields1406 = fields1405
         write(pp, "(functional_dependency")
         indent_sexp!(pp)
         newline(pp)
-        field1403 = unwrapped_fields1402[1]
-        pretty_relation_id(pp, field1403)
+        field1407 = unwrapped_fields1406[1]
+        pretty_relation_id(pp, field1407)
         newline(pp)
-        field1404 = unwrapped_fields1402[2]
-        pretty_abstraction(pp, field1404)
+        field1408 = unwrapped_fields1406[2]
+        pretty_abstraction(pp, field1408)
         newline(pp)
-        field1405 = unwrapped_fields1402[3]
-        pretty_functional_dependency_keys(pp, field1405)
+        field1409 = unwrapped_fields1406[3]
+        pretty_functional_dependency_keys(pp, field1409)
         newline(pp)
-        field1406 = unwrapped_fields1402[4]
-        pretty_functional_dependency_values(pp, field1406)
+        field1410 = unwrapped_fields1406[4]
+        pretty_functional_dependency_values(pp, field1410)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3686,43 +3686,18 @@ function pretty_constraint(pp::PrettyPrinter, msg::Proto.Constraint)
 end
 
 function pretty_functional_dependency_keys(pp::PrettyPrinter, msg::Vector{Proto.Var})
-    flat1411 = try_flat(pp, msg, pretty_functional_dependency_keys)
-    if !isnothing(flat1411)
-        write(pp, flat1411)
-        return nothing
-    else
-        fields1408 = msg
-        write(pp, "(keys")
-        indent_sexp!(pp)
-        if !isempty(fields1408)
-            newline(pp)
-            for (i1867, elem1409) in enumerate(fields1408)
-                i1410 = i1867 - 1
-                if (i1410 > 0)
-                    newline(pp)
-                end
-                pretty_var(pp, elem1409)
-            end
-        end
-        dedent!(pp)
-        write(pp, ")")
-    end
-    return nothing
-end
-
-function pretty_functional_dependency_values(pp::PrettyPrinter, msg::Vector{Proto.Var})
-    flat1415 = try_flat(pp, msg, pretty_functional_dependency_values)
+    flat1415 = try_flat(pp, msg, pretty_functional_dependency_keys)
     if !isnothing(flat1415)
         write(pp, flat1415)
         return nothing
     else
         fields1412 = msg
-        write(pp, "(values")
+        write(pp, "(keys")
         indent_sexp!(pp)
         if !isempty(fields1412)
             newline(pp)
-            for (i1868, elem1413) in enumerate(fields1412)
-                i1414 = i1868 - 1
+            for (i1875, elem1413) in enumerate(fields1412)
+                i1414 = i1875 - 1
                 if (i1414 > 0)
                     newline(pp)
                 end
@@ -3735,55 +3710,80 @@ function pretty_functional_dependency_values(pp::PrettyPrinter, msg::Vector{Prot
     return nothing
 end
 
+function pretty_functional_dependency_values(pp::PrettyPrinter, msg::Vector{Proto.Var})
+    flat1419 = try_flat(pp, msg, pretty_functional_dependency_values)
+    if !isnothing(flat1419)
+        write(pp, flat1419)
+        return nothing
+    else
+        fields1416 = msg
+        write(pp, "(values")
+        indent_sexp!(pp)
+        if !isempty(fields1416)
+            newline(pp)
+            for (i1876, elem1417) in enumerate(fields1416)
+                i1418 = i1876 - 1
+                if (i1418 > 0)
+                    newline(pp)
+                end
+                pretty_var(pp, elem1417)
+            end
+        end
+        dedent!(pp)
+        write(pp, ")")
+    end
+    return nothing
+end
+
 function pretty_data(pp::PrettyPrinter, msg::Proto.Data)
-    flat1424 = try_flat(pp, msg, pretty_data)
-    if !isnothing(flat1424)
-        write(pp, flat1424)
+    flat1428 = try_flat(pp, msg, pretty_data)
+    if !isnothing(flat1428)
+        write(pp, flat1428)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("edb"))
-            _t1869 = _get_oneof_field(_dollar_dollar, :edb)
+            _t1877 = _get_oneof_field(_dollar_dollar, :edb)
         else
-            _t1869 = nothing
+            _t1877 = nothing
         end
-        deconstruct_result1422 = _t1869
-        if !isnothing(deconstruct_result1422)
-            unwrapped1423 = deconstruct_result1422
-            pretty_edb(pp, unwrapped1423)
+        deconstruct_result1426 = _t1877
+        if !isnothing(deconstruct_result1426)
+            unwrapped1427 = deconstruct_result1426
+            pretty_edb(pp, unwrapped1427)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("betree_relation"))
-                _t1870 = _get_oneof_field(_dollar_dollar, :betree_relation)
+                _t1878 = _get_oneof_field(_dollar_dollar, :betree_relation)
             else
-                _t1870 = nothing
+                _t1878 = nothing
             end
-            deconstruct_result1420 = _t1870
-            if !isnothing(deconstruct_result1420)
-                unwrapped1421 = deconstruct_result1420
-                pretty_betree_relation(pp, unwrapped1421)
+            deconstruct_result1424 = _t1878
+            if !isnothing(deconstruct_result1424)
+                unwrapped1425 = deconstruct_result1424
+                pretty_betree_relation(pp, unwrapped1425)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("csv_data"))
-                    _t1871 = _get_oneof_field(_dollar_dollar, :csv_data)
+                    _t1879 = _get_oneof_field(_dollar_dollar, :csv_data)
                 else
-                    _t1871 = nothing
+                    _t1879 = nothing
                 end
-                deconstruct_result1418 = _t1871
-                if !isnothing(deconstruct_result1418)
-                    unwrapped1419 = deconstruct_result1418
-                    pretty_csv_data(pp, unwrapped1419)
+                deconstruct_result1422 = _t1879
+                if !isnothing(deconstruct_result1422)
+                    unwrapped1423 = deconstruct_result1422
+                    pretty_csv_data(pp, unwrapped1423)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("iceberg_data"))
-                        _t1872 = _get_oneof_field(_dollar_dollar, :iceberg_data)
+                        _t1880 = _get_oneof_field(_dollar_dollar, :iceberg_data)
                     else
-                        _t1872 = nothing
+                        _t1880 = nothing
                     end
-                    deconstruct_result1416 = _t1872
-                    if !isnothing(deconstruct_result1416)
-                        unwrapped1417 = deconstruct_result1416
-                        pretty_iceberg_data(pp, unwrapped1417)
+                    deconstruct_result1420 = _t1880
+                    if !isnothing(deconstruct_result1420)
+                        unwrapped1421 = deconstruct_result1420
+                        pretty_iceberg_data(pp, unwrapped1421)
                     else
                         throw(ParseError("No matching rule for data"))
                     end
@@ -3795,25 +3795,25 @@ function pretty_data(pp::PrettyPrinter, msg::Proto.Data)
 end
 
 function pretty_edb(pp::PrettyPrinter, msg::Proto.EDB)
-    flat1430 = try_flat(pp, msg, pretty_edb)
-    if !isnothing(flat1430)
-        write(pp, flat1430)
+    flat1434 = try_flat(pp, msg, pretty_edb)
+    if !isnothing(flat1434)
+        write(pp, flat1434)
         return nothing
     else
         _dollar_dollar = msg
-        fields1425 = (_dollar_dollar.target_id, _dollar_dollar.path, _dollar_dollar.types,)
-        unwrapped_fields1426 = fields1425
+        fields1429 = (_dollar_dollar.target_id, _dollar_dollar.path, _dollar_dollar.types,)
+        unwrapped_fields1430 = fields1429
         write(pp, "(edb")
         indent_sexp!(pp)
         newline(pp)
-        field1427 = unwrapped_fields1426[1]
-        pretty_relation_id(pp, field1427)
+        field1431 = unwrapped_fields1430[1]
+        pretty_relation_id(pp, field1431)
         newline(pp)
-        field1428 = unwrapped_fields1426[2]
-        pretty_edb_path(pp, field1428)
+        field1432 = unwrapped_fields1430[2]
+        pretty_edb_path(pp, field1432)
         newline(pp)
-        field1429 = unwrapped_fields1426[3]
-        pretty_edb_types(pp, field1429)
+        field1433 = unwrapped_fields1430[3]
+        pretty_edb_types(pp, field1433)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3821,20 +3821,20 @@ function pretty_edb(pp::PrettyPrinter, msg::Proto.EDB)
 end
 
 function pretty_edb_path(pp::PrettyPrinter, msg::Vector{String})
-    flat1434 = try_flat(pp, msg, pretty_edb_path)
-    if !isnothing(flat1434)
-        write(pp, flat1434)
+    flat1438 = try_flat(pp, msg, pretty_edb_path)
+    if !isnothing(flat1438)
+        write(pp, flat1438)
         return nothing
     else
-        fields1431 = msg
+        fields1435 = msg
         write(pp, "[")
         indent!(pp)
-        for (i1873, elem1432) in enumerate(fields1431)
-            i1433 = i1873 - 1
-            if (i1433 > 0)
+        for (i1881, elem1436) in enumerate(fields1435)
+            i1437 = i1881 - 1
+            if (i1437 > 0)
                 newline(pp)
             end
-            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1432))
+            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1436))
         end
         dedent!(pp)
         write(pp, "]")
@@ -3843,20 +3843,20 @@ function pretty_edb_path(pp::PrettyPrinter, msg::Vector{String})
 end
 
 function pretty_edb_types(pp::PrettyPrinter, msg::Vector{Proto.var"#Type"})
-    flat1438 = try_flat(pp, msg, pretty_edb_types)
-    if !isnothing(flat1438)
-        write(pp, flat1438)
+    flat1442 = try_flat(pp, msg, pretty_edb_types)
+    if !isnothing(flat1442)
+        write(pp, flat1442)
         return nothing
     else
-        fields1435 = msg
+        fields1439 = msg
         write(pp, "[")
         indent!(pp)
-        for (i1874, elem1436) in enumerate(fields1435)
-            i1437 = i1874 - 1
-            if (i1437 > 0)
+        for (i1882, elem1440) in enumerate(fields1439)
+            i1441 = i1882 - 1
+            if (i1441 > 0)
                 newline(pp)
             end
-            pretty_type(pp, elem1436)
+            pretty_type(pp, elem1440)
         end
         dedent!(pp)
         write(pp, "]")
@@ -3865,22 +3865,22 @@ function pretty_edb_types(pp::PrettyPrinter, msg::Vector{Proto.var"#Type"})
 end
 
 function pretty_betree_relation(pp::PrettyPrinter, msg::Proto.BeTreeRelation)
-    flat1443 = try_flat(pp, msg, pretty_betree_relation)
-    if !isnothing(flat1443)
-        write(pp, flat1443)
+    flat1447 = try_flat(pp, msg, pretty_betree_relation)
+    if !isnothing(flat1447)
+        write(pp, flat1447)
         return nothing
     else
         _dollar_dollar = msg
-        fields1439 = (_dollar_dollar.name, _dollar_dollar.relation_info,)
-        unwrapped_fields1440 = fields1439
+        fields1443 = (_dollar_dollar.name, _dollar_dollar.relation_info,)
+        unwrapped_fields1444 = fields1443
         write(pp, "(betree_relation")
         indent_sexp!(pp)
         newline(pp)
-        field1441 = unwrapped_fields1440[1]
-        pretty_relation_id(pp, field1441)
+        field1445 = unwrapped_fields1444[1]
+        pretty_relation_id(pp, field1445)
         newline(pp)
-        field1442 = unwrapped_fields1440[2]
-        pretty_betree_info(pp, field1442)
+        field1446 = unwrapped_fields1444[2]
+        pretty_betree_info(pp, field1446)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3888,26 +3888,26 @@ function pretty_betree_relation(pp::PrettyPrinter, msg::Proto.BeTreeRelation)
 end
 
 function pretty_betree_info(pp::PrettyPrinter, msg::Proto.BeTreeInfo)
-    flat1449 = try_flat(pp, msg, pretty_betree_info)
-    if !isnothing(flat1449)
-        write(pp, flat1449)
+    flat1453 = try_flat(pp, msg, pretty_betree_info)
+    if !isnothing(flat1453)
+        write(pp, flat1453)
         return nothing
     else
         _dollar_dollar = msg
-        _t1875 = deconstruct_betree_info_config(pp, _dollar_dollar)
-        fields1444 = (_dollar_dollar.key_types, _dollar_dollar.value_types, _t1875,)
-        unwrapped_fields1445 = fields1444
+        _t1883 = deconstruct_betree_info_config(pp, _dollar_dollar)
+        fields1448 = (_dollar_dollar.key_types, _dollar_dollar.value_types, _t1883,)
+        unwrapped_fields1449 = fields1448
         write(pp, "(betree_info")
         indent_sexp!(pp)
         newline(pp)
-        field1446 = unwrapped_fields1445[1]
-        pretty_betree_info_key_types(pp, field1446)
+        field1450 = unwrapped_fields1449[1]
+        pretty_betree_info_key_types(pp, field1450)
         newline(pp)
-        field1447 = unwrapped_fields1445[2]
-        pretty_betree_info_value_types(pp, field1447)
+        field1451 = unwrapped_fields1449[2]
+        pretty_betree_info_value_types(pp, field1451)
         newline(pp)
-        field1448 = unwrapped_fields1445[3]
-        pretty_config_dict(pp, field1448)
+        field1452 = unwrapped_fields1449[3]
+        pretty_config_dict(pp, field1452)
         dedent!(pp)
         write(pp, ")")
     end
@@ -3915,43 +3915,18 @@ function pretty_betree_info(pp::PrettyPrinter, msg::Proto.BeTreeInfo)
 end
 
 function pretty_betree_info_key_types(pp::PrettyPrinter, msg::Vector{Proto.var"#Type"})
-    flat1453 = try_flat(pp, msg, pretty_betree_info_key_types)
-    if !isnothing(flat1453)
-        write(pp, flat1453)
-        return nothing
-    else
-        fields1450 = msg
-        write(pp, "(key_types")
-        indent_sexp!(pp)
-        if !isempty(fields1450)
-            newline(pp)
-            for (i1876, elem1451) in enumerate(fields1450)
-                i1452 = i1876 - 1
-                if (i1452 > 0)
-                    newline(pp)
-                end
-                pretty_type(pp, elem1451)
-            end
-        end
-        dedent!(pp)
-        write(pp, ")")
-    end
-    return nothing
-end
-
-function pretty_betree_info_value_types(pp::PrettyPrinter, msg::Vector{Proto.var"#Type"})
-    flat1457 = try_flat(pp, msg, pretty_betree_info_value_types)
+    flat1457 = try_flat(pp, msg, pretty_betree_info_key_types)
     if !isnothing(flat1457)
         write(pp, flat1457)
         return nothing
     else
         fields1454 = msg
-        write(pp, "(value_types")
+        write(pp, "(key_types")
         indent_sexp!(pp)
         if !isempty(fields1454)
             newline(pp)
-            for (i1877, elem1455) in enumerate(fields1454)
-                i1456 = i1877 - 1
+            for (i1884, elem1455) in enumerate(fields1454)
+                i1456 = i1884 - 1
                 if (i1456 > 0)
                     newline(pp)
                 end
@@ -3964,40 +3939,65 @@ function pretty_betree_info_value_types(pp::PrettyPrinter, msg::Vector{Proto.var
     return nothing
 end
 
+function pretty_betree_info_value_types(pp::PrettyPrinter, msg::Vector{Proto.var"#Type"})
+    flat1461 = try_flat(pp, msg, pretty_betree_info_value_types)
+    if !isnothing(flat1461)
+        write(pp, flat1461)
+        return nothing
+    else
+        fields1458 = msg
+        write(pp, "(value_types")
+        indent_sexp!(pp)
+        if !isempty(fields1458)
+            newline(pp)
+            for (i1885, elem1459) in enumerate(fields1458)
+                i1460 = i1885 - 1
+                if (i1460 > 0)
+                    newline(pp)
+                end
+                pretty_type(pp, elem1459)
+            end
+        end
+        dedent!(pp)
+        write(pp, ")")
+    end
+    return nothing
+end
+
 function pretty_csv_data(pp::PrettyPrinter, msg::Proto.CSVData)
-    flat1467 = try_flat(pp, msg, pretty_csv_data)
-    if !isnothing(flat1467)
-        write(pp, flat1467)
+    flat1471 = try_flat(pp, msg, pretty_csv_data)
+    if !isnothing(flat1471)
+        write(pp, flat1471)
         return nothing
     else
         _dollar_dollar = msg
-        _t1878 = deconstruct_csv_data_columns_optional(pp, _dollar_dollar)
-        _t1879 = deconstruct_csv_data_relations_optional(pp, _dollar_dollar)
-        fields1458 = (_dollar_dollar.locator, _dollar_dollar.config, _t1878, _t1879, _dollar_dollar.asof,)
-        unwrapped_fields1459 = fields1458
+        _t1886 = deconstruct_csv_data_columns_optional(pp, _dollar_dollar)
+        _t1887 = deconstruct_csv_data_relations_optional(pp, _dollar_dollar)
+        fields1462 = (_dollar_dollar.locator, _dollar_dollar.config, _t1886, _t1887, _dollar_dollar.asof,)
+        unwrapped_fields1463 = fields1462
         write(pp, "(csv_data")
         indent_sexp!(pp)
         newline(pp)
-        field1460 = unwrapped_fields1459[1]
-        pretty_csvlocator(pp, field1460)
+        field1464 = unwrapped_fields1463[1]
+        pretty_csvlocator(pp, field1464)
         newline(pp)
-        field1461 = unwrapped_fields1459[2]
-        pretty_csv_config(pp, field1461)
-        field1462 = unwrapped_fields1459[3]
-        if !isnothing(field1462)
+        field1465 = unwrapped_fields1463[2]
+        pretty_csv_config(pp, field1465)
+        field1466 = unwrapped_fields1463[3]
+        if !isnothing(field1466)
             newline(pp)
-            opt_val1463 = field1462
-            pretty_gnf_columns(pp, opt_val1463)
+            opt_val1467 = field1466
+            pretty_gnf_columns(pp, opt_val1467)
         end
-        field1464 = unwrapped_fields1459[4]
-        if !isnothing(field1464)
+        field1468 = unwrapped_fields1463[4]
+        if !isnothing(field1468)
             newline(pp)
-            opt_val1465 = field1464
-            pretty_target_relations(pp, opt_val1465)
+            opt_val1469 = field1468
+            pretty_target_relations(pp, opt_val1469)
         end
         newline(pp)
-        field1466 = unwrapped_fields1459[5]
-        pretty_csv_asof(pp, field1466)
+        field1470 = unwrapped_fields1463[5]
+        pretty_csv_asof(pp, field1470)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4005,48 +4005,48 @@ function pretty_csv_data(pp::PrettyPrinter, msg::Proto.CSVData)
 end
 
 function pretty_csvlocator(pp::PrettyPrinter, msg::Proto.CSVLocator)
-    flat1476 = try_flat(pp, msg, pretty_csvlocator)
-    if !isnothing(flat1476)
-        write(pp, flat1476)
+    flat1480 = try_flat(pp, msg, pretty_csvlocator)
+    if !isnothing(flat1480)
+        write(pp, flat1480)
         return nothing
     else
         _dollar_dollar = msg
         if !isempty(_dollar_dollar.paths)
-            _t1880 = _dollar_dollar.paths
+            _t1888 = _dollar_dollar.paths
         else
-            _t1880 = nothing
+            _t1888 = nothing
         end
         if String(copy(_dollar_dollar.inline_data)) != ""
-            _t1881 = String(copy(_dollar_dollar.inline_data))
+            _t1889 = String(copy(_dollar_dollar.inline_data))
         else
-            _t1881 = nothing
+            _t1889 = nothing
         end
         if _dollar_dollar.skip_missing_files
-            _t1882 = true
+            _t1890 = true
         else
-            _t1882 = nothing
+            _t1890 = nothing
         end
-        fields1468 = (_t1880, _t1881, _t1882,)
-        unwrapped_fields1469 = fields1468
+        fields1472 = (_t1888, _t1889, _t1890,)
+        unwrapped_fields1473 = fields1472
         write(pp, "(csv_locator")
         indent_sexp!(pp)
-        field1470 = unwrapped_fields1469[1]
-        if !isnothing(field1470)
-            newline(pp)
-            opt_val1471 = field1470
-            pretty_csv_locator_paths(pp, opt_val1471)
-        end
-        field1472 = unwrapped_fields1469[2]
-        if !isnothing(field1472)
-            newline(pp)
-            opt_val1473 = field1472
-            pretty_csv_locator_inline_data(pp, opt_val1473)
-        end
-        field1474 = unwrapped_fields1469[3]
+        field1474 = unwrapped_fields1473[1]
         if !isnothing(field1474)
             newline(pp)
             opt_val1475 = field1474
-            pretty_csv_locator_skip_missing_files(pp, opt_val1475)
+            pretty_csv_locator_paths(pp, opt_val1475)
+        end
+        field1476 = unwrapped_fields1473[2]
+        if !isnothing(field1476)
+            newline(pp)
+            opt_val1477 = field1476
+            pretty_csv_locator_inline_data(pp, opt_val1477)
+        end
+        field1478 = unwrapped_fields1473[3]
+        if !isnothing(field1478)
+            newline(pp)
+            opt_val1479 = field1478
+            pretty_csv_locator_skip_missing_files(pp, opt_val1479)
         end
         dedent!(pp)
         write(pp, ")")
@@ -4055,22 +4055,22 @@ function pretty_csvlocator(pp::PrettyPrinter, msg::Proto.CSVLocator)
 end
 
 function pretty_csv_locator_paths(pp::PrettyPrinter, msg::Vector{String})
-    flat1480 = try_flat(pp, msg, pretty_csv_locator_paths)
-    if !isnothing(flat1480)
-        write(pp, flat1480)
+    flat1484 = try_flat(pp, msg, pretty_csv_locator_paths)
+    if !isnothing(flat1484)
+        write(pp, flat1484)
         return nothing
     else
-        fields1477 = msg
+        fields1481 = msg
         write(pp, "(paths")
         indent_sexp!(pp)
-        if !isempty(fields1477)
+        if !isempty(fields1481)
             newline(pp)
-            for (i1883, elem1478) in enumerate(fields1477)
-                i1479 = i1883 - 1
-                if (i1479 > 0)
+            for (i1891, elem1482) in enumerate(fields1481)
+                i1483 = i1891 - 1
+                if (i1483 > 0)
                     newline(pp)
                 end
-                write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1478))
+                write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1482))
             end
         end
         dedent!(pp)
@@ -4080,16 +4080,16 @@ function pretty_csv_locator_paths(pp::PrettyPrinter, msg::Vector{String})
 end
 
 function pretty_csv_locator_inline_data(pp::PrettyPrinter, msg::String)
-    flat1482 = try_flat(pp, msg, pretty_csv_locator_inline_data)
-    if !isnothing(flat1482)
-        write(pp, flat1482)
+    flat1486 = try_flat(pp, msg, pretty_csv_locator_inline_data)
+    if !isnothing(flat1486)
+        write(pp, flat1486)
         return nothing
     else
-        fields1481 = msg
+        fields1485 = msg
         write(pp, "(inline_data")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(pp, fields1481))
+        write(pp, format_string(pp, fields1485))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4097,16 +4097,16 @@ function pretty_csv_locator_inline_data(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_csv_locator_skip_missing_files(pp::PrettyPrinter, msg::Bool)
-    flat1484 = try_flat(pp, msg, pretty_csv_locator_skip_missing_files)
-    if !isnothing(flat1484)
-        write(pp, flat1484)
+    flat1488 = try_flat(pp, msg, pretty_csv_locator_skip_missing_files)
+    if !isnothing(flat1488)
+        write(pp, flat1488)
         return nothing
     else
-        fields1483 = msg
+        fields1487 = msg
         write(pp, "(skip_missing_files")
         indent_sexp!(pp)
         newline(pp)
-        pretty_boolean_value(pp, fields1483)
+        pretty_boolean_value(pp, fields1487)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4114,26 +4114,26 @@ function pretty_csv_locator_skip_missing_files(pp::PrettyPrinter, msg::Bool)
 end
 
 function pretty_csv_config(pp::PrettyPrinter, msg::Proto.CSVConfig)
-    flat1490 = try_flat(pp, msg, pretty_csv_config)
-    if !isnothing(flat1490)
-        write(pp, flat1490)
+    flat1494 = try_flat(pp, msg, pretty_csv_config)
+    if !isnothing(flat1494)
+        write(pp, flat1494)
         return nothing
     else
         _dollar_dollar = msg
-        _t1884 = deconstruct_csv_config(pp, _dollar_dollar)
-        _t1885 = deconstruct_csv_storage_integration_optional(pp, _dollar_dollar)
-        fields1485 = (_t1884, _t1885,)
-        unwrapped_fields1486 = fields1485
+        _t1892 = deconstruct_csv_config(pp, _dollar_dollar)
+        _t1893 = deconstruct_csv_storage_integration_optional(pp, _dollar_dollar)
+        fields1489 = (_t1892, _t1893,)
+        unwrapped_fields1490 = fields1489
         write(pp, "(csv_config")
         indent_sexp!(pp)
         newline(pp)
-        field1487 = unwrapped_fields1486[1]
-        pretty_config_dict(pp, field1487)
-        field1488 = unwrapped_fields1486[2]
-        if !isnothing(field1488)
+        field1491 = unwrapped_fields1490[1]
+        pretty_config_dict(pp, field1491)
+        field1492 = unwrapped_fields1490[2]
+        if !isnothing(field1492)
             newline(pp)
-            opt_val1489 = field1488
-            pretty__storage_integration(pp, opt_val1489)
+            opt_val1493 = field1492
+            pretty__storage_integration(pp, opt_val1493)
         end
         dedent!(pp)
         write(pp, ")")
@@ -4142,16 +4142,16 @@ function pretty_csv_config(pp::PrettyPrinter, msg::Proto.CSVConfig)
 end
 
 function pretty__storage_integration(pp::PrettyPrinter, msg::Vector{Tuple{String, Proto.Value}})
-    flat1492 = try_flat(pp, msg, pretty__storage_integration)
-    if !isnothing(flat1492)
-        write(pp, flat1492)
+    flat1496 = try_flat(pp, msg, pretty__storage_integration)
+    if !isnothing(flat1496)
+        write(pp, flat1496)
         return nothing
     else
-        fields1491 = msg
+        fields1495 = msg
         write(pp, "(storage_integration")
         indent_sexp!(pp)
         newline(pp)
-        pretty_config_dict(pp, fields1491)
+        pretty_config_dict(pp, fields1495)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4159,22 +4159,22 @@ function pretty__storage_integration(pp::PrettyPrinter, msg::Vector{Tuple{String
 end
 
 function pretty_gnf_columns(pp::PrettyPrinter, msg::Vector{Proto.GNFColumn})
-    flat1496 = try_flat(pp, msg, pretty_gnf_columns)
-    if !isnothing(flat1496)
-        write(pp, flat1496)
+    flat1500 = try_flat(pp, msg, pretty_gnf_columns)
+    if !isnothing(flat1500)
+        write(pp, flat1500)
         return nothing
     else
-        fields1493 = msg
+        fields1497 = msg
         write(pp, "(columns")
         indent_sexp!(pp)
-        if !isempty(fields1493)
+        if !isempty(fields1497)
             newline(pp)
-            for (i1886, elem1494) in enumerate(fields1493)
-                i1495 = i1886 - 1
-                if (i1495 > 0)
+            for (i1894, elem1498) in enumerate(fields1497)
+                i1499 = i1894 - 1
+                if (i1499 > 0)
                     newline(pp)
                 end
-                pretty_gnf_column(pp, elem1494)
+                pretty_gnf_column(pp, elem1498)
             end
         end
         dedent!(pp)
@@ -4184,39 +4184,39 @@ function pretty_gnf_columns(pp::PrettyPrinter, msg::Vector{Proto.GNFColumn})
 end
 
 function pretty_gnf_column(pp::PrettyPrinter, msg::Proto.GNFColumn)
-    flat1505 = try_flat(pp, msg, pretty_gnf_column)
-    if !isnothing(flat1505)
-        write(pp, flat1505)
+    flat1509 = try_flat(pp, msg, pretty_gnf_column)
+    if !isnothing(flat1509)
+        write(pp, flat1509)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("target_id"))
-            _t1887 = _dollar_dollar.target_id
+            _t1895 = _dollar_dollar.target_id
         else
-            _t1887 = nothing
+            _t1895 = nothing
         end
-        fields1497 = (_dollar_dollar.column_path, _t1887, _dollar_dollar.types,)
-        unwrapped_fields1498 = fields1497
+        fields1501 = (_dollar_dollar.column_path, _t1895, _dollar_dollar.types,)
+        unwrapped_fields1502 = fields1501
         write(pp, "(column")
         indent_sexp!(pp)
         newline(pp)
-        field1499 = unwrapped_fields1498[1]
-        pretty_gnf_column_path(pp, field1499)
-        field1500 = unwrapped_fields1498[2]
-        if !isnothing(field1500)
+        field1503 = unwrapped_fields1502[1]
+        pretty_gnf_column_path(pp, field1503)
+        field1504 = unwrapped_fields1502[2]
+        if !isnothing(field1504)
             newline(pp)
-            opt_val1501 = field1500
-            pretty_relation_id(pp, opt_val1501)
+            opt_val1505 = field1504
+            pretty_relation_id(pp, opt_val1505)
         end
         newline(pp)
         write(pp, "[")
-        field1502 = unwrapped_fields1498[3]
-        for (i1888, elem1503) in enumerate(field1502)
-            i1504 = i1888 - 1
-            if (i1504 > 0)
+        field1506 = unwrapped_fields1502[3]
+        for (i1896, elem1507) in enumerate(field1506)
+            i1508 = i1896 - 1
+            if (i1508 > 0)
                 newline(pp)
             end
-            pretty_type(pp, elem1503)
+            pretty_type(pp, elem1507)
         end
         write(pp, "]")
         dedent!(pp)
@@ -4226,39 +4226,39 @@ function pretty_gnf_column(pp::PrettyPrinter, msg::Proto.GNFColumn)
 end
 
 function pretty_gnf_column_path(pp::PrettyPrinter, msg::Vector{String})
-    flat1512 = try_flat(pp, msg, pretty_gnf_column_path)
-    if !isnothing(flat1512)
-        write(pp, flat1512)
+    flat1516 = try_flat(pp, msg, pretty_gnf_column_path)
+    if !isnothing(flat1516)
+        write(pp, flat1516)
         return nothing
     else
         _dollar_dollar = msg
         if length(_dollar_dollar) == 1
-            _t1889 = _dollar_dollar[1]
+            _t1897 = _dollar_dollar[1]
         else
-            _t1889 = nothing
+            _t1897 = nothing
         end
-        deconstruct_result1510 = _t1889
-        if !isnothing(deconstruct_result1510)
-            unwrapped1511 = deconstruct_result1510
-            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped1511))
+        deconstruct_result1514 = _t1897
+        if !isnothing(deconstruct_result1514)
+            unwrapped1515 = deconstruct_result1514
+            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped1515))
         else
             _dollar_dollar = msg
             if length(_dollar_dollar) != 1
-                _t1890 = _dollar_dollar
+                _t1898 = _dollar_dollar
             else
-                _t1890 = nothing
+                _t1898 = nothing
             end
-            deconstruct_result1506 = _t1890
-            if !isnothing(deconstruct_result1506)
-                unwrapped1507 = deconstruct_result1506
+            deconstruct_result1510 = _t1898
+            if !isnothing(deconstruct_result1510)
+                unwrapped1511 = deconstruct_result1510
                 write(pp, "[")
                 indent!(pp)
-                for (i1891, elem1508) in enumerate(unwrapped1507)
-                    i1509 = i1891 - 1
-                    if (i1509 > 0)
+                for (i1899, elem1512) in enumerate(unwrapped1511)
+                    i1513 = i1899 - 1
+                    if (i1513 > 0)
                         newline(pp)
                     end
-                    write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1508))
+                    write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1512))
                 end
                 dedent!(pp)
                 write(pp, "]")
@@ -4271,29 +4271,29 @@ function pretty_gnf_column_path(pp::PrettyPrinter, msg::Vector{String})
 end
 
 function pretty_target_relations(pp::PrettyPrinter, msg::Proto.TargetRelations)
-    flat1519 = try_flat(pp, msg, pretty_target_relations)
-    if !isnothing(flat1519)
-        write(pp, flat1519)
+    flat1523 = try_flat(pp, msg, pretty_target_relations)
+    if !isnothing(flat1523)
+        write(pp, flat1523)
         return nothing
     else
         _dollar_dollar = msg
-        _t1892 = deconstruct_relation_keys(pp, _dollar_dollar)
-        _t1893 = deconstruct_load_errors_optional(pp, _dollar_dollar)
-        fields1513 = (_t1892, _dollar_dollar, _t1893,)
-        unwrapped_fields1514 = fields1513
+        _t1900 = deconstruct_relation_keys(pp, _dollar_dollar)
+        _t1901 = deconstruct_load_errors_optional(pp, _dollar_dollar)
+        fields1517 = (_t1900, _dollar_dollar, _t1901,)
+        unwrapped_fields1518 = fields1517
         write(pp, "(relations")
         indent_sexp!(pp)
         newline(pp)
-        field1515 = unwrapped_fields1514[1]
-        pretty_relation_keys(pp, field1515)
+        field1519 = unwrapped_fields1518[1]
+        pretty_relation_keys(pp, field1519)
         newline(pp)
-        field1516 = unwrapped_fields1514[2]
-        pretty_relation_body(pp, field1516)
-        field1517 = unwrapped_fields1514[3]
-        if !isnothing(field1517)
+        field1520 = unwrapped_fields1518[2]
+        pretty_relation_body(pp, field1520)
+        field1521 = unwrapped_fields1518[3]
+        if !isnothing(field1521)
             newline(pp)
-            opt_val1518 = field1517
-            pretty_load_errors(pp, opt_val1518)
+            opt_val1522 = field1521
+            pretty_load_errors(pp, opt_val1522)
         end
         dedent!(pp)
         write(pp, ")")
@@ -4302,30 +4302,30 @@ function pretty_target_relations(pp::PrettyPrinter, msg::Proto.TargetRelations)
 end
 
 function pretty_relation_keys(pp::PrettyPrinter, msg::Tuple{Vector{Proto.NamedColumn}, Bool})
-    flat1526 = try_flat(pp, msg, pretty_relation_keys)
-    if !isnothing(flat1526)
-        write(pp, flat1526)
+    flat1530 = try_flat(pp, msg, pretty_relation_keys)
+    if !isnothing(flat1530)
+        write(pp, flat1530)
         return nothing
     else
         _dollar_dollar = msg
         if !_dollar_dollar[2]
-            _t1894 = _dollar_dollar[1]
+            _t1902 = _dollar_dollar[1]
         else
-            _t1894 = nothing
+            _t1902 = nothing
         end
-        deconstruct_result1522 = _t1894
-        if !isnothing(deconstruct_result1522)
-            unwrapped1523 = deconstruct_result1522
+        deconstruct_result1526 = _t1902
+        if !isnothing(deconstruct_result1526)
+            unwrapped1527 = deconstruct_result1526
             write(pp, "(keys")
             indent_sexp!(pp)
-            if !isempty(unwrapped1523)
+            if !isempty(unwrapped1527)
                 newline(pp)
-                for (i1895, elem1524) in enumerate(unwrapped1523)
-                    i1525 = i1895 - 1
-                    if (i1525 > 0)
+                for (i1903, elem1528) in enumerate(unwrapped1527)
+                    i1529 = i1903 - 1
+                    if (i1529 > 0)
                         newline(pp)
                     end
-                    pretty_named_column(pp, elem1524)
+                    pretty_named_column(pp, elem1528)
                 end
             end
             dedent!(pp)
@@ -4333,13 +4333,13 @@ function pretty_relation_keys(pp::PrettyPrinter, msg::Tuple{Vector{Proto.NamedCo
         else
             _dollar_dollar = msg
             if _dollar_dollar[2]
-                _t1896 = ()
+                _t1904 = ()
             else
-                _t1896 = nothing
+                _t1904 = nothing
             end
-            deconstruct_result1520 = _t1896
-            if !isnothing(deconstruct_result1520)
-                unwrapped1521 = deconstruct_result1520
+            deconstruct_result1524 = _t1904
+            if !isnothing(deconstruct_result1524)
+                unwrapped1525 = deconstruct_result1524
                 write(pp, "(keys")
                 newline(pp)
                 write(pp, "synthetic)")
@@ -4352,22 +4352,22 @@ function pretty_relation_keys(pp::PrettyPrinter, msg::Tuple{Vector{Proto.NamedCo
 end
 
 function pretty_named_column(pp::PrettyPrinter, msg::Proto.NamedColumn)
-    flat1531 = try_flat(pp, msg, pretty_named_column)
-    if !isnothing(flat1531)
-        write(pp, flat1531)
+    flat1535 = try_flat(pp, msg, pretty_named_column)
+    if !isnothing(flat1535)
+        write(pp, flat1535)
         return nothing
     else
         _dollar_dollar = msg
-        fields1527 = (_dollar_dollar.name, _dollar_dollar.var"#type",)
-        unwrapped_fields1528 = fields1527
+        fields1531 = (_dollar_dollar.name, _dollar_dollar.var"#type",)
+        unwrapped_fields1532 = fields1531
         write(pp, "(column")
         indent_sexp!(pp)
         newline(pp)
-        field1529 = unwrapped_fields1528[1]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1529))
+        field1533 = unwrapped_fields1532[1]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1533))
         newline(pp)
-        field1530 = unwrapped_fields1528[2]
-        pretty_type(pp, field1530)
+        field1534 = unwrapped_fields1532[2]
+        pretty_type(pp, field1534)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4375,36 +4375,36 @@ function pretty_named_column(pp::PrettyPrinter, msg::Proto.NamedColumn)
 end
 
 function pretty_relation_body(pp::PrettyPrinter, msg::Proto.TargetRelations)
-    flat1538 = try_flat(pp, msg, pretty_relation_body)
-    if !isnothing(flat1538)
-        write(pp, flat1538)
+    flat1542 = try_flat(pp, msg, pretty_relation_body)
+    if !isnothing(flat1542)
+        write(pp, flat1542)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("plain"))
-            _t1897 = _get_oneof_field(_dollar_dollar, :plain).targets
+            _t1905 = _get_oneof_field(_dollar_dollar, :plain).targets
         else
-            _t1897 = nothing
+            _t1905 = nothing
         end
-        deconstruct_result1536 = _t1897
-        if !isnothing(deconstruct_result1536)
-            unwrapped1537 = deconstruct_result1536
-            pretty_non_cdc_relations(pp, unwrapped1537)
+        deconstruct_result1540 = _t1905
+        if !isnothing(deconstruct_result1540)
+            unwrapped1541 = deconstruct_result1540
+            pretty_non_cdc_relations(pp, unwrapped1541)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("cdc"))
-                _t1898 = (_get_oneof_field(_dollar_dollar, :cdc).inserts, _get_oneof_field(_dollar_dollar, :cdc).deletes,)
+                _t1906 = (_get_oneof_field(_dollar_dollar, :cdc).inserts, _get_oneof_field(_dollar_dollar, :cdc).deletes,)
             else
-                _t1898 = nothing
+                _t1906 = nothing
             end
-            deconstruct_result1532 = _t1898
-            if !isnothing(deconstruct_result1532)
-                unwrapped1533 = deconstruct_result1532
-                field1534 = unwrapped1533[1]
-                pretty_cdc_inserts(pp, field1534)
+            deconstruct_result1536 = _t1906
+            if !isnothing(deconstruct_result1536)
+                unwrapped1537 = deconstruct_result1536
+                field1538 = unwrapped1537[1]
+                pretty_cdc_inserts(pp, field1538)
                 write(pp, " ")
-                field1535 = unwrapped1533[2]
-                pretty_cdc_deletes(pp, field1535)
+                field1539 = unwrapped1537[2]
+                pretty_cdc_deletes(pp, field1539)
             else
                 throw(ParseError("No matching rule for relation_body"))
             end
@@ -4414,46 +4414,46 @@ function pretty_relation_body(pp::PrettyPrinter, msg::Proto.TargetRelations)
 end
 
 function pretty_non_cdc_relations(pp::PrettyPrinter, msg::Vector{Proto.TargetRelation})
-    flat1542 = try_flat(pp, msg, pretty_non_cdc_relations)
-    if !isnothing(flat1542)
-        write(pp, flat1542)
+    flat1546 = try_flat(pp, msg, pretty_non_cdc_relations)
+    if !isnothing(flat1546)
+        write(pp, flat1546)
         return nothing
     else
-        fields1539 = msg
-        for (i1899, elem1540) in enumerate(fields1539)
-            i1541 = i1899 - 1
-            if (i1541 > 0)
+        fields1543 = msg
+        for (i1907, elem1544) in enumerate(fields1543)
+            i1545 = i1907 - 1
+            if (i1545 > 0)
                 newline(pp)
             end
-            pretty_target_relation(pp, elem1540)
+            pretty_target_relation(pp, elem1544)
         end
     end
     return nothing
 end
 
 function pretty_target_relation(pp::PrettyPrinter, msg::Proto.TargetRelation)
-    flat1549 = try_flat(pp, msg, pretty_target_relation)
-    if !isnothing(flat1549)
-        write(pp, flat1549)
+    flat1553 = try_flat(pp, msg, pretty_target_relation)
+    if !isnothing(flat1553)
+        write(pp, flat1553)
         return nothing
     else
         _dollar_dollar = msg
-        fields1543 = (_dollar_dollar.target_id, _dollar_dollar.values,)
-        unwrapped_fields1544 = fields1543
+        fields1547 = (_dollar_dollar.target_id, _dollar_dollar.values,)
+        unwrapped_fields1548 = fields1547
         write(pp, "(relation")
         indent_sexp!(pp)
         newline(pp)
-        field1545 = unwrapped_fields1544[1]
-        pretty_relation_id(pp, field1545)
-        field1546 = unwrapped_fields1544[2]
-        if !isempty(field1546)
+        field1549 = unwrapped_fields1548[1]
+        pretty_relation_id(pp, field1549)
+        field1550 = unwrapped_fields1548[2]
+        if !isempty(field1550)
             newline(pp)
-            for (i1900, elem1547) in enumerate(field1546)
-                i1548 = i1900 - 1
-                if (i1548 > 0)
+            for (i1908, elem1551) in enumerate(field1550)
+                i1552 = i1908 - 1
+                if (i1552 > 0)
                     newline(pp)
                 end
-                pretty_named_column(pp, elem1547)
+                pretty_named_column(pp, elem1551)
             end
         end
         dedent!(pp)
@@ -4463,43 +4463,18 @@ function pretty_target_relation(pp::PrettyPrinter, msg::Proto.TargetRelation)
 end
 
 function pretty_cdc_inserts(pp::PrettyPrinter, msg::Vector{Proto.TargetRelation})
-    flat1553 = try_flat(pp, msg, pretty_cdc_inserts)
-    if !isnothing(flat1553)
-        write(pp, flat1553)
-        return nothing
-    else
-        fields1550 = msg
-        write(pp, "(inserts")
-        indent_sexp!(pp)
-        if !isempty(fields1550)
-            newline(pp)
-            for (i1901, elem1551) in enumerate(fields1550)
-                i1552 = i1901 - 1
-                if (i1552 > 0)
-                    newline(pp)
-                end
-                pretty_target_relation(pp, elem1551)
-            end
-        end
-        dedent!(pp)
-        write(pp, ")")
-    end
-    return nothing
-end
-
-function pretty_cdc_deletes(pp::PrettyPrinter, msg::Vector{Proto.TargetRelation})
-    flat1557 = try_flat(pp, msg, pretty_cdc_deletes)
+    flat1557 = try_flat(pp, msg, pretty_cdc_inserts)
     if !isnothing(flat1557)
         write(pp, flat1557)
         return nothing
     else
         fields1554 = msg
-        write(pp, "(deletes")
+        write(pp, "(inserts")
         indent_sexp!(pp)
         if !isempty(fields1554)
             newline(pp)
-            for (i1902, elem1555) in enumerate(fields1554)
-                i1556 = i1902 - 1
+            for (i1909, elem1555) in enumerate(fields1554)
+                i1556 = i1909 - 1
                 if (i1556 > 0)
                     newline(pp)
                 end
@@ -4512,17 +4487,42 @@ function pretty_cdc_deletes(pp::PrettyPrinter, msg::Vector{Proto.TargetRelation}
     return nothing
 end
 
-function pretty_load_errors(pp::PrettyPrinter, msg::Proto.RelationId)
-    flat1559 = try_flat(pp, msg, pretty_load_errors)
-    if !isnothing(flat1559)
-        write(pp, flat1559)
+function pretty_cdc_deletes(pp::PrettyPrinter, msg::Vector{Proto.TargetRelation})
+    flat1561 = try_flat(pp, msg, pretty_cdc_deletes)
+    if !isnothing(flat1561)
+        write(pp, flat1561)
         return nothing
     else
         fields1558 = msg
+        write(pp, "(deletes")
+        indent_sexp!(pp)
+        if !isempty(fields1558)
+            newline(pp)
+            for (i1910, elem1559) in enumerate(fields1558)
+                i1560 = i1910 - 1
+                if (i1560 > 0)
+                    newline(pp)
+                end
+                pretty_target_relation(pp, elem1559)
+            end
+        end
+        dedent!(pp)
+        write(pp, ")")
+    end
+    return nothing
+end
+
+function pretty_load_errors(pp::PrettyPrinter, msg::Proto.RelationId)
+    flat1563 = try_flat(pp, msg, pretty_load_errors)
+    if !isnothing(flat1563)
+        write(pp, flat1563)
+        return nothing
+    else
+        fields1562 = msg
         write(pp, "(load_errors")
         indent_sexp!(pp)
         newline(pp)
-        pretty_relation_id(pp, fields1558)
+        pretty_relation_id(pp, fields1562)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4530,16 +4530,16 @@ function pretty_load_errors(pp::PrettyPrinter, msg::Proto.RelationId)
 end
 
 function pretty_csv_asof(pp::PrettyPrinter, msg::String)
-    flat1561 = try_flat(pp, msg, pretty_csv_asof)
-    if !isnothing(flat1561)
-        write(pp, flat1561)
+    flat1565 = try_flat(pp, msg, pretty_csv_asof)
+    if !isnothing(flat1565)
+        write(pp, flat1565)
         return nothing
     else
-        fields1560 = msg
+        fields1564 = msg
         write(pp, "(asof")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1560))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1564))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4547,53 +4547,53 @@ function pretty_csv_asof(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_data(pp::PrettyPrinter, msg::Proto.IcebergData)
-    flat1575 = try_flat(pp, msg, pretty_iceberg_data)
-    if !isnothing(flat1575)
-        write(pp, flat1575)
+    flat1579 = try_flat(pp, msg, pretty_iceberg_data)
+    if !isnothing(flat1579)
+        write(pp, flat1579)
         return nothing
     else
         _dollar_dollar = msg
-        _t1903 = deconstruct_iceberg_data_columns_optional(pp, _dollar_dollar)
-        _t1904 = deconstruct_iceberg_data_relations_optional(pp, _dollar_dollar)
-        _t1905 = deconstruct_iceberg_data_from_snapshot_optional(pp, _dollar_dollar)
-        _t1906 = deconstruct_iceberg_data_to_snapshot_optional(pp, _dollar_dollar)
-        fields1562 = (_dollar_dollar.locator, _dollar_dollar.config, _t1903, _t1904, _t1905, _t1906, _dollar_dollar.returns_delta,)
-        unwrapped_fields1563 = fields1562
+        _t1911 = deconstruct_iceberg_data_columns_optional(pp, _dollar_dollar)
+        _t1912 = deconstruct_iceberg_data_relations_optional(pp, _dollar_dollar)
+        _t1913 = deconstruct_iceberg_data_from_snapshot_optional(pp, _dollar_dollar)
+        _t1914 = deconstruct_iceberg_data_to_snapshot_optional(pp, _dollar_dollar)
+        fields1566 = (_dollar_dollar.locator, _dollar_dollar.config, _t1911, _t1912, _t1913, _t1914, _dollar_dollar.returns_delta,)
+        unwrapped_fields1567 = fields1566
         write(pp, "(iceberg_data")
         indent_sexp!(pp)
         newline(pp)
-        field1564 = unwrapped_fields1563[1]
-        pretty_iceberg_locator(pp, field1564)
+        field1568 = unwrapped_fields1567[1]
+        pretty_iceberg_locator(pp, field1568)
         newline(pp)
-        field1565 = unwrapped_fields1563[2]
-        pretty_iceberg_catalog_config(pp, field1565)
-        field1566 = unwrapped_fields1563[3]
-        if !isnothing(field1566)
-            newline(pp)
-            opt_val1567 = field1566
-            pretty_gnf_columns(pp, opt_val1567)
-        end
-        field1568 = unwrapped_fields1563[4]
-        if !isnothing(field1568)
-            newline(pp)
-            opt_val1569 = field1568
-            pretty_target_relations(pp, opt_val1569)
-        end
-        field1570 = unwrapped_fields1563[5]
+        field1569 = unwrapped_fields1567[2]
+        pretty_iceberg_catalog_config(pp, field1569)
+        field1570 = unwrapped_fields1567[3]
         if !isnothing(field1570)
             newline(pp)
             opt_val1571 = field1570
-            pretty_iceberg_from_snapshot(pp, opt_val1571)
+            pretty_gnf_columns(pp, opt_val1571)
         end
-        field1572 = unwrapped_fields1563[6]
+        field1572 = unwrapped_fields1567[4]
         if !isnothing(field1572)
             newline(pp)
             opt_val1573 = field1572
-            pretty_iceberg_to_snapshot(pp, opt_val1573)
+            pretty_target_relations(pp, opt_val1573)
+        end
+        field1574 = unwrapped_fields1567[5]
+        if !isnothing(field1574)
+            newline(pp)
+            opt_val1575 = field1574
+            pretty_iceberg_from_snapshot(pp, opt_val1575)
+        end
+        field1576 = unwrapped_fields1567[6]
+        if !isnothing(field1576)
+            newline(pp)
+            opt_val1577 = field1576
+            pretty_iceberg_to_snapshot(pp, opt_val1577)
         end
         newline(pp)
-        field1574 = unwrapped_fields1563[7]
-        pretty_boolean_value(pp, field1574)
+        field1578 = unwrapped_fields1567[7]
+        pretty_boolean_value(pp, field1578)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4601,25 +4601,25 @@ function pretty_iceberg_data(pp::PrettyPrinter, msg::Proto.IcebergData)
 end
 
 function pretty_iceberg_locator(pp::PrettyPrinter, msg::Proto.IcebergLocator)
-    flat1581 = try_flat(pp, msg, pretty_iceberg_locator)
-    if !isnothing(flat1581)
-        write(pp, flat1581)
+    flat1585 = try_flat(pp, msg, pretty_iceberg_locator)
+    if !isnothing(flat1585)
+        write(pp, flat1585)
         return nothing
     else
         _dollar_dollar = msg
-        fields1576 = (_dollar_dollar.table_name, _dollar_dollar.namespace, _dollar_dollar.warehouse,)
-        unwrapped_fields1577 = fields1576
+        fields1580 = (_dollar_dollar.table_name, _dollar_dollar.namespace, _dollar_dollar.warehouse,)
+        unwrapped_fields1581 = fields1580
         write(pp, "(iceberg_locator")
         indent_sexp!(pp)
         newline(pp)
-        field1578 = unwrapped_fields1577[1]
-        pretty_iceberg_locator_table_name(pp, field1578)
+        field1582 = unwrapped_fields1581[1]
+        pretty_iceberg_locator_table_name(pp, field1582)
         newline(pp)
-        field1579 = unwrapped_fields1577[2]
-        pretty_iceberg_locator_namespace(pp, field1579)
+        field1583 = unwrapped_fields1581[2]
+        pretty_iceberg_locator_namespace(pp, field1583)
         newline(pp)
-        field1580 = unwrapped_fields1577[3]
-        pretty_iceberg_locator_warehouse(pp, field1580)
+        field1584 = unwrapped_fields1581[3]
+        pretty_iceberg_locator_warehouse(pp, field1584)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4627,16 +4627,16 @@ function pretty_iceberg_locator(pp::PrettyPrinter, msg::Proto.IcebergLocator)
 end
 
 function pretty_iceberg_locator_table_name(pp::PrettyPrinter, msg::String)
-    flat1583 = try_flat(pp, msg, pretty_iceberg_locator_table_name)
-    if !isnothing(flat1583)
-        write(pp, flat1583)
+    flat1587 = try_flat(pp, msg, pretty_iceberg_locator_table_name)
+    if !isnothing(flat1587)
+        write(pp, flat1587)
         return nothing
     else
-        fields1582 = msg
+        fields1586 = msg
         write(pp, "(table_name")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1582))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1586))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4644,22 +4644,22 @@ function pretty_iceberg_locator_table_name(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_locator_namespace(pp::PrettyPrinter, msg::Vector{String})
-    flat1587 = try_flat(pp, msg, pretty_iceberg_locator_namespace)
-    if !isnothing(flat1587)
-        write(pp, flat1587)
+    flat1591 = try_flat(pp, msg, pretty_iceberg_locator_namespace)
+    if !isnothing(flat1591)
+        write(pp, flat1591)
         return nothing
     else
-        fields1584 = msg
+        fields1588 = msg
         write(pp, "(namespace")
         indent_sexp!(pp)
-        if !isempty(fields1584)
+        if !isempty(fields1588)
             newline(pp)
-            for (i1907, elem1585) in enumerate(fields1584)
-                i1586 = i1907 - 1
-                if (i1586 > 0)
+            for (i1915, elem1589) in enumerate(fields1588)
+                i1590 = i1915 - 1
+                if (i1590 > 0)
                     newline(pp)
                 end
-                write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1585))
+                write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, elem1589))
             end
         end
         dedent!(pp)
@@ -4669,16 +4669,16 @@ function pretty_iceberg_locator_namespace(pp::PrettyPrinter, msg::Vector{String}
 end
 
 function pretty_iceberg_locator_warehouse(pp::PrettyPrinter, msg::String)
-    flat1589 = try_flat(pp, msg, pretty_iceberg_locator_warehouse)
-    if !isnothing(flat1589)
-        write(pp, flat1589)
+    flat1593 = try_flat(pp, msg, pretty_iceberg_locator_warehouse)
+    if !isnothing(flat1593)
+        write(pp, flat1593)
         return nothing
     else
-        fields1588 = msg
+        fields1592 = msg
         write(pp, "(warehouse")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1588))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1592))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4686,32 +4686,32 @@ function pretty_iceberg_locator_warehouse(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_catalog_config(pp::PrettyPrinter, msg::Proto.IcebergCatalogConfig)
-    flat1597 = try_flat(pp, msg, pretty_iceberg_catalog_config)
-    if !isnothing(flat1597)
-        write(pp, flat1597)
+    flat1601 = try_flat(pp, msg, pretty_iceberg_catalog_config)
+    if !isnothing(flat1601)
+        write(pp, flat1601)
         return nothing
     else
         _dollar_dollar = msg
-        _t1908 = deconstruct_iceberg_catalog_config_scope_optional(pp, _dollar_dollar)
-        fields1590 = (_dollar_dollar.catalog_uri, _t1908, sort([(k, v) for (k, v) in _dollar_dollar.properties]), sort([(k, v) for (k, v) in _dollar_dollar.auth_properties]),)
-        unwrapped_fields1591 = fields1590
+        _t1916 = deconstruct_iceberg_catalog_config_scope_optional(pp, _dollar_dollar)
+        fields1594 = (_dollar_dollar.catalog_uri, _t1916, sort([(k, v) for (k, v) in _dollar_dollar.properties]), sort([(k, v) for (k, v) in _dollar_dollar.auth_properties]),)
+        unwrapped_fields1595 = fields1594
         write(pp, "(iceberg_catalog_config")
         indent_sexp!(pp)
         newline(pp)
-        field1592 = unwrapped_fields1591[1]
-        pretty_iceberg_catalog_uri(pp, field1592)
-        field1593 = unwrapped_fields1591[2]
-        if !isnothing(field1593)
+        field1596 = unwrapped_fields1595[1]
+        pretty_iceberg_catalog_uri(pp, field1596)
+        field1597 = unwrapped_fields1595[2]
+        if !isnothing(field1597)
             newline(pp)
-            opt_val1594 = field1593
-            pretty_iceberg_catalog_config_scope(pp, opt_val1594)
+            opt_val1598 = field1597
+            pretty_iceberg_catalog_config_scope(pp, opt_val1598)
         end
         newline(pp)
-        field1595 = unwrapped_fields1591[3]
-        pretty_iceberg_properties(pp, field1595)
+        field1599 = unwrapped_fields1595[3]
+        pretty_iceberg_properties(pp, field1599)
         newline(pp)
-        field1596 = unwrapped_fields1591[4]
-        pretty_iceberg_auth_properties(pp, field1596)
+        field1600 = unwrapped_fields1595[4]
+        pretty_iceberg_auth_properties(pp, field1600)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4719,16 +4719,16 @@ function pretty_iceberg_catalog_config(pp::PrettyPrinter, msg::Proto.IcebergCata
 end
 
 function pretty_iceberg_catalog_uri(pp::PrettyPrinter, msg::String)
-    flat1599 = try_flat(pp, msg, pretty_iceberg_catalog_uri)
-    if !isnothing(flat1599)
-        write(pp, flat1599)
+    flat1603 = try_flat(pp, msg, pretty_iceberg_catalog_uri)
+    if !isnothing(flat1603)
+        write(pp, flat1603)
         return nothing
     else
-        fields1598 = msg
+        fields1602 = msg
         write(pp, "(catalog_uri")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1598))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1602))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4736,16 +4736,16 @@ function pretty_iceberg_catalog_uri(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_catalog_config_scope(pp::PrettyPrinter, msg::String)
-    flat1601 = try_flat(pp, msg, pretty_iceberg_catalog_config_scope)
-    if !isnothing(flat1601)
-        write(pp, flat1601)
+    flat1605 = try_flat(pp, msg, pretty_iceberg_catalog_config_scope)
+    if !isnothing(flat1605)
+        write(pp, flat1605)
         return nothing
     else
-        fields1600 = msg
+        fields1604 = msg
         write(pp, "(scope")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1600))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1604))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4753,22 +4753,22 @@ function pretty_iceberg_catalog_config_scope(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_properties(pp::PrettyPrinter, msg::Vector{Tuple{String, String}})
-    flat1605 = try_flat(pp, msg, pretty_iceberg_properties)
-    if !isnothing(flat1605)
-        write(pp, flat1605)
+    flat1609 = try_flat(pp, msg, pretty_iceberg_properties)
+    if !isnothing(flat1609)
+        write(pp, flat1609)
         return nothing
     else
-        fields1602 = msg
+        fields1606 = msg
         write(pp, "(properties")
         indent_sexp!(pp)
-        if !isempty(fields1602)
+        if !isempty(fields1606)
             newline(pp)
-            for (i1909, elem1603) in enumerate(fields1602)
-                i1604 = i1909 - 1
-                if (i1604 > 0)
+            for (i1917, elem1607) in enumerate(fields1606)
+                i1608 = i1917 - 1
+                if (i1608 > 0)
                     newline(pp)
                 end
-                pretty_iceberg_property_entry(pp, elem1603)
+                pretty_iceberg_property_entry(pp, elem1607)
             end
         end
         dedent!(pp)
@@ -4778,22 +4778,22 @@ function pretty_iceberg_properties(pp::PrettyPrinter, msg::Vector{Tuple{String, 
 end
 
 function pretty_iceberg_property_entry(pp::PrettyPrinter, msg::Tuple{String, String})
-    flat1610 = try_flat(pp, msg, pretty_iceberg_property_entry)
-    if !isnothing(flat1610)
-        write(pp, flat1610)
+    flat1614 = try_flat(pp, msg, pretty_iceberg_property_entry)
+    if !isnothing(flat1614)
+        write(pp, flat1614)
         return nothing
     else
         _dollar_dollar = msg
-        fields1606 = (_dollar_dollar[1], _dollar_dollar[2],)
-        unwrapped_fields1607 = fields1606
+        fields1610 = (_dollar_dollar[1], _dollar_dollar[2],)
+        unwrapped_fields1611 = fields1610
         write(pp, "(prop")
         indent_sexp!(pp)
         newline(pp)
-        field1608 = unwrapped_fields1607[1]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1608))
+        field1612 = unwrapped_fields1611[1]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1612))
         newline(pp)
-        field1609 = unwrapped_fields1607[2]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1609))
+        field1613 = unwrapped_fields1611[2]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1613))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4801,22 +4801,22 @@ function pretty_iceberg_property_entry(pp::PrettyPrinter, msg::Tuple{String, Str
 end
 
 function pretty_iceberg_auth_properties(pp::PrettyPrinter, msg::Vector{Tuple{String, String}})
-    flat1614 = try_flat(pp, msg, pretty_iceberg_auth_properties)
-    if !isnothing(flat1614)
-        write(pp, flat1614)
+    flat1618 = try_flat(pp, msg, pretty_iceberg_auth_properties)
+    if !isnothing(flat1618)
+        write(pp, flat1618)
         return nothing
     else
-        fields1611 = msg
+        fields1615 = msg
         write(pp, "(auth_properties")
         indent_sexp!(pp)
-        if !isempty(fields1611)
+        if !isempty(fields1615)
             newline(pp)
-            for (i1910, elem1612) in enumerate(fields1611)
-                i1613 = i1910 - 1
-                if (i1613 > 0)
+            for (i1918, elem1616) in enumerate(fields1615)
+                i1617 = i1918 - 1
+                if (i1617 > 0)
                     newline(pp)
                 end
-                pretty_iceberg_masked_property_entry(pp, elem1612)
+                pretty_iceberg_masked_property_entry(pp, elem1616)
             end
         end
         dedent!(pp)
@@ -4826,23 +4826,23 @@ function pretty_iceberg_auth_properties(pp::PrettyPrinter, msg::Vector{Tuple{Str
 end
 
 function pretty_iceberg_masked_property_entry(pp::PrettyPrinter, msg::Tuple{String, String})
-    flat1619 = try_flat(pp, msg, pretty_iceberg_masked_property_entry)
-    if !isnothing(flat1619)
-        write(pp, flat1619)
+    flat1623 = try_flat(pp, msg, pretty_iceberg_masked_property_entry)
+    if !isnothing(flat1623)
+        write(pp, flat1623)
         return nothing
     else
         _dollar_dollar = msg
-        _t1911 = mask_secret_value(pp, _dollar_dollar)
-        fields1615 = (_dollar_dollar[1], _t1911,)
-        unwrapped_fields1616 = fields1615
+        _t1919 = mask_secret_value(pp, _dollar_dollar)
+        fields1619 = (_dollar_dollar[1], _t1919,)
+        unwrapped_fields1620 = fields1619
         write(pp, "(prop")
         indent_sexp!(pp)
         newline(pp)
-        field1617 = unwrapped_fields1616[1]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1617))
+        field1621 = unwrapped_fields1620[1]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1621))
         newline(pp)
-        field1618 = unwrapped_fields1616[2]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1618))
+        field1622 = unwrapped_fields1620[2]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1622))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4850,16 +4850,16 @@ function pretty_iceberg_masked_property_entry(pp::PrettyPrinter, msg::Tuple{Stri
 end
 
 function pretty_iceberg_from_snapshot(pp::PrettyPrinter, msg::String)
-    flat1621 = try_flat(pp, msg, pretty_iceberg_from_snapshot)
-    if !isnothing(flat1621)
-        write(pp, flat1621)
+    flat1625 = try_flat(pp, msg, pretty_iceberg_from_snapshot)
+    if !isnothing(flat1625)
+        write(pp, flat1625)
         return nothing
     else
-        fields1620 = msg
+        fields1624 = msg
         write(pp, "(from_snapshot")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1620))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1624))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4867,16 +4867,16 @@ function pretty_iceberg_from_snapshot(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_iceberg_to_snapshot(pp::PrettyPrinter, msg::String)
-    flat1623 = try_flat(pp, msg, pretty_iceberg_to_snapshot)
-    if !isnothing(flat1623)
-        write(pp, flat1623)
+    flat1627 = try_flat(pp, msg, pretty_iceberg_to_snapshot)
+    if !isnothing(flat1627)
+        write(pp, flat1627)
         return nothing
     else
-        fields1622 = msg
+        fields1626 = msg
         write(pp, "(to_snapshot")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1622))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1626))
         dedent!(pp)
         write(pp, ")")
     end
@@ -4884,18 +4884,18 @@ function pretty_iceberg_to_snapshot(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_undefine(pp::PrettyPrinter, msg::Proto.Undefine)
-    flat1626 = try_flat(pp, msg, pretty_undefine)
-    if !isnothing(flat1626)
-        write(pp, flat1626)
+    flat1630 = try_flat(pp, msg, pretty_undefine)
+    if !isnothing(flat1630)
+        write(pp, flat1630)
         return nothing
     else
         _dollar_dollar = msg
-        fields1624 = _dollar_dollar.fragment_id
-        unwrapped_fields1625 = fields1624
+        fields1628 = _dollar_dollar.fragment_id
+        unwrapped_fields1629 = fields1628
         write(pp, "(undefine")
         indent_sexp!(pp)
         newline(pp)
-        pretty_fragment_id(pp, unwrapped_fields1625)
+        pretty_fragment_id(pp, unwrapped_fields1629)
         dedent!(pp)
         write(pp, ")")
     end
@@ -4903,24 +4903,24 @@ function pretty_undefine(pp::PrettyPrinter, msg::Proto.Undefine)
 end
 
 function pretty_context(pp::PrettyPrinter, msg::Proto.Context)
-    flat1631 = try_flat(pp, msg, pretty_context)
-    if !isnothing(flat1631)
-        write(pp, flat1631)
+    flat1635 = try_flat(pp, msg, pretty_context)
+    if !isnothing(flat1635)
+        write(pp, flat1635)
         return nothing
     else
         _dollar_dollar = msg
-        fields1627 = _dollar_dollar.relations
-        unwrapped_fields1628 = fields1627
+        fields1631 = _dollar_dollar.relations
+        unwrapped_fields1632 = fields1631
         write(pp, "(context")
         indent_sexp!(pp)
-        if !isempty(unwrapped_fields1628)
+        if !isempty(unwrapped_fields1632)
             newline(pp)
-            for (i1912, elem1629) in enumerate(unwrapped_fields1628)
-                i1630 = i1912 - 1
-                if (i1630 > 0)
+            for (i1920, elem1633) in enumerate(unwrapped_fields1632)
+                i1634 = i1920 - 1
+                if (i1634 > 0)
                     newline(pp)
                 end
-                pretty_relation_id(pp, elem1629)
+                pretty_relation_id(pp, elem1633)
             end
         end
         dedent!(pp)
@@ -4930,28 +4930,28 @@ function pretty_context(pp::PrettyPrinter, msg::Proto.Context)
 end
 
 function pretty_snapshot(pp::PrettyPrinter, msg::Proto.Snapshot)
-    flat1638 = try_flat(pp, msg, pretty_snapshot)
-    if !isnothing(flat1638)
-        write(pp, flat1638)
+    flat1642 = try_flat(pp, msg, pretty_snapshot)
+    if !isnothing(flat1642)
+        write(pp, flat1642)
         return nothing
     else
         _dollar_dollar = msg
-        fields1632 = (_dollar_dollar.prefix, _dollar_dollar.mappings,)
-        unwrapped_fields1633 = fields1632
+        fields1636 = (_dollar_dollar.prefix, _dollar_dollar.mappings,)
+        unwrapped_fields1637 = fields1636
         write(pp, "(snapshot")
         indent_sexp!(pp)
         newline(pp)
-        field1634 = unwrapped_fields1633[1]
-        pretty_edb_path(pp, field1634)
-        field1635 = unwrapped_fields1633[2]
-        if !isempty(field1635)
+        field1638 = unwrapped_fields1637[1]
+        pretty_edb_path(pp, field1638)
+        field1639 = unwrapped_fields1637[2]
+        if !isempty(field1639)
             newline(pp)
-            for (i1913, elem1636) in enumerate(field1635)
-                i1637 = i1913 - 1
-                if (i1637 > 0)
+            for (i1921, elem1640) in enumerate(field1639)
+                i1641 = i1921 - 1
+                if (i1641 > 0)
                     newline(pp)
                 end
-                pretty_snapshot_mapping(pp, elem1636)
+                pretty_snapshot_mapping(pp, elem1640)
             end
         end
         dedent!(pp)
@@ -4961,40 +4961,40 @@ function pretty_snapshot(pp::PrettyPrinter, msg::Proto.Snapshot)
 end
 
 function pretty_snapshot_mapping(pp::PrettyPrinter, msg::Proto.SnapshotMapping)
-    flat1643 = try_flat(pp, msg, pretty_snapshot_mapping)
-    if !isnothing(flat1643)
-        write(pp, flat1643)
+    flat1647 = try_flat(pp, msg, pretty_snapshot_mapping)
+    if !isnothing(flat1647)
+        write(pp, flat1647)
         return nothing
     else
         _dollar_dollar = msg
-        fields1639 = (_dollar_dollar.destination_path, _dollar_dollar.source_relation,)
-        unwrapped_fields1640 = fields1639
-        field1641 = unwrapped_fields1640[1]
-        pretty_edb_path(pp, field1641)
+        fields1643 = (_dollar_dollar.destination_path, _dollar_dollar.source_relation,)
+        unwrapped_fields1644 = fields1643
+        field1645 = unwrapped_fields1644[1]
+        pretty_edb_path(pp, field1645)
         write(pp, " ")
-        field1642 = unwrapped_fields1640[2]
-        pretty_relation_id(pp, field1642)
+        field1646 = unwrapped_fields1644[2]
+        pretty_relation_id(pp, field1646)
     end
     return nothing
 end
 
 function pretty_epoch_reads(pp::PrettyPrinter, msg::Vector{Proto.Read})
-    flat1647 = try_flat(pp, msg, pretty_epoch_reads)
-    if !isnothing(flat1647)
-        write(pp, flat1647)
+    flat1651 = try_flat(pp, msg, pretty_epoch_reads)
+    if !isnothing(flat1651)
+        write(pp, flat1651)
         return nothing
     else
-        fields1644 = msg
+        fields1648 = msg
         write(pp, "(reads")
         indent_sexp!(pp)
-        if !isempty(fields1644)
+        if !isempty(fields1648)
             newline(pp)
-            for (i1914, elem1645) in enumerate(fields1644)
-                i1646 = i1914 - 1
-                if (i1646 > 0)
+            for (i1922, elem1649) in enumerate(fields1648)
+                i1650 = i1922 - 1
+                if (i1650 > 0)
                     newline(pp)
                 end
-                pretty_read(pp, elem1645)
+                pretty_read(pp, elem1649)
             end
         end
         dedent!(pp)
@@ -5004,65 +5004,65 @@ function pretty_epoch_reads(pp::PrettyPrinter, msg::Vector{Proto.Read})
 end
 
 function pretty_read(pp::PrettyPrinter, msg::Proto.Read)
-    flat1658 = try_flat(pp, msg, pretty_read)
-    if !isnothing(flat1658)
-        write(pp, flat1658)
+    flat1662 = try_flat(pp, msg, pretty_read)
+    if !isnothing(flat1662)
+        write(pp, flat1662)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("demand"))
-            _t1915 = _get_oneof_field(_dollar_dollar, :demand)
+            _t1923 = _get_oneof_field(_dollar_dollar, :demand)
         else
-            _t1915 = nothing
+            _t1923 = nothing
         end
-        deconstruct_result1656 = _t1915
-        if !isnothing(deconstruct_result1656)
-            unwrapped1657 = deconstruct_result1656
-            pretty_demand(pp, unwrapped1657)
+        deconstruct_result1660 = _t1923
+        if !isnothing(deconstruct_result1660)
+            unwrapped1661 = deconstruct_result1660
+            pretty_demand(pp, unwrapped1661)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("output"))
-                _t1916 = _get_oneof_field(_dollar_dollar, :output)
+                _t1924 = _get_oneof_field(_dollar_dollar, :output)
             else
-                _t1916 = nothing
+                _t1924 = nothing
             end
-            deconstruct_result1654 = _t1916
-            if !isnothing(deconstruct_result1654)
-                unwrapped1655 = deconstruct_result1654
-                pretty_output(pp, unwrapped1655)
+            deconstruct_result1658 = _t1924
+            if !isnothing(deconstruct_result1658)
+                unwrapped1659 = deconstruct_result1658
+                pretty_output(pp, unwrapped1659)
             else
                 _dollar_dollar = msg
                 if _has_proto_field(_dollar_dollar, Symbol("what_if"))
-                    _t1917 = _get_oneof_field(_dollar_dollar, :what_if)
+                    _t1925 = _get_oneof_field(_dollar_dollar, :what_if)
                 else
-                    _t1917 = nothing
+                    _t1925 = nothing
                 end
-                deconstruct_result1652 = _t1917
-                if !isnothing(deconstruct_result1652)
-                    unwrapped1653 = deconstruct_result1652
-                    pretty_what_if(pp, unwrapped1653)
+                deconstruct_result1656 = _t1925
+                if !isnothing(deconstruct_result1656)
+                    unwrapped1657 = deconstruct_result1656
+                    pretty_what_if(pp, unwrapped1657)
                 else
                     _dollar_dollar = msg
                     if _has_proto_field(_dollar_dollar, Symbol("abort"))
-                        _t1918 = _get_oneof_field(_dollar_dollar, :abort)
+                        _t1926 = _get_oneof_field(_dollar_dollar, :abort)
                     else
-                        _t1918 = nothing
+                        _t1926 = nothing
                     end
-                    deconstruct_result1650 = _t1918
-                    if !isnothing(deconstruct_result1650)
-                        unwrapped1651 = deconstruct_result1650
-                        pretty_abort(pp, unwrapped1651)
+                    deconstruct_result1654 = _t1926
+                    if !isnothing(deconstruct_result1654)
+                        unwrapped1655 = deconstruct_result1654
+                        pretty_abort(pp, unwrapped1655)
                     else
                         _dollar_dollar = msg
                         if _has_proto_field(_dollar_dollar, Symbol("#export"))
-                            _t1919 = _get_oneof_field(_dollar_dollar, :var"#export")
+                            _t1927 = _get_oneof_field(_dollar_dollar, :var"#export")
                         else
-                            _t1919 = nothing
+                            _t1927 = nothing
                         end
-                        deconstruct_result1648 = _t1919
-                        if !isnothing(deconstruct_result1648)
-                            unwrapped1649 = deconstruct_result1648
-                            pretty_export(pp, unwrapped1649)
+                        deconstruct_result1652 = _t1927
+                        if !isnothing(deconstruct_result1652)
+                            unwrapped1653 = deconstruct_result1652
+                            pretty_export(pp, unwrapped1653)
                         else
                             throw(ParseError("No matching rule for read"))
                         end
@@ -5075,18 +5075,18 @@ function pretty_read(pp::PrettyPrinter, msg::Proto.Read)
 end
 
 function pretty_demand(pp::PrettyPrinter, msg::Proto.Demand)
-    flat1661 = try_flat(pp, msg, pretty_demand)
-    if !isnothing(flat1661)
-        write(pp, flat1661)
+    flat1665 = try_flat(pp, msg, pretty_demand)
+    if !isnothing(flat1665)
+        write(pp, flat1665)
         return nothing
     else
         _dollar_dollar = msg
-        fields1659 = _dollar_dollar.relation_id
-        unwrapped_fields1660 = fields1659
+        fields1663 = _dollar_dollar.relation_id
+        unwrapped_fields1664 = fields1663
         write(pp, "(demand")
         indent_sexp!(pp)
         newline(pp)
-        pretty_relation_id(pp, unwrapped_fields1660)
+        pretty_relation_id(pp, unwrapped_fields1664)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5094,22 +5094,22 @@ function pretty_demand(pp::PrettyPrinter, msg::Proto.Demand)
 end
 
 function pretty_output(pp::PrettyPrinter, msg::Proto.Output)
-    flat1666 = try_flat(pp, msg, pretty_output)
-    if !isnothing(flat1666)
-        write(pp, flat1666)
+    flat1670 = try_flat(pp, msg, pretty_output)
+    if !isnothing(flat1670)
+        write(pp, flat1670)
         return nothing
     else
         _dollar_dollar = msg
-        fields1662 = (_dollar_dollar.name, _dollar_dollar.relation_id,)
-        unwrapped_fields1663 = fields1662
+        fields1666 = (_dollar_dollar.name, _dollar_dollar.relation_id,)
+        unwrapped_fields1667 = fields1666
         write(pp, "(output")
         indent_sexp!(pp)
         newline(pp)
-        field1664 = unwrapped_fields1663[1]
-        pretty_name(pp, field1664)
+        field1668 = unwrapped_fields1667[1]
+        pretty_name(pp, field1668)
         newline(pp)
-        field1665 = unwrapped_fields1663[2]
-        pretty_relation_id(pp, field1665)
+        field1669 = unwrapped_fields1667[2]
+        pretty_relation_id(pp, field1669)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5117,22 +5117,22 @@ function pretty_output(pp::PrettyPrinter, msg::Proto.Output)
 end
 
 function pretty_what_if(pp::PrettyPrinter, msg::Proto.WhatIf)
-    flat1671 = try_flat(pp, msg, pretty_what_if)
-    if !isnothing(flat1671)
-        write(pp, flat1671)
+    flat1675 = try_flat(pp, msg, pretty_what_if)
+    if !isnothing(flat1675)
+        write(pp, flat1675)
         return nothing
     else
         _dollar_dollar = msg
-        fields1667 = (_dollar_dollar.branch, _dollar_dollar.epoch,)
-        unwrapped_fields1668 = fields1667
+        fields1671 = (_dollar_dollar.branch, _dollar_dollar.epoch,)
+        unwrapped_fields1672 = fields1671
         write(pp, "(what_if")
         indent_sexp!(pp)
         newline(pp)
-        field1669 = unwrapped_fields1668[1]
-        pretty_name(pp, field1669)
+        field1673 = unwrapped_fields1672[1]
+        pretty_name(pp, field1673)
         newline(pp)
-        field1670 = unwrapped_fields1668[2]
-        pretty_epoch(pp, field1670)
+        field1674 = unwrapped_fields1672[2]
+        pretty_epoch(pp, field1674)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5140,30 +5140,30 @@ function pretty_what_if(pp::PrettyPrinter, msg::Proto.WhatIf)
 end
 
 function pretty_abort(pp::PrettyPrinter, msg::Proto.Abort)
-    flat1677 = try_flat(pp, msg, pretty_abort)
-    if !isnothing(flat1677)
-        write(pp, flat1677)
+    flat1681 = try_flat(pp, msg, pretty_abort)
+    if !isnothing(flat1681)
+        write(pp, flat1681)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar.name != "abort"
-            _t1920 = _dollar_dollar.name
+            _t1928 = _dollar_dollar.name
         else
-            _t1920 = nothing
+            _t1928 = nothing
         end
-        fields1672 = (_t1920, _dollar_dollar.relation_id,)
-        unwrapped_fields1673 = fields1672
+        fields1676 = (_t1928, _dollar_dollar.relation_id,)
+        unwrapped_fields1677 = fields1676
         write(pp, "(abort")
         indent_sexp!(pp)
-        field1674 = unwrapped_fields1673[1]
-        if !isnothing(field1674)
+        field1678 = unwrapped_fields1677[1]
+        if !isnothing(field1678)
             newline(pp)
-            opt_val1675 = field1674
-            pretty_name(pp, opt_val1675)
+            opt_val1679 = field1678
+            pretty_name(pp, opt_val1679)
         end
         newline(pp)
-        field1676 = unwrapped_fields1673[2]
-        pretty_relation_id(pp, field1676)
+        field1680 = unwrapped_fields1677[2]
+        pretty_relation_id(pp, field1680)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5171,40 +5171,40 @@ function pretty_abort(pp::PrettyPrinter, msg::Proto.Abort)
 end
 
 function pretty_export(pp::PrettyPrinter, msg::Proto.Export)
-    flat1682 = try_flat(pp, msg, pretty_export)
-    if !isnothing(flat1682)
-        write(pp, flat1682)
+    flat1686 = try_flat(pp, msg, pretty_export)
+    if !isnothing(flat1686)
+        write(pp, flat1686)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("csv_config"))
-            _t1921 = _get_oneof_field(_dollar_dollar, :csv_config)
+            _t1929 = _get_oneof_field(_dollar_dollar, :csv_config)
         else
-            _t1921 = nothing
+            _t1929 = nothing
         end
-        deconstruct_result1680 = _t1921
-        if !isnothing(deconstruct_result1680)
-            unwrapped1681 = deconstruct_result1680
+        deconstruct_result1684 = _t1929
+        if !isnothing(deconstruct_result1684)
+            unwrapped1685 = deconstruct_result1684
             write(pp, "(export")
             indent_sexp!(pp)
             newline(pp)
-            pretty_export_csv_config(pp, unwrapped1681)
+            pretty_export_csv_config(pp, unwrapped1685)
             dedent!(pp)
             write(pp, ")")
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("iceberg_config"))
-                _t1922 = _get_oneof_field(_dollar_dollar, :iceberg_config)
+                _t1930 = _get_oneof_field(_dollar_dollar, :iceberg_config)
             else
-                _t1922 = nothing
+                _t1930 = nothing
             end
-            deconstruct_result1678 = _t1922
-            if !isnothing(deconstruct_result1678)
-                unwrapped1679 = deconstruct_result1678
+            deconstruct_result1682 = _t1930
+            if !isnothing(deconstruct_result1682)
+                unwrapped1683 = deconstruct_result1682
                 write(pp, "(export_iceberg")
                 indent_sexp!(pp)
                 newline(pp)
-                pretty_export_iceberg_config(pp, unwrapped1679)
+                pretty_export_iceberg_config(pp, unwrapped1683)
                 dedent!(pp)
                 write(pp, ")")
             else
@@ -5216,56 +5216,67 @@ function pretty_export(pp::PrettyPrinter, msg::Proto.Export)
 end
 
 function pretty_export_csv_config(pp::PrettyPrinter, msg::Proto.ExportCSVConfig)
-    flat1693 = try_flat(pp, msg, pretty_export_csv_config)
-    if !isnothing(flat1693)
-        write(pp, flat1693)
+    flat1699 = try_flat(pp, msg, pretty_export_csv_config)
+    if !isnothing(flat1699)
+        write(pp, flat1699)
         return nothing
     else
         _dollar_dollar = msg
         if length(_dollar_dollar.data_columns) == 0
-            _t1924 = deconstruct_export_csv_output_location(pp, _dollar_dollar)
-            _t1923 = (_t1924, _dollar_dollar.csv_source, _dollar_dollar.csv_config,)
+            _t1932 = deconstruct_export_csv_output_location(pp, _dollar_dollar)
+            if _dollar_dollar.exact_path
+                _t1933 = true
+            else
+                _t1933 = nothing
+            end
+            _t1931 = (_t1932, _t1933, _dollar_dollar.csv_source, _dollar_dollar.csv_config,)
         else
-            _t1923 = nothing
+            _t1931 = nothing
         end
-        deconstruct_result1688 = _t1923
-        if !isnothing(deconstruct_result1688)
-            unwrapped1689 = deconstruct_result1688
+        deconstruct_result1692 = _t1931
+        if !isnothing(deconstruct_result1692)
+            unwrapped1693 = deconstruct_result1692
             write(pp, "(export_csv_config_v2")
             indent_sexp!(pp)
             newline(pp)
-            field1690 = unwrapped1689[1]
-            pretty_export_csv_output_location(pp, field1690)
+            field1694 = unwrapped1693[1]
+            pretty_export_csv_output_location(pp, field1694)
+            field1695 = unwrapped1693[2]
+            if !isnothing(field1695)
+                newline(pp)
+                opt_val1696 = field1695
+                pretty_export_csv_exact_path(pp, opt_val1696)
+            end
             newline(pp)
-            field1691 = unwrapped1689[2]
-            pretty_export_csv_source(pp, field1691)
+            field1697 = unwrapped1693[3]
+            pretty_export_csv_source(pp, field1697)
             newline(pp)
-            field1692 = unwrapped1689[3]
-            pretty_csv_config(pp, field1692)
+            field1698 = unwrapped1693[4]
+            pretty_csv_config(pp, field1698)
             dedent!(pp)
             write(pp, ")")
         else
             _dollar_dollar = msg
             if length(_dollar_dollar.data_columns) != 0
-                _t1926 = deconstruct_export_csv_config(pp, _dollar_dollar)
-                _t1925 = (_dollar_dollar.path, _dollar_dollar.data_columns, _t1926,)
+                _t1935 = deconstruct_export_csv_config(pp, _dollar_dollar)
+                _t1934 = (_dollar_dollar.path, _dollar_dollar.data_columns, _t1935,)
             else
-                _t1925 = nothing
+                _t1934 = nothing
             end
-            deconstruct_result1683 = _t1925
-            if !isnothing(deconstruct_result1683)
-                unwrapped1684 = deconstruct_result1683
+            deconstruct_result1687 = _t1934
+            if !isnothing(deconstruct_result1687)
+                unwrapped1688 = deconstruct_result1687
                 write(pp, "(export_csv_config")
                 indent_sexp!(pp)
                 newline(pp)
-                field1685 = unwrapped1684[1]
-                pretty_export_csv_path(pp, field1685)
+                field1689 = unwrapped1688[1]
+                pretty_export_csv_path(pp, field1689)
                 newline(pp)
-                field1686 = unwrapped1684[2]
-                pretty_export_csv_columns_list(pp, field1686)
+                field1690 = unwrapped1688[2]
+                pretty_export_csv_columns_list(pp, field1690)
                 newline(pp)
-                field1687 = unwrapped1684[3]
-                pretty_config_dict(pp, field1687)
+                field1691 = unwrapped1688[3]
+                pretty_config_dict(pp, field1691)
                 dedent!(pp)
                 write(pp, ")")
             else
@@ -5277,40 +5288,40 @@ function pretty_export_csv_config(pp::PrettyPrinter, msg::Proto.ExportCSVConfig)
 end
 
 function pretty_export_csv_output_location(pp::PrettyPrinter, msg::Tuple{String, String})
-    flat1698 = try_flat(pp, msg, pretty_export_csv_output_location)
-    if !isnothing(flat1698)
-        write(pp, flat1698)
+    flat1704 = try_flat(pp, msg, pretty_export_csv_output_location)
+    if !isnothing(flat1704)
+        write(pp, flat1704)
         return nothing
     else
         _dollar_dollar = msg
         if _dollar_dollar[1] != ""
-            _t1927 = _dollar_dollar[1]
+            _t1936 = _dollar_dollar[1]
         else
-            _t1927 = nothing
+            _t1936 = nothing
         end
-        deconstruct_result1696 = _t1927
-        if !isnothing(deconstruct_result1696)
-            unwrapped1697 = deconstruct_result1696
+        deconstruct_result1702 = _t1936
+        if !isnothing(deconstruct_result1702)
+            unwrapped1703 = deconstruct_result1702
             write(pp, "(path")
             indent_sexp!(pp)
             newline(pp)
-            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped1697))
+            write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, unwrapped1703))
             dedent!(pp)
             write(pp, ")")
         else
             _dollar_dollar = msg
             if _dollar_dollar[2] != ""
-                _t1928 = _dollar_dollar[2]
+                _t1937 = _dollar_dollar[2]
             else
-                _t1928 = nothing
+                _t1937 = nothing
             end
-            deconstruct_result1694 = _t1928
-            if !isnothing(deconstruct_result1694)
-                unwrapped1695 = deconstruct_result1694
+            deconstruct_result1700 = _t1937
+            if !isnothing(deconstruct_result1700)
+                unwrapped1701 = deconstruct_result1700
                 write(pp, "(transaction_output_name")
                 indent_sexp!(pp)
                 newline(pp)
-                pretty_name(pp, unwrapped1695)
+                pretty_name(pp, unwrapped1701)
                 dedent!(pp)
                 write(pp, ")")
             else
@@ -5321,31 +5332,48 @@ function pretty_export_csv_output_location(pp::PrettyPrinter, msg::Tuple{String,
     return nothing
 end
 
+function pretty_export_csv_exact_path(pp::PrettyPrinter, msg::Bool)
+    flat1706 = try_flat(pp, msg, pretty_export_csv_exact_path)
+    if !isnothing(flat1706)
+        write(pp, flat1706)
+        return nothing
+    else
+        fields1705 = msg
+        write(pp, "(exact_path")
+        indent_sexp!(pp)
+        newline(pp)
+        pretty_boolean_value(pp, fields1705)
+        dedent!(pp)
+        write(pp, ")")
+    end
+    return nothing
+end
+
 function pretty_export_csv_source(pp::PrettyPrinter, msg::Proto.ExportCSVSource)
-    flat1705 = try_flat(pp, msg, pretty_export_csv_source)
-    if !isnothing(flat1705)
-        write(pp, flat1705)
+    flat1713 = try_flat(pp, msg, pretty_export_csv_source)
+    if !isnothing(flat1713)
+        write(pp, flat1713)
         return nothing
     else
         _dollar_dollar = msg
         if _has_proto_field(_dollar_dollar, Symbol("gnf_columns"))
-            _t1929 = _get_oneof_field(_dollar_dollar, :gnf_columns).columns
+            _t1938 = _get_oneof_field(_dollar_dollar, :gnf_columns).columns
         else
-            _t1929 = nothing
+            _t1938 = nothing
         end
-        deconstruct_result1701 = _t1929
-        if !isnothing(deconstruct_result1701)
-            unwrapped1702 = deconstruct_result1701
+        deconstruct_result1709 = _t1938
+        if !isnothing(deconstruct_result1709)
+            unwrapped1710 = deconstruct_result1709
             write(pp, "(gnf_columns")
             indent_sexp!(pp)
-            if !isempty(unwrapped1702)
+            if !isempty(unwrapped1710)
                 newline(pp)
-                for (i1930, elem1703) in enumerate(unwrapped1702)
-                    i1704 = i1930 - 1
-                    if (i1704 > 0)
+                for (i1939, elem1711) in enumerate(unwrapped1710)
+                    i1712 = i1939 - 1
+                    if (i1712 > 0)
                         newline(pp)
                     end
-                    pretty_export_csv_column(pp, elem1703)
+                    pretty_export_csv_column(pp, elem1711)
                 end
             end
             dedent!(pp)
@@ -5353,17 +5381,17 @@ function pretty_export_csv_source(pp::PrettyPrinter, msg::Proto.ExportCSVSource)
         else
             _dollar_dollar = msg
             if _has_proto_field(_dollar_dollar, Symbol("table_def"))
-                _t1931 = _get_oneof_field(_dollar_dollar, :table_def)
+                _t1940 = _get_oneof_field(_dollar_dollar, :table_def)
             else
-                _t1931 = nothing
+                _t1940 = nothing
             end
-            deconstruct_result1699 = _t1931
-            if !isnothing(deconstruct_result1699)
-                unwrapped1700 = deconstruct_result1699
+            deconstruct_result1707 = _t1940
+            if !isnothing(deconstruct_result1707)
+                unwrapped1708 = deconstruct_result1707
                 write(pp, "(table_def")
                 indent_sexp!(pp)
                 newline(pp)
-                pretty_relation_id(pp, unwrapped1700)
+                pretty_relation_id(pp, unwrapped1708)
                 dedent!(pp)
                 write(pp, ")")
             else
@@ -5375,22 +5403,22 @@ function pretty_export_csv_source(pp::PrettyPrinter, msg::Proto.ExportCSVSource)
 end
 
 function pretty_export_csv_column(pp::PrettyPrinter, msg::Proto.ExportCSVColumn)
-    flat1710 = try_flat(pp, msg, pretty_export_csv_column)
-    if !isnothing(flat1710)
-        write(pp, flat1710)
+    flat1718 = try_flat(pp, msg, pretty_export_csv_column)
+    if !isnothing(flat1718)
+        write(pp, flat1718)
         return nothing
     else
         _dollar_dollar = msg
-        fields1706 = (_dollar_dollar.column_name, _dollar_dollar.column_data,)
-        unwrapped_fields1707 = fields1706
+        fields1714 = (_dollar_dollar.column_name, _dollar_dollar.column_data,)
+        unwrapped_fields1715 = fields1714
         write(pp, "(column")
         indent_sexp!(pp)
         newline(pp)
-        field1708 = unwrapped_fields1707[1]
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1708))
+        field1716 = unwrapped_fields1715[1]
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, field1716))
         newline(pp)
-        field1709 = unwrapped_fields1707[2]
-        pretty_relation_id(pp, field1709)
+        field1717 = unwrapped_fields1715[2]
+        pretty_relation_id(pp, field1717)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5398,16 +5426,16 @@ function pretty_export_csv_column(pp::PrettyPrinter, msg::Proto.ExportCSVColumn)
 end
 
 function pretty_export_csv_path(pp::PrettyPrinter, msg::String)
-    flat1712 = try_flat(pp, msg, pretty_export_csv_path)
-    if !isnothing(flat1712)
-        write(pp, flat1712)
+    flat1720 = try_flat(pp, msg, pretty_export_csv_path)
+    if !isnothing(flat1720)
+        write(pp, flat1720)
         return nothing
     else
-        fields1711 = msg
+        fields1719 = msg
         write(pp, "(path")
         indent_sexp!(pp)
         newline(pp)
-        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1711))
+        write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, fields1719))
         dedent!(pp)
         write(pp, ")")
     end
@@ -5415,22 +5443,22 @@ function pretty_export_csv_path(pp::PrettyPrinter, msg::String)
 end
 
 function pretty_export_csv_columns_list(pp::PrettyPrinter, msg::Vector{Proto.ExportCSVColumn})
-    flat1716 = try_flat(pp, msg, pretty_export_csv_columns_list)
-    if !isnothing(flat1716)
-        write(pp, flat1716)
+    flat1724 = try_flat(pp, msg, pretty_export_csv_columns_list)
+    if !isnothing(flat1724)
+        write(pp, flat1724)
         return nothing
     else
-        fields1713 = msg
+        fields1721 = msg
         write(pp, "(columns")
         indent_sexp!(pp)
-        if !isempty(fields1713)
+        if !isempty(fields1721)
             newline(pp)
-            for (i1932, elem1714) in enumerate(fields1713)
-                i1715 = i1932 - 1
-                if (i1715 > 0)
+            for (i1941, elem1722) in enumerate(fields1721)
+                i1723 = i1941 - 1
+                if (i1723 > 0)
                     newline(pp)
                 end
-                pretty_export_csv_column(pp, elem1714)
+                pretty_export_csv_column(pp, elem1722)
             end
         end
         dedent!(pp)
@@ -5440,34 +5468,34 @@ function pretty_export_csv_columns_list(pp::PrettyPrinter, msg::Vector{Proto.Exp
 end
 
 function pretty_export_iceberg_config(pp::PrettyPrinter, msg::Proto.ExportIcebergConfig)
-    flat1725 = try_flat(pp, msg, pretty_export_iceberg_config)
-    if !isnothing(flat1725)
-        write(pp, flat1725)
+    flat1733 = try_flat(pp, msg, pretty_export_iceberg_config)
+    if !isnothing(flat1733)
+        write(pp, flat1733)
         return nothing
     else
         _dollar_dollar = msg
-        _t1933 = deconstruct_export_iceberg_config_optional(pp, _dollar_dollar)
-        fields1717 = (_dollar_dollar.locator, _dollar_dollar.config, _dollar_dollar.table_def, sort([(k, v) for (k, v) in _dollar_dollar.table_properties]), _t1933,)
-        unwrapped_fields1718 = fields1717
+        _t1942 = deconstruct_export_iceberg_config_optional(pp, _dollar_dollar)
+        fields1725 = (_dollar_dollar.locator, _dollar_dollar.config, _dollar_dollar.table_def, sort([(k, v) for (k, v) in _dollar_dollar.table_properties]), _t1942,)
+        unwrapped_fields1726 = fields1725
         write(pp, "(export_iceberg_config")
         indent_sexp!(pp)
         newline(pp)
-        field1719 = unwrapped_fields1718[1]
-        pretty_iceberg_locator(pp, field1719)
+        field1727 = unwrapped_fields1726[1]
+        pretty_iceberg_locator(pp, field1727)
         newline(pp)
-        field1720 = unwrapped_fields1718[2]
-        pretty_iceberg_catalog_config(pp, field1720)
+        field1728 = unwrapped_fields1726[2]
+        pretty_iceberg_catalog_config(pp, field1728)
         newline(pp)
-        field1721 = unwrapped_fields1718[3]
-        pretty_export_iceberg_table_def(pp, field1721)
+        field1729 = unwrapped_fields1726[3]
+        pretty_export_iceberg_table_def(pp, field1729)
         newline(pp)
-        field1722 = unwrapped_fields1718[4]
-        pretty_iceberg_table_properties(pp, field1722)
-        field1723 = unwrapped_fields1718[5]
-        if !isnothing(field1723)
+        field1730 = unwrapped_fields1726[4]
+        pretty_iceberg_table_properties(pp, field1730)
+        field1731 = unwrapped_fields1726[5]
+        if !isnothing(field1731)
             newline(pp)
-            opt_val1724 = field1723
-            pretty_config_dict(pp, opt_val1724)
+            opt_val1732 = field1731
+            pretty_config_dict(pp, opt_val1732)
         end
         dedent!(pp)
         write(pp, ")")
@@ -5476,16 +5504,16 @@ function pretty_export_iceberg_config(pp::PrettyPrinter, msg::Proto.ExportIceber
 end
 
 function pretty_export_iceberg_table_def(pp::PrettyPrinter, msg::Proto.RelationId)
-    flat1727 = try_flat(pp, msg, pretty_export_iceberg_table_def)
-    if !isnothing(flat1727)
-        write(pp, flat1727)
+    flat1735 = try_flat(pp, msg, pretty_export_iceberg_table_def)
+    if !isnothing(flat1735)
+        write(pp, flat1735)
         return nothing
     else
-        fields1726 = msg
+        fields1734 = msg
         write(pp, "(table_def")
         indent_sexp!(pp)
         newline(pp)
-        pretty_relation_id(pp, fields1726)
+        pretty_relation_id(pp, fields1734)
         dedent!(pp)
         write(pp, ")")
     end
@@ -5493,22 +5521,22 @@ function pretty_export_iceberg_table_def(pp::PrettyPrinter, msg::Proto.RelationI
 end
 
 function pretty_iceberg_table_properties(pp::PrettyPrinter, msg::Vector{Tuple{String, String}})
-    flat1731 = try_flat(pp, msg, pretty_iceberg_table_properties)
-    if !isnothing(flat1731)
-        write(pp, flat1731)
+    flat1739 = try_flat(pp, msg, pretty_iceberg_table_properties)
+    if !isnothing(flat1739)
+        write(pp, flat1739)
         return nothing
     else
-        fields1728 = msg
+        fields1736 = msg
         write(pp, "(table_properties")
         indent_sexp!(pp)
-        if !isempty(fields1728)
+        if !isempty(fields1736)
             newline(pp)
-            for (i1934, elem1729) in enumerate(fields1728)
-                i1730 = i1934 - 1
-                if (i1730 > 0)
+            for (i1943, elem1737) in enumerate(fields1736)
+                i1738 = i1943 - 1
+                if (i1738 > 0)
                     newline(pp)
                 end
-                pretty_iceberg_property_entry(pp, elem1729)
+                pretty_iceberg_property_entry(pp, elem1737)
             end
         end
         dedent!(pp)
@@ -5523,12 +5551,12 @@ end
 function pretty_debug_info(pp::PrettyPrinter, msg::Proto.DebugInfo)
     write(pp, "(debug_info")
     indent_sexp!(pp)
-    for (i1991, _rid) in enumerate(msg.ids)
-        _idx = i1991 - 1
+    for (i2000, _rid) in enumerate(msg.ids)
+        _idx = i2000 - 1
         newline(pp)
         write(pp, "(")
-        _t1992 = Proto.UInt128Value(low=_rid.id_low, high=_rid.id_high)
-        _pprint_dispatch(pp, _t1992)
+        _t2001 = Proto.UInt128Value(low=_rid.id_low, high=_rid.id_high)
+        _pprint_dispatch(pp, _t2001)
         write(pp, " ")
         write(pp, format_string(DEFAULT_CONSTANT_FORMATTER, pp, msg.orig_names[_idx + 1]))
         write(pp, ")")
@@ -5592,8 +5620,8 @@ function pretty_cdc_targets(pp::PrettyPrinter, msg::Proto.CDCTargets)
     indent_sexp!(pp)
     newline(pp)
     write(pp, ":inserts (")
-    for (i1993, _elem) in enumerate(msg.inserts)
-        _idx = i1993 - 1
+    for (i2002, _elem) in enumerate(msg.inserts)
+        _idx = i2002 - 1
         if (_idx > 0)
             write(pp, " ")
         end
@@ -5602,8 +5630,8 @@ function pretty_cdc_targets(pp::PrettyPrinter, msg::Proto.CDCTargets)
     write(pp, ")")
     newline(pp)
     write(pp, ":deletes (")
-    for (i1994, _elem) in enumerate(msg.deletes)
-        _idx = i1994 - 1
+    for (i2003, _elem) in enumerate(msg.deletes)
+        _idx = i2003 - 1
         if (_idx > 0)
             write(pp, " ")
         end
@@ -5627,8 +5655,8 @@ function pretty_functional_dependency(pp::PrettyPrinter, msg::Proto.FunctionalDe
     _pprint_dispatch(pp, msg.guard)
     newline(pp)
     write(pp, ":keys (")
-    for (i1995, _elem) in enumerate(msg.keys)
-        _idx = i1995 - 1
+    for (i2004, _elem) in enumerate(msg.keys)
+        _idx = i2004 - 1
         if (_idx > 0)
             write(pp, " ")
         end
@@ -5637,8 +5665,8 @@ function pretty_functional_dependency(pp::PrettyPrinter, msg::Proto.FunctionalDe
     write(pp, ")")
     newline(pp)
     write(pp, ":values (")
-    for (i1996, _elem) in enumerate(msg.values)
-        _idx = i1996 - 1
+    for (i2005, _elem) in enumerate(msg.values)
+        _idx = i2005 - 1
         if (_idx > 0)
             write(pp, " ")
         end
@@ -5664,8 +5692,8 @@ function pretty_plain_targets(pp::PrettyPrinter, msg::Proto.PlainTargets)
     indent_sexp!(pp)
     newline(pp)
     write(pp, ":targets (")
-    for (i1997, _elem) in enumerate(msg.targets)
-        _idx = i1997 - 1
+    for (i2006, _elem) in enumerate(msg.targets)
+        _idx = i2006 - 1
         if (_idx > 0)
             write(pp, " ")
         end
@@ -5709,8 +5737,8 @@ function pretty_export_csv_columns(pp::PrettyPrinter, msg::Proto.ExportCSVColumn
     indent_sexp!(pp)
     newline(pp)
     write(pp, ":columns (")
-    for (i1998, _elem) in enumerate(msg.columns)
-        _idx = i1998 - 1
+    for (i2007, _elem) in enumerate(msg.columns)
+        _idx = i2007 - 1
         if (_idx > 0)
             write(pp, " ")
         end

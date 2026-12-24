@@ -114,9 +114,10 @@ class Snapshot(_message.Message):
     def __init__(self, mappings: _Optional[_Iterable[_Union[SnapshotMapping, _Mapping]]] = ..., prefix: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ExportCSVConfig(_message.Message):
-    __slots__ = ("path", "transaction_output_name", "csv_source", "csv_config", "data_columns", "partition_size", "compression", "syntax_header_row", "syntax_missing_string", "syntax_delim", "syntax_quotechar", "syntax_escapechar")
+    __slots__ = ("path", "transaction_output_name", "exact_path", "csv_source", "csv_config", "data_columns", "partition_size", "compression", "syntax_header_row", "syntax_missing_string", "syntax_delim", "syntax_quotechar", "syntax_escapechar")
     PATH_FIELD_NUMBER: _ClassVar[int]
     TRANSACTION_OUTPUT_NAME_FIELD_NUMBER: _ClassVar[int]
+    EXACT_PATH_FIELD_NUMBER: _ClassVar[int]
     CSV_SOURCE_FIELD_NUMBER: _ClassVar[int]
     CSV_CONFIG_FIELD_NUMBER: _ClassVar[int]
     DATA_COLUMNS_FIELD_NUMBER: _ClassVar[int]
@@ -129,6 +130,7 @@ class ExportCSVConfig(_message.Message):
     SYNTAX_ESCAPECHAR_FIELD_NUMBER: _ClassVar[int]
     path: str
     transaction_output_name: str
+    exact_path: bool
     csv_source: ExportCSVSource
     csv_config: _logic_pb2.CSVConfig
     data_columns: _containers.RepeatedCompositeFieldContainer[ExportCSVColumn]
@@ -139,7 +141,7 @@ class ExportCSVConfig(_message.Message):
     syntax_delim: str
     syntax_quotechar: str
     syntax_escapechar: str
-    def __init__(self, path: _Optional[str] = ..., transaction_output_name: _Optional[str] = ..., csv_source: _Optional[_Union[ExportCSVSource, _Mapping]] = ..., csv_config: _Optional[_Union[_logic_pb2.CSVConfig, _Mapping]] = ..., data_columns: _Optional[_Iterable[_Union[ExportCSVColumn, _Mapping]]] = ..., partition_size: _Optional[int] = ..., compression: _Optional[str] = ..., syntax_header_row: _Optional[bool] = ..., syntax_missing_string: _Optional[str] = ..., syntax_delim: _Optional[str] = ..., syntax_quotechar: _Optional[str] = ..., syntax_escapechar: _Optional[str] = ...) -> None: ...
+    def __init__(self, path: _Optional[str] = ..., transaction_output_name: _Optional[str] = ..., exact_path: _Optional[bool] = ..., csv_source: _Optional[_Union[ExportCSVSource, _Mapping]] = ..., csv_config: _Optional[_Union[_logic_pb2.CSVConfig, _Mapping]] = ..., data_columns: _Optional[_Iterable[_Union[ExportCSVColumn, _Mapping]]] = ..., partition_size: _Optional[int] = ..., compression: _Optional[str] = ..., syntax_header_row: _Optional[bool] = ..., syntax_missing_string: _Optional[str] = ..., syntax_delim: _Optional[str] = ..., syntax_quotechar: _Optional[str] = ..., syntax_escapechar: _Optional[str] = ...) -> None: ...
 
 class ExportCSVColumn(_message.Message):
     __slots__ = ("column_name", "column_data")

@@ -1720,6 +1720,12 @@ end
     @test hash(cfg_tx1) == hash(cfg_tx2)
     @test hash(cfg_tx1) != hash(cfg_tx3)
 
+    # exact_path changes where the file is written
+    cfg_exact = ExportCSVConfig(path="/data/output.csv", data_columns=[col1, col2], exact_path=true)
+    @test cfg_exact != cfg1
+    @test !isequal(cfg_exact, cfg1)
+    @test hash(cfg_exact) != hash(cfg1)
+
     # Equality and inequality
     @test cfg1 == cfg2
     @test cfg1 != cfg3

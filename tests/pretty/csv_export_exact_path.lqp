@@ -1,0 +1,77 @@
+(transaction
+  (configure { :ivm.maintenance_level "off" :semantics_version 0})
+  (epoch
+    (writes
+      (define
+        (fragment
+          :f1
+          (def
+            :report
+            ([id::INT value::STRING]
+             (or (and (= id 1) (= value "a")) (and (= id 2) (= value "b")))))
+          (def
+            :col_value
+            ([row::INT v::STRING] (or (and (= row 1) (= v "a")) (and (= row 2) (= v "b"))))))))
+    (reads
+      (export
+        (export_csv_config_v2
+          (path "azure://account.blob.core.windows.net/container/report.csv")
+          (exact_path true)
+          (table_def :report)
+          (csv_config
+            {
+             :csv_compression ""
+             :csv_decimal_separator "."
+             :csv_delimiter ","
+             :csv_encoding "utf-8"
+             :csv_escapechar "\""
+             :csv_header_row 1i32
+             :csv_quotechar "\""
+             :csv_skip 0}
+            (storage_integration { :provider "azure"}))))
+      (export
+        (export_csv_config_v2
+          (path "azure://account.blob.core.windows.net/container/columns.csv")
+          (exact_path true)
+          (gnf_columns (column "value" :col_value))
+          (csv_config
+            {
+             :csv_compression ""
+             :csv_decimal_separator "."
+             :csv_delimiter ","
+             :csv_encoding "utf-8"
+             :csv_escapechar "\""
+             :csv_header_row 1i32
+             :csv_quotechar "\""
+             :csv_skip 0}
+            (storage_integration { :provider "azure"}))))
+      (export
+        (export_csv_config_v2
+          (path "azure://account.blob.core.windows.net/container/suffixed.csv")
+          (table_def :report)
+          (csv_config
+            {
+             :csv_compression ""
+             :csv_decimal_separator "."
+             :csv_delimiter ","
+             :csv_encoding "utf-8"
+             :csv_escapechar "\""
+             :csv_header_row 1i32
+             :csv_quotechar "\""
+             :csv_skip 0}
+            (storage_integration { :provider "azure"}))))
+      (export
+        (export_csv_config_v2
+          (path "azure://account.blob.core.windows.net/container/explicit.csv")
+          (table_def :report)
+          (csv_config
+            {
+             :csv_compression ""
+             :csv_decimal_separator "."
+             :csv_delimiter ","
+             :csv_encoding "utf-8"
+             :csv_escapechar "\""
+             :csv_header_row 1i32
+             :csv_quotechar "\""
+             :csv_skip 0}
+            (storage_integration { :provider "azure"})))))))
